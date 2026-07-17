@@ -1,0 +1,61 @@
+/* =====================================================
+   NOVA THEME - Official Brand Colors & Design System
+   Based on NOVA Logo: Professional, Clean, Modern
+   ===================================================== */
+
+:root {
+  /* ============ BACKGROUND COLORS ============ */
+  --nova-bg: #f7f9fc;              /* Main application background - very light */
+  --nova-page-bg: #eef4ff;          /* Page content background - light blue */
+  --nova-surface: #ffffff;          /* Cards, panels, modals - white */
+  --nova-surface-soft: #f4f7ff;     /* Soft surface backgrounds */
+
+  /* ============ TEXT COLORS ============ */
+  --nova-text: #0b1b52;             /* Primary text - dark navy */
+  --nova-text-soft: #4f648f;        /* Secondary text - muted navy */
+  --nova-text-muted: #6f7f9f;       /* Tertiary text - lighter navy */
+
+  /* ============ BRAND COLORS ============ */
+  --nova-primary: #0f2d88;          /* Primary navy */
+  --nova-primary-dark: #091d63;     /* Darker navy */
+  --nova-blue: #1478ff;             /* Bright royal blue */
+  --nova-blue-2: #1d8fff;           /* Secondary blue */
+  --nova-indigo: #3b4dff;           /* Indigo accent */
+  --nova-violet: #5a2dff;           /* Violet accent */
+
+  /* ============ BORDER COLORS ============ */
+  --nova-border: #d6e1f5;           /* Standard border */
+  --nova-border-soft: #e5ecfa;      /* Soft border */
+
+  /* ============ SEMANTIC COLORS ============ */
+  --nova-success: #15803d;          /* Green - SUCCESS ONLY */
+  --nova-success-bg: #dcfce7;       /* Light green background */
+
+  --nova-warning: #b45309;          /* Orange/amber */
+  --nova-warning-bg: #fef3c7;       /* Light orange background */
+
+  --nova-danger: #b91c1c;           /* Red */
+  --nova-danger-bg: #fee2e2;        /* Light red background */
+
+  --nova-info: #0759b8;             /* Info blue */
+  --nova-info-bg: #e5f0ff;          /* Light blue background */
+
+  /* ============ GRADIENTS ============ */
+  --nova-gradient: linear-gradient(135deg, #5a2dff 0%, #3b4dff 40%, #1478ff 100%);
+  --nova-gradient-soft: linear-gradient(135deg, #f0e6ff 0%, #e8f0ff 100%);
+
+  /* ============ SHADOWS ============ */
+  --nova-shadow-sm: 0 2px 8px rgba(15, 35, 90, 0.06);
+  --nova-shadow-md: 0 4px 16px rgba(15, 35, 90, 0.08);
+  --nova-shadow-lg: 0 12px 32px rgba(15, 35, 90, 0.12);
+
+  /* ============ TRANSITIONS ============ */
+  --nova-transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============ ENSURE LIGHT THEME ALWAYS ============ */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: light;
+  }
+}

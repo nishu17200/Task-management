@@ -1,0 +1,681 @@
+/* =====================================================
+   ATTENDANCE PAGE STYLES
+   ===================================================== */
+
+.attendance-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px;
+  animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.attendance-header {
+  margin-bottom: 35px;
+}
+
+.attendance-header h1 {
+  font-size: 32px;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--primary), var(--primary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 8px;
+}
+
+.attendance-header .subtitle {
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* ====================== CARDS ====================== */
+
+.card {
+  background: #e2e8f0;
+  border: 1px solid #94a3b8;
+  border-radius: 12px;
+  padding: 25px;
+  margin-bottom: 25px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.18);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: visible;
+}
+
+.card:hover {
+  border-color: #84cc16;
+  box-shadow: 0 12px 40px rgba(132, 204, 22, 0.15);
+}
+
+.history-card {
+  overflow: hidden;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #94a3b8;
+}
+
+.card-header h2 {
+  font-size: 18px;
+  font-weight: 800;
+  color: #0f172a !important;
+  opacity: 1 !important;
+}
+
+.date-badge {
+  background: #d9f99d;
+  color: #365314;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 800;
+  border: 1px solid #84cc16;
+}
+
+/* ==================== TODAY CARD ==================== */
+
+.today-card {
+  margin-bottom: 25px;
+}
+
+.attendance-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.attendance-item {
+  display: flex;
+  flex-direction: column;
+  padding: 15px;
+  background: #cbd5e1;
+  border-left: 4px solid #84cc16;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.attendance-item:hover {
+  background: rgba(204, 255, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.attendance-item.full-width {
+  grid-column: 1 / -1;
+}
+
+.attendance-item .label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #334155 !important;
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+}
+
+.attendance-item .value {
+  font-size: 16px;
+  font-weight: 800;
+  color: #0f172a !important;
+}
+
+.status-not_checked_in {
+  color: #b91c1c !important;
+  font-weight: 800;
+}
+
+.status-checked_in {
+  color: #166534 !important;
+  font-weight: 800;
+}
+
+.status-checked_out {
+  color: #14532d !important;
+  font-weight: 800;
+}
+
+/* ==================== CHECKIN CARD ==================== */
+
+.checkin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #1e293b !important;
+  letter-spacing: 0.5px;
+}
+
+.form-select,
+.form-textarea {
+  background: #ffffff;
+  border: 1px solid #64748b;
+  border-radius: 8px;
+  padding: 12px 15px;
+  color: #111827;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.form-select:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: #84cc16;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(132, 204, 22, 0.1);
+}
+
+.form-select:disabled,
+.form-textarea:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background: #f8fafc;
+  color: #94a3b8;
+}
+
+.form-select option {
+  background: #ffffff;
+  color: #111827;
+}
+
+.form-textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.form-help {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.button-group {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.btn {
+  flex: 1;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), #ff8a3d);
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 4px 15px rgba(204, 255, 0, 0.3);
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(204, 255, 0, 0.4);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+}
+
+.btn-danger:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+}
+
+.btn-danger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.info-message {
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.2);
+  color: #22c55e;
+  padding: 12px 15px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  margin-top: 10px;
+}
+
+/* ==================== REQUEST CARD ==================== */
+
+.request-card {
+  margin-bottom: 25px;
+}
+
+.request-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-input {
+  background: #ffffff;
+  border: 1px solid #64748b;
+  border-radius: 8px;
+  padding: 12px 15px;
+  color: #111827;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #84cc16;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(132, 204, 22, 0.1);
+}
+
+.form-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background: #f8fafc;
+  color: #94a3b8;
+}
+
+.btn-submit {
+  align-self: flex-start;
+  margin-top: 10px;
+}
+
+/* ==================== MY REQUESTS TABLE ==================== */
+
+.requests-table-card {
+  margin-bottom: 25px;
+}
+
+.requests-table {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.requests-table thead {
+  background: #cbd5e1;
+  border-bottom: 2px solid #94a3b8;
+}
+
+.requests-table th {
+  padding: 12px 15px;
+  text-align: left;
+  font-weight: 700;
+  color: #0f172a;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.requests-table tbody tr {
+  border-bottom: 1px solid #cbd5e1;
+  transition: background 0.3s ease;
+}
+
+.requests-table tbody tr:hover {
+  background: rgba(204, 255, 0, 0.05);
+}
+
+.requests-table td {
+  padding: 12px 15px;
+  color: #111827;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.requests-table td.reason-cell,
+.requests-table td.other-cell,
+.requests-table td.remark-cell {
+  white-space: normal;
+  min-width: 150px;
+  max-width: 250px;
+  word-break: break-word;
+}
+
+.badge-type {
+  background: rgba(100, 200, 200, 0.3);
+  color: #7dd3fc;
+  border: 1px solid rgba(100, 200, 200, 0.3);
+}
+
+.badge-pending {
+  background: rgba(234, 179, 8, 0.3);
+  color: #fef08a;
+  border: 1px solid rgba(234, 179, 8, 0.3);
+}
+
+.badge-approved {
+  background: rgba(34, 197, 94, 0.3);
+  color: #86efac;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.badge-rejected {
+  background: rgba(239, 68, 68, 0.3);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+/* ==================== HISTORY CARD ==================== */
+
+.history-card {
+  margin-bottom: 25px;
+}
+
+.table-wrapper {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  border-radius: 8px;
+  border: 1px solid #94a3b8;
+  -webkit-overflow-scrolling: touch;
+  box-sizing: border-box;
+}
+
+.attendance-table {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.attendance-table thead {
+  background: #cbd5e1;
+  border-bottom: 2px solid #94a3b8;
+}
+
+.attendance-table th {
+  padding: 12px 15px;
+  text-align: left;
+  font-weight: 700;
+  color: #0f172a;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.attendance-table tbody tr {
+  border-bottom: 1px solid #cbd5e1;
+  transition: background 0.3s ease;
+}
+
+.attendance-table tbody tr:hover {
+  background: rgba(204, 255, 0, 0.05);
+}
+
+.attendance-table td {
+  padding: 12px 15px;
+  color: #111827;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.attendance-table td.wfh-reason {
+  white-space: normal;
+  min-width: 180px;
+  max-width: 280px;
+  word-break: break-word;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.badge-workmode {
+  background: rgba(74, 74, 74, 0.2);
+  color: #d8b4fe;
+  border: 1px solid rgba(74, 74, 74, 0.3);
+}
+
+.badge-status {
+  color: white;
+  border: none;
+}
+
+.badge-present {
+  background: rgba(34, 197, 94, 0.3);
+  color: #86efac;
+}
+
+.badge-wfh_pending {
+  background: rgba(234, 179, 8, 0.3);
+  color: #fef08a;
+}
+
+.badge-absent {
+  background: rgba(239, 68, 68, 0.3);
+  color: #fca5a5;
+}
+
+.badge-half_day {
+  background: rgba(99, 102, 241, 0.3);
+  color: #c7d2fe;
+}
+
+.badge-on_leave {
+  background: rgba(164, 255, 0, 0.3);
+  color: #67e8f9;
+}
+
+.duration {
+  font-weight: 700;
+  color: #111827;
+}
+
+.wfh-reason {
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  color: #475569;
+}
+
+/* ==================== EMPTY STATE ==================== */
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-secondary);
+}
+
+.empty-state p {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #111827;
+}
+
+.empty-state small {
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+
+/* ==================== LOADING ==================== */
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  gap: 15px;
+}
+
+.spinner-small {
+  width: 30px;
+  height: 30px;
+  border: 3px solid rgba(204, 255, 0, 0.2);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading p {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+/* ==================== ALERTS ==================== */
+
+.alert {
+  padding: 15px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.alert-error {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+}
+
+/* ==================== RESPONSIVE ==================== */
+
+@media (max-width: 768px) {
+  .attendance-container {
+    padding: 20px;
+  }
+
+  .attendance-header h1 {
+    font-size: 24px;
+  }
+
+  .attendance-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .button-group {
+    flex-direction: column;
+  }
+
+  .card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .attendance-table {
+    font-size: 12px;
+  }
+
+  .attendance-table th,
+  .attendance-table td {
+    padding: 10px;
+  }
+
+  .wfh-reason {
+    max-width: 150px;
+  }
+}
+
+@media (max-width: 480px) {
+  .attendance-container {
+    padding: 15px;
+  }
+
+  .attendance-header h1 {
+    font-size: 20px;
+  }
+
+  .card {
+    padding: 15px;
+  }
+
+  .attendance-item {
+    padding: 12px;
+  }
+
+  .button-group {
+    gap: 10px;
+  }
+
+  .btn {
+    padding: 10px 15px;
+    font-size: 12px;
+  }
+
+  .attendance-table {
+    font-size: 11px;
+  }
+
+  .attendance-table th,
+  .attendance-table td {
+    padding: 8px;
+  }
+
+  .badge {
+    padding: 3px 8px;
+    font-size: 10px;
+  }
+}
+
+

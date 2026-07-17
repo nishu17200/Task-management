@@ -1,0 +1,608 @@
+/* =====================================================
+   COMPREHENSIVE CONTRAST & VISIBILITY FIXES
+   Fixes dark theme issues with input visibility,
+   table hover states, label contrast, and more
+   ===================================================== */
+
+/* ===================== INPUT FIELDS - FIXED ===================== */
+
+.filter-input,
+.filter-select,
+.form-input,
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="search"],
+input[type="number"],
+input[type="date"],
+textarea,
+select {
+  background: #f8f9fa !important;           /* Light background */
+  color: #0f172a !important;                 /* Dark text */
+  border: 1px solid #cbd5e1 !important;     /* Visible border */
+  transition: all 0.2s ease;
+}
+
+/* Input focus state */
+.filter-input:focus,
+.filter-select:focus,
+.form-input:focus,
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  background: #ffffff !important;           /* Pure white on focus */
+  border-color: #ccff00 !important;         /* Neon green border */
+  box-shadow: 0 0 0 3px rgba(204, 255, 0, 0.2),
+              0 0 12px rgba(204, 255, 0, 0.4) !important;
+}
+
+/* Placeholder text - VISIBLE */
+.filter-input::placeholder,
+input::placeholder,
+textarea::placeholder {
+  color: #64748b !important;                /* Medium gray */
+  opacity: 1 !important;
+}
+
+/* ===================== TEXTAREA SPECIFIC FIX ===================== */
+
+textarea {
+  background: #f8f9fa !important;           /* Light background */
+  color: #0f172a !important;                /* Dark text - MUST BE VISIBLE */
+  border: 1px solid #cbd5e1 !important;
+  font-size: 14px !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  line-height: 1.5 !important;
+  padding: 12px !important;
+  min-height: 120px;
+  resize: vertical;
+}
+
+textarea:focus {
+  background: #ffffff !important;
+  border-color: #ccff00 !important;
+  box-shadow: 0 0 0 3px rgba(204, 255, 0, 0.2),
+              0 0 12px rgba(204, 255, 0, 0.4) !important;
+}
+
+/* Ensure text inside textarea is always dark and visible */
+textarea[value] {
+  color: #0f172a !important;
+}
+
+/* Help/description text near inputs */
+.form-text,
+.form-help,
+.help-text,
+[class*="hint"],
+[class*="help"] {
+  color: #475569 !important;                /* Dark gray, readable */
+  font-size: 13px !important;
+  margin-top: 6px;
+}
+
+/* Select dropdown - FIXED */
+select,
+.form-select,
+.filter-select {
+  background-color: #f8f9fa !important;
+  color: #0f172a !important;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%230f172a' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 30px;
+}
+
+/* Select options - BRIGHT AND READABLE */
+select option,
+.form-select option,
+.filter-select option {
+  background: #ffffff !important;           /* White background */
+  color: #0f172a !important;                /* Dark text */
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+select option:checked,
+.form-select option:checked,
+.filter-select option:checked {
+  background: linear-gradient(#ccff00, #ccff00) !important;
+  color: #0f172a !important;
+  font-weight: 700;
+}
+
+select option:hover,
+select option:active {
+  background: #e5e7eb !important;
+  color: #0f172a !important;
+}
+
+/* ===================== LABEL TEXT - BRIGHT ===================== */
+
+.filter-input-group label,
+.form-group label,
+label {
+  color: #ffffff !important;                /* Bright white */
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+  display: block;
+}
+
+/* Form group wrapper - clear spacing */
+.form-group,
+.filter-input-group,
+[class*="form-group"],
+[class*="input-group"] {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Read-only/info text below labels */
+.form-text-muted,
+.text-muted,
+[class*="read-only"],
+.form-info,
+.info-text {
+  color: #64748b !important;               /* Medium gray */
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  margin-bottom: 8px;
+}
+
+/* ===================== TABLE ROWS - HOVER FIX ===================== */
+
+.table tbody tr:hover,
+.management-table tbody tr:hover,
+.tasks-table tbody tr:hover,
+table tbody tr:hover {
+  background: rgba(204, 255, 0, 0.25) !important; /* More opaque */
+  color: #ffffff !important;                      /* Ensure text visible */
+  text-shadow: none;
+}
+
+.table tbody tr,
+.management-table tbody tr,
+.tasks-table tbody tr,
+table tbody tr {
+  transition: all 0.2s ease;
+}
+
+/* Table cells remain readable */
+.table tbody tr:hover td,
+.management-table tbody tr:hover td,
+.tasks-table tbody tr:hover td,
+table tbody tr:hover td {
+  color: #ffffff !important;
+  font-weight: 600;
+}
+
+/* ===================== TABLE HEADERS - READABLE ===================== */
+
+.table thead,
+.management-table thead,
+.tasks-table thead,
+table thead {
+  background: #1f2937 !important;
+  border-bottom: 2px solid #ccff00 !important;
+}
+
+.table th,
+.management-table th,
+.tasks-table th,
+table th {
+  color: #ffffff !important;                /* Bright white */
+  font-weight: 700 !important;
+  background: #1f2937 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 14px 16px;
+}
+
+/* ===================== TABLE DATA CELLS ===================== */
+
+.table td,
+.management-table td,
+.tasks-table td,
+table td {
+  color: #e5e7eb !important;                /* Light gray text */
+  background: transparent;
+  border-bottom: 1px solid rgba(204, 255, 0, 0.1);
+  padding: 14px 16px;
+}
+
+/* ===================== FORM GROUPS ===================== */
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 700;
+  color: #ffffff !important;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.form-group small {
+  color: #9ca3af;
+  font-size: 12px;
+  margin-top: 4px;
+  display: block;
+}
+
+/* ===================== DATE & MONTH INPUTS ===================== */
+
+input[type="date"],
+input[type="month"],
+input[type="time"],
+input[type="datetime-local"],
+input[type="week"] {
+  background: #f8f9fa !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+  padding: 10px 12px !important;
+  font-size: 14px !important;
+}
+
+input[type="date"]:focus,
+input[type="month"]:focus,
+input[type="time"]:focus,
+input[type="datetime-local"]:focus,
+input[type="week"]:focus {
+  background: #ffffff !important;
+  border-color: #ccff00 !important;
+  box-shadow: 0 0 0 3px rgba(204, 255, 0, 0.2) !important;
+}
+
+/* ===================== MODAL CONTENT ===================== */
+
+.modal-content,
+.modal-body {
+  color: #0f172a !important;                /* Dark text for readability */
+}
+
+.modal-content {
+  background: #ffffff !important;           /* Light background */
+  border: 1px solid #cbd5e1 !important;
+}
+
+.modal-header {
+  border-bottom: 1px solid #e5e7eb !important;
+  background: #f8f9fa !important;
+}
+
+.modal-header h2,
+.modal-header h3 {
+  color: #0f172a !important;
+}
+
+/* ===================== BUTTON COLORS ===================== */
+
+.action-update {
+  background: #e5e7eb !important;
+  color: #1f2937 !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+.action-update:hover {
+  background: #d1d5db !important;
+  color: #0f172a !important;
+}
+
+.btn-secondary {
+  background: #e5e7eb !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+.btn-secondary:hover {
+  background: #d1d5db !important;
+  border-color: #9ca3af !important;
+}
+
+/* ===================== STATUS BADGES ===================== */
+
+.status-new,
+.badge-new {
+  background: rgba(204, 255, 0, 0.25) !important;
+  color: #ffffff !important;
+  border: 1px solid #ccff00 !important;
+  font-weight: 700;
+}
+
+.status-in-progress,
+.badge-in-progress {
+  background: rgba(59, 130, 246, 0.25) !important;
+  color: #ffffff !important;
+  border: 1px solid #60a5fa !important;
+  font-weight: 700;
+}
+
+.status-resolved,
+.badge-resolved {
+  background: rgba(16, 185, 129, 0.25) !important;
+  color: #ffffff !important;
+  border: 1px solid #10b981 !important;
+  font-weight: 700;
+}
+
+.status-closed,
+.badge-closed {
+  background: rgba(107, 114, 128, 0.25) !important;
+  color: #ffffff !important;
+  border: 1px solid #64748b !important;
+  font-weight: 700;
+}
+
+/* ===================== LINKS & TEXT ===================== */
+
+a {
+  color: #ccff00 !important;                /* Neon green on dark */
+  text-decoration: underline;
+  transition: all 0.2s ease;
+}
+
+a:hover {
+  color: #a4ff00 !important;
+  text-decoration-thickness: 2px;
+}
+
+/* ===================== FOCUS STATES (Keyboard Navigation) ===================== */
+
+*:focus-visible {
+  outline: 2px solid #ccff00 !important;
+  outline-offset: 2px;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 2px solid #ccff00 !important;
+  outline-offset: 3px;
+}
+
+/* ===================== PLACEHOLDER CONSISTENCY ===================== */
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #64748b !important;
+  opacity: 1 !important;
+}
+
+/* ===================== TEXTAREA ===================== */
+
+textarea {
+  background: #f8f9fa !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+  font-family: 'Inter', monospace;
+  resize: vertical;
+}
+
+textarea:focus {
+  background: #ffffff !important;
+  border-color: #ccff00 !important;
+}
+
+/* ===================== SEARCH BOXES ===================== */
+
+.search-box input {
+  background: #f8f9fa !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+.search-box input:focus {
+  background: #ffffff !important;
+  border-color: #ccff00 !important;
+}
+
+.search-box input::placeholder {
+  color: #64748b !important;
+}
+
+/* ===================== FILTER DROPDOWNS ===================== */
+
+.filter-select {
+  background-color: #f8f9fa !important;
+  color: #0f172a !important;
+}
+
+.filter-select:hover {
+  background-color: #ffffff !important;
+  border-color: #ccff00 !important;
+}
+
+/* ===================== CARD CONTENT ===================== */
+
+.card,
+.task-card {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid #e5e7eb !important;
+}
+
+.card:hover,
+.task-card:hover {
+  border-color: #ccff00 !important;
+  box-shadow: 0 0 20px rgba(204, 255, 0, 0.2);
+}
+
+/* ===================== TEXT CONTENT ===================== */
+
+p, span, div, li {
+  color: inherit;
+}
+
+.text-primary {
+  color: #0f172a !important;
+}
+
+.text-secondary {
+  color: #475569 !important;
+}
+
+.text-tertiary {
+  color: #64748b !important;
+}
+
+/* ===================== UTILITY CLASSES ===================== */
+
+.error-message {
+  background: #fee2e2 !important;
+  border: 1px solid #fecaca !important;
+  color: #991b1b !important;
+}
+
+.warning-message {
+  background: #fef3c7 !important;
+  border: 1px solid #fde68a !important;
+  color: #92400e !important;
+}
+
+.success-message {
+  background: #dcfce7 !important;
+  border: 1px solid #bbf7d0 !important;
+  color: #166534 !important;
+}
+
+.info-message {
+  background: #dbeafe !important;
+  border: 1px solid #bfdbfe !important;
+  color: #1e40af !important;
+}
+
+/* ===================== ENSURE HIGH CONTRAST ===================== */
+
+/* Override any inline styles that break contrast */
+[style*="color: #1a1a"] {
+  color: #ffffff !important;
+}
+
+[style*="color: #0f0f"] {
+  color: #ffffff !important;
+}
+
+[style*="background: #0f0f"] {
+  background: #f8f9fa !important;
+}
+
+[style*="background: #1a1a"] {
+  background: #f8f9fa !important;
+}
+
+/* ===================== FORM SECTION HEADINGS ===================== */
+
+.form-section-title,
+.form-section-header,
+h3[class*="form"],
+h4[class*="form"],
+.create-task-section h3 {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  font-size: 16px !important;
+  margin-bottom: 16px !important;
+}
+
+/* ===================== ASSIGNMENT/TEAM INFO TEXT ===================== */
+
+.form-group small,
+.form-hint,
+.field-description,
+[class*="description"],
+[class*="note"],
+.requirement-text {
+  color: #64748b !important;              /* Medium gray - readable */
+  font-size: 13px !important;
+  font-weight: 400 !important;
+}
+
+/* ===================== REQUIRED ASTERISK ===================== */
+
+.required-asterisk,
+label .required,
+label .asterisk,
+[aria-label*="required"]::after {
+  color: #ef4444 !important;              /* Red for required fields */
+  font-weight: 700;
+  margin-left: 4px;
+}
+
+/* ===================== REQUIRED FIELD INDICATOR ===================== */
+
+.form-required::after,
+label[for*="required"]::after {
+  content: ' *' !important;
+  color: #ef4444 !important;
+  font-weight: 700;
+}
+
+/* ===================== READONLY FIELD STYLING ===================== */
+
+input:disabled,
+input[readonly],
+textarea:disabled,
+textarea[readonly],
+select:disabled,
+.disabled-field {
+  background: #f3f4f6 !important;         /* Slightly darker disabled look */
+  color: #6b7280 !important;              /* Gray text for disabled */
+  opacity: 1 !important;
+  cursor: not-allowed;
+  border: 1px solid #d1d5db !important;
+}
+
+input:disabled::placeholder,
+textarea:disabled::placeholder {
+  color: #9ca3af !important;
+}
+
+/* ===================== FORM VALIDATION STATES ===================== */
+
+input:invalid,
+input[aria-invalid="true"],
+textarea:invalid,
+textarea[aria-invalid="true"],
+select:invalid,
+select[aria-invalid="true"] {
+  border-color: #ef4444 !important;
+  background: #fef2f2 !important;
+}
+
+input:invalid:focus,
+textarea:invalid:focus,
+select:invalid:focus {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2) !important;
+}
+
+/* ===================== SUCCESS STATE ===================== */
+
+input:valid:not([type="checkbox"]):not([type="radio"]),
+textarea:valid,
+select:valid {
+  border-color: #10b981 !important;
+}
+
+/* ===================== FORM WRAPPER TEXT ===================== */
+
+.form-wrapper-text,
+.create-task-instruction,
+.form-instructions,
+.form-notice {
+  color: #475569 !important;              /* Dark gray */
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+}

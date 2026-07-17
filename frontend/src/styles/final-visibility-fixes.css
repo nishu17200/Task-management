@@ -1,0 +1,275 @@
+/* Final readability overrides loaded after the older dark/lime theme files. */
+
+body table tbody tr:hover,
+body .admin-table tbody tr:hover,
+body .users-table tbody tr:hover,
+body .tasks-table tbody tr:hover,
+body .records-table tbody tr:hover,
+body .attendance-table tbody tr:hover,
+body .requests-table tbody tr:hover,
+body .management-table tbody tr:hover,
+body .branches-table tbody tr:hover,
+body .teams-table tbody tr:hover,
+body .members-table tbody tr:hover,
+body .analysis-table tbody tr:hover,
+body .details-table tbody tr:hover,
+body .daily-work-table tbody tr:hover,
+body .repeat-work-table tbody tr:hover {
+  background: #eef6ff !important;
+  color: #0f172a !important;
+  box-shadow: inset 4px 0 0 #1478ff !important;
+  transform: none !important;
+}
+
+body table tbody tr:hover td,
+body .admin-table tbody tr:hover td,
+body .users-table tbody tr:hover td,
+body .tasks-table tbody tr:hover td,
+body .records-table tbody tr:hover td,
+body .attendance-table tbody tr:hover td,
+body .requests-table tbody tr:hover td,
+body .management-table tbody tr:hover td,
+body .branches-table tbody tr:hover td,
+body .teams-table tbody tr:hover td,
+body .members-table tbody tr:hover td,
+body .analysis-table tbody tr:hover td,
+body .details-table tbody tr:hover td,
+body .daily-work-table tbody tr:hover td,
+body .repeat-work-table tbody tr:hover td {
+  background: transparent !important;
+  color: #0f172a !important;
+  -webkit-text-fill-color: #0f172a !important;
+  opacity: 1 !important;
+}
+
+body table tbody tr:hover a,
+body table tbody tr:hover .team-name-clickable,
+body table tbody tr:hover .task-link {
+  color: #1478ff !important;
+  -webkit-text-fill-color: #1478ff !important;
+}
+
+body table tbody tr:hover .actions-cell,
+body table tbody tr:hover td.actions,
+body .admin-container .users-table tbody tr:hover td.actions {
+  background: #eaf3ff !important;
+}
+
+body table tbody tr:hover button,
+body table tbody tr:hover .btn,
+body table tbody tr:hover .btn-sm {
+  -webkit-text-fill-color: currentColor !important;
+}
+
+body table tbody tr:hover .status-badge,
+body table tbody tr:hover .state-badge,
+body table tbody tr:hover .branch-badge,
+body table tbody tr:hover .team-badge,
+body table tbody tr:hover .role-badge,
+body table tbody tr:hover .work-mode-badge,
+body table tbody tr:hover .priority-badge {
+  -webkit-text-fill-color: currentColor !important;
+  opacity: 1 !important;
+}
+
+body table tbody tr:hover .branch-badge,
+body table tbody tr:hover .team-badge,
+body table tbody tr:hover .state-badge {
+  background: #f8fbff !important;
+}
+
+body table tbody tr:hover .task-number,
+body .admin-table .task-number {
+  background: #eef4ff !important;
+  border: 1px solid #c7d8f5 !important;
+  border-radius: 8px !important;
+  color: #0f4aa4 !important;
+  -webkit-text-fill-color: #0f4aa4 !important;
+  font-weight: 800 !important;
+}
+
+body table tbody tr:hover .btn-info {
+  background: #dbeafe !important;
+  border-color: #93c5fd !important;
+  color: #0f4aa4 !important;
+}
+
+body table tbody tr:hover .btn-danger-dark {
+  background: #fff1f2 !important;
+  border-color: #fecdd3 !important;
+  color: #be123c !important;
+}
+
+.admin-task-control-container .filters-container {
+  overflow: visible !important;
+}
+
+.admin-task-control-container .filter-input-group {
+  overflow: visible !important;
+}
+
+.admin-task-control-container .filter-input-group label,
+.admin-task-control-container .custom-select-label {
+  color: #182033 !important;
+  -webkit-text-fill-color: #182033 !important;
+}
+
+.admin-task-control-container .filter-input,
+.admin-task-control-container .custom-select-button {
+  background: #ffffff !important;
+  border: 1px solid #b8c8e8 !important;
+  color: #0f172a !important;
+  -webkit-text-fill-color: #0f172a !important;
+  box-shadow: 0 8px 22px rgba(20, 120, 255, 0.07) !important;
+}
+
+.admin-task-control-container .filter-input:hover,
+.admin-task-control-container .filter-input:focus,
+.admin-task-control-container .custom-select-button:hover:not(.disabled),
+.admin-task-control-container .custom-select-button:focus,
+.admin-task-control-container .custom-select-button.open {
+  background: #ffffff !important;
+  border-color: #1478ff !important;
+  color: #0f172a !important;
+  -webkit-text-fill-color: #0f172a !important;
+  box-shadow: 0 0 0 3px rgba(20, 120, 255, 0.12) !important;
+}
+
+.admin-task-control-container .filter-input::placeholder {
+  color: #72819d !important;
+  -webkit-text-fill-color: #72819d !important;
+}
+
+.admin-task-control-container .custom-select-value {
+  color: #0f172a !important;
+  -webkit-text-fill-color: #0f172a !important;
+}
+
+.admin-task-control-container .custom-select-arrow {
+  color: #1478ff !important;
+  -webkit-text-fill-color: #1478ff !important;
+}
+
+.admin-task-control-container .custom-select-dropdown {
+  background: #ffffff !important;
+  border: 1px solid #b8c8e8 !important;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16) !important;
+  z-index: 2500 !important;
+}
+
+.admin-task-control-container .custom-select-option {
+  background: #ffffff !important;
+  border-top: 1px solid #eef2ff !important;
+  color: #0f172a !important;
+  -webkit-text-fill-color: #0f172a !important;
+}
+
+.admin-task-control-container .custom-select-option:hover,
+.admin-task-control-container .custom-select-option.selected {
+  background: #eef6ff !important;
+  color: #0f4aa4 !important;
+  -webkit-text-fill-color: #0f4aa4 !important;
+  font-weight: 700 !important;
+}
+
+.admin-task-control-container .custom-select-option.disabled,
+.admin-task-control-container .custom-select-button.disabled {
+  background: #f3f6fb !important;
+  color: #7b879c !important;
+  -webkit-text-fill-color: #7b879c !important;
+}
+
+/* Toast notifications: keep delete/update/success/error text readable on light theme. */
+body .toast {
+  background: #ffffff !important;
+  border: 1px solid #d6e3f8 !important;
+  border-left-width: 5px !important;
+  color: #0f172a !important;
+  -webkit-text-fill-color: #0f172a !important;
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.18) !important;
+  backdrop-filter: none !important;
+}
+
+body .toast-success {
+  background: linear-gradient(135deg, #ecfdf5 0%, #f8fbff 100%) !important;
+  border-left-color: #10b981 !important;
+}
+
+body .toast-error {
+  background: linear-gradient(135deg, #fff1f2 0%, #fff8f8 100%) !important;
+  border-left-color: #e11d48 !important;
+}
+
+body .toast-warning {
+  background: linear-gradient(135deg, #fffbeb 0%, #fffaf0 100%) !important;
+  border-left-color: #f59e0b !important;
+}
+
+body .toast-info {
+  background: linear-gradient(135deg, #eff6ff 0%, #f8fbff 100%) !important;
+  border-left-color: #1478ff !important;
+}
+
+body .toast .toast-title {
+  color: #0f172a !important;
+  -webkit-text-fill-color: #0f172a !important;
+  font-weight: 800 !important;
+  letter-spacing: 0 !important;
+}
+
+body .toast .toast-message {
+  color: #475569 !important;
+  -webkit-text-fill-color: #475569 !important;
+  font-weight: 650 !important;
+  opacity: 1 !important;
+}
+
+body .toast .toast-icon {
+  background: #eef6ff !important;
+  border: 1px solid #cfe0fb !important;
+  font-weight: 900 !important;
+  opacity: 1 !important;
+}
+
+body .toast-success .toast-icon {
+  background: #d1fae5 !important;
+  border-color: #a7f3d0 !important;
+  color: #059669 !important;
+  -webkit-text-fill-color: #059669 !important;
+}
+
+body .toast-error .toast-icon {
+  background: #ffe4e6 !important;
+  border-color: #fecdd3 !important;
+  color: #be123c !important;
+  -webkit-text-fill-color: #be123c !important;
+}
+
+body .toast-warning .toast-icon {
+  background: #fef3c7 !important;
+  border-color: #fde68a !important;
+  color: #b45309 !important;
+  -webkit-text-fill-color: #b45309 !important;
+}
+
+body .toast-info .toast-icon {
+  background: #dbeafe !important;
+  border-color: #bfdbfe !important;
+  color: #0f4aa4 !important;
+  -webkit-text-fill-color: #0f4aa4 !important;
+}
+
+body .toast .toast-close {
+  background: #ffffff !important;
+  border: 1px solid #cfe0fb !important;
+  color: #0f4aa4 !important;
+  -webkit-text-fill-color: #0f4aa4 !important;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.1) !important;
+}
+
+body .toast .toast-close:hover {
+  background: #eaf3ff !important;
+  border-color: #93c5fd !important;
+  color: #0b3b82 !important;
+  -webkit-text-fill-color: #0b3b82 !important;
+}

@@ -1,0 +1,1283 @@
+/* ================================================================
+   MANAGEMENT TABLE - ALL PAGES (Branch Employees, etc)
+   ================================================================ */
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  background: transparent;
+  border-radius: 8px;
+}
+
+.management-table {
+  width: 100%;
+  min-width: 1000px;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  background: transparent;
+  table-layout: auto;
+}
+
+/* Table Structure */
+.management-table thead tr,
+.management-table tbody tr {
+  display: table-row;
+}
+
+.management-table thead {
+  background: rgba(30, 41, 59, 0.9);
+  border-bottom: 2px solid rgba(164, 255, 0, 0.3);
+}
+
+.management-table th,
+.management-table td {
+  display: table-cell;
+  padding: 16px 12px;
+  vertical-align: middle;
+  border-bottom: 1px solid rgba(75, 85, 99, 0.3);
+  box-sizing: border-box;
+  color: #e0e0e0;
+}
+
+.management-table th {
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.5px;
+  color: #a4ff00;
+  padding: 14px 12px;
+}
+
+/* Column widths - 6 columns total */
+.management-table th:nth-child(1),
+.management-table td:nth-child(1) {
+  width: 15%;
+  text-align: left;
+}
+
+.management-table th:nth-child(2),
+.management-table td:nth-child(2) {
+  width: 18%;
+  text-align: left;
+}
+
+.management-table th:nth-child(3),
+.management-table td:nth-child(3) {
+  width: 12%;
+  text-align: left;
+}
+
+.management-table th:nth-child(4),
+.management-table td:nth-child(4) {
+  width: 14%;
+  text-align: left;
+}
+
+.management-table th:nth-child(5),
+.management-table td:nth-child(5) {
+  width: 11%;
+  text-align: center;
+}
+
+.management-table th:nth-child(6),
+.management-table td:nth-child(6) {
+  width: 30%;
+  text-align: center;
+  padding: 10px 8px;
+}
+
+/* Row styling */
+.management-table tbody tr {
+  transition: all 0.3s ease;
+}
+
+.management-table tbody tr:nth-child(odd) {
+  background: rgba(30, 41, 59, 0.3);
+}
+
+.management-table tbody tr:nth-child(even) {
+  background: rgba(30, 41, 59, 0.5);
+}
+
+.management-table tbody tr:hover {
+  background: rgba(164, 255, 0, 0.08);
+}
+
+/* Column 5 - Status (NOT actions) */
+.management-table td:nth-child(5) {
+  display: table-cell !important;
+  padding: 12px 8px !important;
+  text-align: center !important;
+  width: 11% !important;
+  flex: none !important;
+}
+
+/* Status Badge Styles */
+.status {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-transform: capitalize;
+}
+
+.status-active {
+  background: rgba(34, 197, 94, 0.2);
+  color: #22c55e;
+  border: 1px solid rgba(34, 197, 94, 0.5);
+}
+
+.status-inactive {
+  background: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.5);
+}
+
+/* Column 6 - Actions (NOT status) */
+.management-table td:nth-child(6) {
+  display: table-cell !important;
+  padding: 8px 6px !important;
+  text-align: center !important;
+  width: 30% !important;
+  flex: none !important;
+}
+
+/* Actions Container */
+.actions {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+  width: 100%;
+}
+
+/* Button Styles */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid;
+  transition: all 0.3s ease;
+  font-size: 0.7rem;
+  flex-shrink: 0;
+  min-height: 36px;
+}
+
+.btn-sm {
+  padding: 6px 10px;
+  font-size: 0.7rem;
+}
+
+.btn-secondary {
+  background: #fef3c7;
+  color: #92400e;
+  border-color: #f59e0b;
+}
+
+.btn-secondary:hover {
+  background: #fde68a;
+  border-color: #d97706;
+  transform: translateY(-1px);
+}
+
+.btn-warning {
+  background: #fee2e2;
+  color: #991b1b;
+  border-color: #ef4444;
+}
+
+.btn-warning:hover {
+  background: #fecaca;
+  border-color: #f87171;
+  transform: translateY(-1px);
+}
+
+.btn-success {
+  background: #dcfce7;
+  color: #166534;
+  border-color: #22c55e;
+}
+
+.btn-success:hover {
+  background: #bbf7d0;
+  border-color: #6ee7b7;
+  transform: translateY(-1px);
+}
+
+.btn-danger {
+  background: #fee2e2;
+  color: #991b1b;
+  border-color: #dc2626;
+}
+
+.btn-danger:hover {
+  background: #fecaca;
+  border-color: #991b1b;
+  transform: translateY(-1px);
+}
+
+/* Row styling */
+.branch-teams-page .management-table tbody tr:nth-child(odd) {
+  background: #ffffff;
+}
+
+.branch-teams-page .management-table tbody tr:nth-child(even) {
+  background: #f9fafb;
+}
+
+.branch-teams-page .management-table tbody tr:hover {
+  background: #f0f9ff;
+}
+
+/* Status cell - Column 3 ONLY */
+.branch-teams-page .status-cell {
+  text-align: center;
+}
+
+.branch-teams-page .status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 120px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.branch-teams-page .status-badge.status-active {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #22c55e;
+}
+
+.branch-teams-page .status-badge.status-inactive {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #ef4444;
+}
+
+/* Actions cell - Column 4 ONLY */
+.branch-teams-page .actions-cell {
+  text-align: center;
+}
+
+.branch-teams-page .action-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+/* Edit Button */
+.branch-teams-page .edit-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 130px;
+  min-height: 46px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid #f59e0b;
+  background: #fef3c7;
+  color: #92400e;
+  transition: all 0.3s ease;
+}
+
+.branch-teams-page .edit-button:hover {
+  background: #fde68a;
+  border-color: #d97706;
+  transform: translateY(-1px);
+}
+
+/* Deactivate Button */
+.branch-teams-page .deactivate-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 130px;
+  min-height: 46px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid #ef4444;
+  background: #fee2e2;
+  color: #991b1b;
+  transition: all 0.3s ease;
+}
+
+.branch-teams-page .deactivate-button:hover {
+  background: #fecaca;
+  border-color: #f87171;
+  transform: translateY(-1px);
+}
+
+/* Activate Button (when team is inactive) */
+.branch-teams-page .deactivate-button.activate {
+  border: 1px solid #22c55e;
+  background: #dcfce7;
+  color: #166534;
+}
+
+.branch-teams-page .deactivate-button.activate:hover {
+  background: #bbf7d0;
+  border-color: #6ee7b7;
+}
+
+.branch-teams-page .delete-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 110px;
+  min-height: 46px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid #ef4444;
+  background: #fff1f2;
+  color: #be123c;
+  transition: all 0.3s ease;
+}
+
+.branch-teams-page .delete-button:hover {
+  background: #ffe4e6;
+  border-color: #fb7185;
+  transform: translateY(-1px);
+}
+
+
+/* ================================================================
+   BRANCH MANAGEMENT (NON-TEAMS PAGES) - ORIGINAL STYLES
+   ================================================================ */
+
+.branch-management-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  color: #e0e0e0;
+}
+
+.branch-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  gap: 1rem;
+}
+
+.branch-header h1 {
+  font-size: 2rem;
+  margin: 0;
+  background: linear-gradient(135deg, #a4ff00, #7c3aed);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: bold;
+}
+
+.btn-create-branch {
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(135deg, #a4ff00, #7c3aed);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(164, 255, 0, 0.3);
+}
+
+.btn-create-branch:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(164, 255, 0, 0.4);
+}
+
+.success-message {
+  background-color: rgba(34, 197, 94, 0.1);
+  border: 1px solid #22c55e;
+  color: #22c55e;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.error-message {
+  background-color: rgba(239, 68, 68, 0.1);
+  border: 1px solid #ef4444;
+  color: #ef4444;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.create-form-container {
+  background: linear-gradient(135deg, rgba(31, 41, 55, 0.8), rgba(55, 65, 81, 0.8));
+  border: 1px solid rgba(164, 255, 0, 0.2);
+  border-radius: 12px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 8px 32px rgba(164, 255, 0, 0.1);
+}
+
+.create-form-container h2 {
+  margin-top: 0;
+  color: #a4ff00;
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: #e0e0e0;
+}
+
+.form-group input[type="text"] {
+  padding: 0.75rem;
+  background-color: rgba(17, 24, 39, 0.8);
+  border: 1px solid rgba(164, 255, 0, 0.3);
+  border-radius: 6px;
+  color: #e0e0e0;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.form-group input[type="text"]:focus {
+  outline: none;
+  border-color: #a4ff00;
+  box-shadow: 0 0 10px rgba(164, 255, 0, 0.3);
+  background-color: rgba(17, 24, 39, 0.95);
+}
+
+.form-group.checkbox {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.form-group.checkbox label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0;
+  cursor: pointer;
+}
+
+.form-group.checkbox input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  accent-color: #a4ff00;
+}
+
+.form-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.btn-submit,
+.btn-cancel {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  flex: 1;
+}
+
+.btn-submit {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3);
+}
+
+.btn-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(34, 197, 94, 0.4);
+}
+
+.btn-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-cancel {
+  background: rgba(107, 114, 128, 0.8);
+  color: #e0e0e0;
+  border: 1px solid rgba(107, 114, 128, 0.5);
+}
+
+.btn-cancel:hover {
+  background: rgba(107, 114, 128, 1);
+}
+
+.branches-table-container {
+  background: linear-gradient(135deg, rgba(31, 41, 55, 0.5), rgba(55, 65, 81, 0.5));
+  border: 1px solid rgba(164, 255, 0, 0.2);
+  border-radius: 12px;
+  overflow: auto;
+  box-shadow: 0 8px 32px rgba(164, 255, 0, 0.1);
+}
+
+.loading,
+.no-data,
+.access-denied {
+  padding: 2rem;
+  text-align: center;
+  color: #9ca3af;
+  font-size: 1.1rem;
+}
+
+.access-denied {
+  background: linear-gradient(135deg, rgba(31, 41, 55, 0.8), rgba(55, 65, 81, 0.8));
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 12px;
+  padding: 3rem;
+}
+
+.access-denied h2 {
+  color: #ef4444;
+  margin-bottom: 1rem;
+}
+
+.branches-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.branches-table thead {
+  background: linear-gradient(90deg, rgba(164, 255, 0, 0.1), rgba(124, 58, 237, 0.1));
+  border-bottom: 2px solid rgba(164, 255, 0, 0.3);
+}
+
+.branches-table th {
+  padding: 1rem;
+  text-align: left;
+  font-weight: 700;
+  color: #a4ff00;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+}
+
+.branches-table tbody tr {
+  border-bottom: 1px solid rgba(75, 85, 99, 0.3);
+  transition: all 0.3s ease;
+}
+
+.branches-table tbody tr:hover {
+  background-color: rgba(164, 255, 0, 0.05);
+}
+
+.branches-table tbody tr.inactive {
+  opacity: 0.6;
+}
+
+.branches-table td {
+  padding: 1rem;
+  color: #e0e0e0;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 0.35rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.status-badge.active {
+  background-color: rgba(34, 197, 94, 0.2);
+  color: #22c55e;
+  border: 1px solid rgba(34, 197, 94, 0.4);
+}
+
+.status-badge.inactive {
+  background-color: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.btn-edit,
+.btn-status {
+  padding: 0.5rem;
+  background: transparent;
+  border: 1px solid rgba(107, 114, 128, 0.5);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+}
+
+.btn-edit:hover {
+  background-color: rgba(164, 255, 0, 0.2);
+  border-color: #a4ff00;
+}
+
+.btn-status:hover {
+  background-color: rgba(124, 58, 237, 0.2);
+  border-color: #7c3aed;
+}
+
+@media (max-width: 768px) {
+  /* ================================================================
+   MANAGEMENT TABLE - ALL PAGES (Branch Employees, etc)
+   ================================================================ */
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  background: transparent;
+  border-radius: 8px;
+}
+
+.management-table {
+  width: 100%;
+  min-width: 1000px;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  background: transparent;
+  table-layout: auto;
+}
+
+/* Table Structure */
+.management-table thead tr,
+.management-table tbody tr {
+  display: table-row;
+}
+
+.management-table thead {
+  background: rgba(30, 41, 59, 0.9);
+  border-bottom: 2px solid rgba(164, 255, 0, 0.3);
+}
+
+.management-table th,
+.management-table td {
+  display: table-cell;
+  padding: 16px 12px;
+  vertical-align: middle;
+  border-bottom: 1px solid rgba(75, 85, 99, 0.3);
+  box-sizing: border-box;
+  color: #e0e0e0;
+}
+
+.management-table th {
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.5px;
+  color: #a4ff00;
+  padding: 14px 12px;
+}
+
+/* Column widths - 6 columns total */
+.management-table th:nth-child(1),
+.management-table td:nth-child(1) {
+  width: 15%;
+  text-align: left;
+}
+
+.management-table th:nth-child(2),
+.management-table td:nth-child(2) {
+  width: 18%;
+  text-align: left;
+}
+
+.management-table th:nth-child(3),
+.management-table td:nth-child(3) {
+  width: 12%;
+  text-align: left;
+}
+
+.management-table th:nth-child(4),
+.management-table td:nth-child(4) {
+  width: 14%;
+  text-align: left;
+}
+
+.management-table th:nth-child(5),
+.management-table td:nth-child(5) {
+  width: 11%;
+  text-align: center;
+}
+
+.management-table th:nth-child(6),
+.management-table td:nth-child(6) {
+  width: 30%;
+  text-align: center;
+  padding: 10px 8px;
+}
+
+/* Row styling */
+.management-table tbody tr {
+  transition: all 0.3s ease;
+}
+
+.management-table tbody tr:nth-child(odd) {
+  background: rgba(30, 41, 59, 0.3);
+}
+
+.management-table tbody tr:nth-child(even) {
+  background: rgba(30, 41, 59, 0.5);
+}
+
+.management-table tbody tr:hover {
+  background: rgba(164, 255, 0, 0.08);
+}
+
+/* Column 5 - Status (NOT actions) */
+.management-table td:nth-child(5) {
+  display: table-cell !important;
+  padding: 12px 8px !important;
+  text-align: center !important;
+  width: 11% !important;
+  flex: none !important;
+}
+
+/* Status Badge Styles */
+.status {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-transform: capitalize;
+}
+
+.status-active {
+  background: rgba(34, 197, 94, 0.2);
+  color: #22c55e;
+  border: 1px solid rgba(34, 197, 94, 0.5);
+}
+
+.status-inactive {
+  background: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.5);
+}
+
+/* Column 6 - Actions (NOT status) */
+.management-table td:nth-child(6) {
+  display: table-cell !important;
+  padding: 8px 6px !important;
+  text-align: center !important;
+  width: 30% !important;
+  flex: none !important;
+}
+
+/* Actions Container */
+.actions {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+  width: 100%;
+}
+
+/* Button Styles */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid;
+  transition: all 0.3s ease;
+  font-size: 0.7rem;
+  flex-shrink: 0;
+  min-height: 36px;
+}
+
+.btn-sm {
+  padding: 6px 10px;
+  font-size: 0.7rem;
+}
+
+.btn-secondary {
+  background: #fef3c7;
+  color: #92400e;
+  border-color: #f59e0b;
+}
+
+.btn-secondary:hover {
+  background: #fde68a;
+  border-color: #d97706;
+  transform: translateY(-1px);
+}
+
+.btn-warning {
+  background: #fee2e2;
+  color: #991b1b;
+  border-color: #ef4444;
+}
+
+.btn-warning:hover {
+  background: #fecaca;
+  border-color: #f87171;
+  transform: translateY(-1px);
+}
+
+.btn-success {
+  background: #dcfce7;
+  color: #166534;
+  border-color: #22c55e;
+}
+
+.btn-success:hover {
+  background: #bbf7d0;
+  border-color: #6ee7b7;
+  transform: translateY(-1px);
+}
+
+.btn-danger {
+  background: #fee2e2;
+  color: #991b1b;
+  border-color: #dc2626;
+}
+
+.btn-danger:hover {
+  background: #fecaca;
+  border-color: #991b1b;
+  transform: translateY(-1px);
+}
+
+/* Row styling */
+.branch-teams-page .management-table tbody tr:nth-child(odd) {
+  background: #ffffff;
+}
+
+.branch-teams-page .management-table tbody tr:nth-child(even) {
+  background: #f9fafb;
+}
+
+.branch-teams-page .management-table tbody tr:hover {
+  background: #f0f9ff;
+}
+
+/* Status cell - Column 3 ONLY */
+.branch-teams-page .status-cell {
+  text-align: center;
+}
+
+.branch-teams-page .status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 120px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.branch-teams-page .status-badge.status-active {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #22c55e;
+}
+
+.branch-teams-page .status-badge.status-inactive {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #ef4444;
+}
+
+/* Actions cell - Column 4 ONLY */
+.branch-teams-page .actions-cell {
+  text-align: center;
+}
+
+.branch-teams-page .action-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Edit Button */
+.branch-teams-page .edit-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 130px;
+  min-height: 46px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid #f59e0b;
+  background: #fef3c7;
+  color: #92400e;
+  transition: all 0.3s ease;
+}
+
+.branch-teams-page .edit-button:hover {
+  background: #fde68a;
+  border-color: #d97706;
+  transform: translateY(-1px);
+}
+
+/* Deactivate Button */
+.branch-teams-page .deactivate-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 130px;
+  min-height: 46px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid #ef4444;
+  background: #fee2e2;
+  color: #991b1b;
+  transition: all 0.3s ease;
+}
+
+.branch-teams-page .deactivate-button:hover {
+  background: #fecaca;
+  border-color: #f87171;
+  transform: translateY(-1px);
+}
+
+/* Activate Button (when team is inactive) */
+.branch-teams-page .deactivate-button.activate {
+  border: 1px solid #22c55e;
+  background: #dcfce7;
+  color: #166534;
+}
+
+.branch-teams-page .deactivate-button.activate:hover {
+  background: #bbf7d0;
+  border-color: #6ee7b7;
+}
+
+
+/* ================================================================
+   BRANCH MANAGEMENT (NON-TEAMS PAGES) - ORIGINAL STYLES
+   ================================================================ */
+
+.branch-management-container {
+    padding: 1rem;
+  }
+
+  .branch-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .branch-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .btn-create-branch {
+    width: 100%;
+    text-align: center;
+  }
+
+  .branches-table-container {
+    overflow-x: auto;
+  }
+
+  .branches-table {
+    min-width: 600px;
+  }
+
+  .branches-table th,
+  .branches-table td {
+    padding: 0.75rem 0.5rem;
+    font-size: 0.85rem;
+  }
+
+  .actions {
+    gap: 0.25rem;
+  }
+
+  .btn-edit,
+  .btn-status {
+    width: 32px;
+    height: 32px;
+    font-size: 0.9rem;
+  }
+}
+
+/* ===============================================
+   BRANCH TEAMS PAGE - CLEAN TABLE LAYOUT
+   =============================================== */
+
+.branch-teams-page .table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  -webkit-overflow-scrolling: touch;
+}
+
+.branch-teams-page .management-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 0.95rem;
+}
+
+/* Table headers */
+.branch-teams-page .management-table thead {
+  background: #f3f4f6;
+  border-bottom: 1px solid #d1d5db;
+}
+
+.branch-teams-page .management-table th {
+  padding: 16px 24px;
+  text-align: left;
+  font-weight: 700;
+  color: #111827;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
+  vertical-align: middle;
+  box-sizing: border-box;
+}
+
+/* Fixed column widths - sum to 100% */
+.branch-teams-page .management-table th:nth-child(1),
+.branch-teams-page .management-table td:nth-child(1) {
+  width: 20%;
+  text-align: left;
+}
+
+.branch-teams-page .management-table th:nth-child(2),
+.branch-teams-page .management-table td:nth-child(2) {
+  width: 18%;
+  text-align: left;
+}
+
+.branch-teams-page .management-table th:nth-child(3),
+.branch-teams-page .management-table td:nth-child(3) {
+  width: 18%;
+  text-align: center;
+}
+
+.branch-teams-page .management-table th:nth-child(4),
+.branch-teams-page .management-table td:nth-child(4) {
+  width: 44%;
+  text-align: center;
+}
+
+/* Table rows */
+.branch-teams-page .management-table tbody tr {
+  border-bottom: 1px solid #e5e7eb;
+  transition: all 0.3s ease;
+}
+
+.branch-teams-page .management-table tbody tr:nth-child(odd) {
+  background: #ffffff;
+}
+
+.branch-teams-page .management-table tbody tr:nth-child(even) {
+  background: #f9fafb;
+}
+
+.branch-teams-page .management-table tbody tr:hover {
+  background: #f0f9ff;
+}
+
+/* Table cells */
+.branch-teams-page .management-table td {
+  padding: 16px 24px;
+  color: #111827;
+  font-weight: 500;
+  vertical-align: middle;
+  box-sizing: border-box;
+}
+
+/* Team Name cell */
+.branch-teams-page .team-name {
+  font-weight: 600;
+  text-align: left;
+}
+
+/* Team Lead cell */
+.branch-teams-page .team-lead {
+  text-align: left;
+}
+
+/* Status cell - contains only the badge */
+.branch-teams-page .management-table td:nth-child(3) {
+  text-align: center;
+  padding: 12px 24px;
+}
+
+/* Status badge - only in Status column */
+.branch-teams-page .status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 110px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.branch-teams-page .status.status-active {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #22c55e;
+}
+
+.branch-teams-page .status.status-inactive {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #ef4444;
+}
+
+/* Actions cell - fourth column only */
+.branch-teams-page .management-table td:nth-child(4) {
+  padding: 12px 24px;
+}
+
+/* Action buttons container */
+.branch-teams-page .actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  flex-direction: row;
+  width: 100%;
+}
+
+/* Action buttons - Edit, Deactivate, Activate */
+.branch-teams-page .btn-sm {
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid;
+  transition: all 0.3s ease;
+  font-size: 0.75rem;
+  flex-shrink: 0;
+}
+
+/* Edit button */
+.branch-teams-page .btn-secondary {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #f59e0b;
+}
+
+.branch-teams-page .btn-secondary:hover {
+  background: #fde68a;
+  border-color: #d97706;
+  transform: translateY(-1px);
+}
+
+/* Deactivate/Warning button */
+.branch-teams-page .btn-warning {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #ef4444;
+}
+
+.branch-teams-page .btn-warning:hover {
+  background: #fecaca;
+  border-color: #f87171;
+  transform: translateY(-1px);
+}
+
+/* Activate/Success button */
+.branch-teams-page .btn-success {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #22c55e;
+}
+
+.branch-teams-page .btn-success:hover {
+  background: #bbf7d0;
+  border-color: #6ee7b7;
+  transform: translateY(-1px);
+}
+
+/* Delete/Danger button */
+.branch-teams-page .btn-danger {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #dc2626;
+}
+
+.branch-teams-page .btn-danger:hover {
+  background: #fecaca;
+  border-color: #991b1b;
+  transform: translateY(-1px);
+}
+

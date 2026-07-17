@@ -1,0 +1,90 @@
+/* =====================================================
+   NOVA LIGHT THEME - Professional, Clean Design
+   Based on NOVA Logo: White, Blue, Indigo, Violet
+   ===================================================== */
+
+:root {
+  /* ============ BACKGROUND COLORS ============ */
+
+  --nova-bg: #f5f8ff;
+  --nova-surface: #ffffff;
+  --nova-surface-soft: #eef4ff;
+  --nova-surface-muted: #e6edfb;
+
+  /* ============ TEXT COLORS ============ */
+
+  --nova-navy: #07143f;
+  --nova-navy-soft: #10245e;
+  --nova-text: #0f172a;
+  --nova-text-secondary: #475569;
+  --nova-text-muted: #64748b;
+
+  /* ============ BRAND COLORS ============ */
+
+  --nova-blue: #1478ff;
+  --nova-blue-dark: #1746d1;
+  --nova-indigo: #3438e8;
+  --nova-violet: #6124ea;
+  --nova-cyan: #0ea5e9;
+
+  /* ============ BORDER COLORS ============ */
+
+  --nova-border: #d7e1f5;
+  --nova-border-strong: #b8c7e6;
+
+  /* ============ SEMANTIC COLORS ============ */
+
+  --nova-success: #15803d;
+  --nova-success-bg: #dcfce7;
+  --nova-success-border: #86efac;
+
+  --nova-warning: #b45309;
+  --nova-warning-bg: #fef3c7;
+  --nova-warning-border: #fbbf24;
+
+  --nova-danger: #b91c1c;
+  --nova-danger-bg: #fee2e2;
+  --nova-danger-border: #f87171;
+
+  --nova-info: #0759b8;
+  --nova-info-bg: #e5f0ff;
+  --nova-info-border: #7ab8ff;
+
+  /* ============ GRADIENTS ============ */
+
+  --nova-gradient: linear-gradient(135deg, #6124ea 0%, #3438e8 38%, #1478ff 72%, #0ea5e9 100%);
+  --nova-gradient-subtle: linear-gradient(135deg, #eef4ff 0%, #f0ebff 100%);
+
+  /* ============ SHADOWS ============ */
+
+  --nova-shadow-sm: 0 4px 6px rgba(15, 23, 42, 0.06);
+  --nova-shadow-md: 0 10px 25px rgba(15, 23, 42, 0.1);
+  --nova-shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.12);
+  --nova-shadow-card: 0 12px 30px rgba(18, 52, 120, 0.08);
+
+  /* ============ TRANSITIONS ============ */
+
+  --nova-transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============ SEMANTIC ALIASES FOR COMPATIBILITY ============ */
+
+:root {
+  /* For legacy components */
+  --primary: var(--nova-blue);
+  --secondary: var(--nova-text-secondary);
+  --text-primary: var(--nova-text);
+  --text-secondary: var(--nova-text-secondary);
+  --bg-light: var(--nova-surface);
+  --bg-primary: var(--nova-bg);
+  --border-color: var(--nova-border);
+}
+
+/* ============ DARK MODE NOT SUPPORTED ============ */
+
+@media (prefers-color-scheme: dark) {
+  /* Force light theme regardless of system preference */
+  :root {
+    color-scheme: light;
+  }
+}

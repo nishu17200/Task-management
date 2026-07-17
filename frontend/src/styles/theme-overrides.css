@@ -1,0 +1,423 @@
+/* =====================================================
+   NOVA THEME OVERRIDES - Apply NOVA colors universally
+   ===================================================== */
+
+/* ============ OVERRIDE OLD VARIABLES ============ */
+
+/* Replace all green/lime with NOVA colors */
+:root {
+  --primary: var(--nova-blue-600) !important;
+  --secondary: var(--nova-text-secondary) !important;
+  --accent: var(--nova-violet-600) !important;
+
+  --gradient-green: var(--nova-gradient) !important;
+  --gradient-cyan: var(--nova-cyan-500) !important;
+  --gradient-accent: var(--nova-violet-500) !important;
+
+  --text-primary: var(--nova-text-primary) !important;
+  --text-secondary: var(--nova-text-secondary) !important;
+  --text-tertiary: var(--nova-text-muted) !important;
+
+  --bg-light: var(--nova-surface) !important;
+  --bg-medium: var(--nova-surface-alt) !important;
+  --bg-dark: var(--nova-navy-900) !important;
+  --bg-darker: var(--nova-navy-950) !important;
+
+  --border-color: var(--nova-border) !important;
+  --shadow-card: var(--shadow-card) !important;
+}
+
+/* ============ FORM OVERRIDES ============ */
+
+input:not([type="checkbox"]):not([type="radio"]),
+textarea,
+select {
+  background: var(--nova-surface) !important;
+  border-color: var(--nova-border) !important;
+  color: var(--nova-text-primary) !important;
+}
+
+input:focus:not([type="checkbox"]):not([type="radio"]),
+textarea:focus,
+select:focus {
+  border-color: var(--nova-blue-600) !important;
+  box-shadow: 0 0 0 4px rgba(18, 104, 237, 0.13) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--nova-text-muted) !important;
+}
+
+/* ============ BUTTON OVERRIDES ============ */
+
+button,
+.btn,
+.button {
+  font-family: 'Inter', sans-serif;
+  transition: all var(--transition-normal);
+}
+
+/* Primary buttons */
+.btn-primary,
+button[type="submit"],
+.submit-btn,
+.action-btn {
+  background: var(--nova-gradient) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: 0 8px 22px rgba(52, 56, 232, 0.28) !important;
+}
+
+.btn-primary:hover,
+button[type="submit"]:hover,
+.submit-btn:hover,
+.action-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(18, 104, 237, 0.34) !important;
+}
+
+/* Secondary buttons */
+.btn-secondary,
+.secondary-btn {
+  background: var(--nova-surface-alt) !important;
+  color: var(--nova-blue-700) !important;
+  border: 1px solid var(--nova-border) !important;
+}
+
+.btn-secondary:hover,
+.secondary-btn:hover {
+  background: var(--nova-border) !important;
+}
+
+/* Danger buttons */
+.btn-danger,
+.delete-btn {
+  background: var(--nova-danger-bg) !important;
+  color: var(--nova-danger) !important;
+  border: 1px solid var(--nova-danger) !important;
+}
+
+.btn-danger:hover,
+.delete-btn:hover {
+  background: var(--nova-danger) !important;
+  color: #ffffff !important;
+}
+
+/* Success buttons */
+.btn-success,
+.save-btn {
+  background: var(--nova-success-bg) !important;
+  color: var(--nova-success) !important;
+  border: 1px solid var(--nova-success) !important;
+}
+
+.btn-success:hover,
+.save-btn:hover {
+  background: var(--nova-success) !important;
+  color: #ffffff !important;
+}
+
+/* ============ TABLE OVERRIDES ============ */
+
+table {
+  width: 100%;
+}
+
+table thead {
+  background: linear-gradient(90deg, var(--nova-navy-900), var(--nova-navy-800)) !important;
+  color: #ffffff !important;
+}
+
+table thead th {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  border-color: transparent !important;
+}
+
+table tbody tr {
+  border-bottom-color: var(--nova-border) !important;
+}
+
+table tbody tr:nth-child(even) {
+  background: var(--nova-surface-alt) !important;
+}
+
+table tbody tr:hover {
+  background: rgba(18, 104, 237, 0.08) !important;
+}
+
+table tbody td {
+  color: var(--nova-text-primary) !important;
+  border-color: var(--nova-border) !important;
+}
+
+/* ============ CARD OVERRIDES ============ */
+
+.card,
+.panel,
+.container-box,
+.info-card,
+.detail-card {
+  background: var(--nova-white) !important;
+  border: 1px solid var(--nova-border) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--shadow-card) !important;
+}
+
+.card:hover,
+.panel:hover,
+.container-box:hover,
+.info-card:hover,
+.detail-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover) !important;
+}
+
+/* ============ MODAL OVERRIDES ============ */
+
+.modal,
+.dialog,
+.modal-content {
+  background: var(--nova-white) !important;
+  border: 1px solid var(--nova-border) !important;
+  border-radius: 20px !important;
+  color: var(--nova-text-primary) !important;
+}
+
+.modal-header,
+.dialog-header {
+  background: linear-gradient(90deg, var(--nova-surface), var(--nova-surface-alt)) !important;
+  border-bottom: 1px solid var(--nova-border) !important;
+}
+
+.modal-backdrop,
+.modal-overlay {
+  background: rgba(3, 8, 30, 0.70) !important;
+  backdrop-filter: blur(6px) !important;
+}
+
+.modal-close,
+.close-btn {
+  background: var(--nova-surface-alt) !important;
+  color: var(--nova-blue-700) !important;
+  border: none !important;
+}
+
+.modal-close:hover,
+.close-btn:hover {
+  background: var(--nova-border) !important;
+}
+
+/* ============ BADGE & STATUS OVERRIDES ============ */
+
+.badge,
+.status-badge,
+.tag {
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 12px;
+  padding: 6px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid;
+}
+
+.badge.new,
+.status-badge.new,
+.badge.assigned {
+  background: #e0efff !important;
+  color: #0759b8 !important;
+  border-color: #7ab8ff !important;
+}
+
+.badge.in-progress,
+.status-badge.in-progress {
+  background: #fef3c7 !important;
+  color: #92400e !important;
+  border-color: #fbbf24 !important;
+}
+
+.badge.completed,
+.status-badge.completed,
+.badge.closed,
+.status-badge.closed {
+  background: #dcfce7 !important;
+  color: #166534 !important;
+  border-color: #4ade80 !important;
+}
+
+.badge.on-hold,
+.status-badge.on-hold {
+  background: #eee8ff !important;
+  color: #6124ea !important;
+  border-color: #d8b4fe !important;
+}
+
+.badge.reopened {
+  background: #e0efff !important;
+  color: #0759b8 !important;
+  border-color: #7ab8ff !important;
+}
+
+.badge.canceled,
+.status-badge.canceled {
+  background: #fee2e2 !important;
+  color: #991b1b !important;
+  border-color: #f87171 !important;
+}
+
+.badge.inactive,
+.status-badge.inactive,
+.badge.deleted {
+  background: #fee2e2 !important;
+  color: #991b1b !important;
+  border-color: #f87171 !important;
+}
+
+/* ============ TEXT COLOR OVERRIDES ============ */
+
+.text-primary {
+  color: var(--nova-text-primary) !important;
+}
+
+.text-secondary {
+  color: var(--nova-text-secondary) !important;
+}
+
+.text-muted,
+.text-tertiary {
+  color: var(--nova-text-muted) !important;
+}
+
+.text-light {
+  color: #c8d6ff !important;
+}
+
+/* ============ SCROLLBAR OVERRIDES ============ */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(18, 104, 237, 0.2);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(18, 104, 237, 0.4);
+}
+
+/* ============ LINK OVERRIDES ============ */
+
+a,
+.link {
+  color: var(--nova-blue-600);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover,
+.link:hover {
+  color: var(--nova-blue-500);
+  text-decoration: underline;
+}
+
+/* ============ LOADING SPINNER ============ */
+
+.loading-spinner,
+.spinner {
+  border-color: rgba(18, 104, 237, 0.2);
+  border-top-color: var(--nova-blue-600);
+}
+
+/* ============ REMOVE LIME/NEON GREEN ============ */
+
+/* Remove all neon green/lime colors */
+[style*="ccff00"],
+[style*="a4ff00"],
+[style*="#ccff00"],
+[style*="#a4ff00"],
+[style*="rgb(204, 255, 0)"],
+[style*="rgb(164, 255, 0)"] {
+  --override-color: var(--nova-blue-600) !important;
+  color: var(--nova-blue-600) !important;
+  background-color: transparent !important;
+  border-color: var(--nova-border) !important;
+}
+
+/* ============ MESSAGE OVERRIDES ============ */
+
+.error-message,
+.alert-error,
+.error {
+  background: var(--nova-danger-bg) !important;
+  color: var(--nova-danger) !important;
+  border-color: var(--nova-danger) !important;
+}
+
+.success-message,
+.alert-success,
+.success {
+  background: var(--nova-success-bg) !important;
+  color: var(--nova-success) !important;
+  border-color: var(--nova-success) !important;
+}
+
+.warning-message,
+.alert-warning,
+.warning {
+  background: var(--nova-warning-bg) !important;
+  color: var(--nova-warning) !important;
+  border-color: var(--nova-warning) !important;
+}
+
+.info-message,
+.alert-info,
+.info {
+  background: #e0efff !important;
+  color: #0759b8 !important;
+  border-color: #7ab8ff !important;
+}
+
+/* ============ HEADING OVERRIDES ============ */
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--nova-text-primary) !important;
+}
+
+h1 {
+  font-weight: 800 !important;
+  letter-spacing: -0.5px;
+}
+
+h2 {
+  font-weight: 700 !important;
+}
+
+h3 {
+  font-weight: 700 !important;
+}
+
+/* ============ FOCUS STATES ============ */
+
+*:focus-visible {
+  outline: 2px solid var(--nova-blue-600) !important;
+  outline-offset: 2px !important;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(18, 104, 237, 0.1) !important;
+}

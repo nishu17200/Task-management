@@ -1,0 +1,560 @@
+/* =====================================================
+   SIDEBAR GRADIENT THEME - Rich Blue/Indigo/Violet/Cyan
+   Professional SaaS with Premium Gradient Design
+   ===================================================== */
+
+:root {
+  /* ============ PRIMARY PALETTE ============ */
+  --color-deep-navy: #111936;
+  --color-royal-blue: #2563eb;
+  --color-indigo: #4f46e5;
+  --color-violet: #7c3aed;
+  --color-cyan: #06b6d4;
+
+  /* ============ BACKGROUND PALETTE ============ */
+  --color-soft-lavender: #f1eeff;
+  --color-ice-blue: #eaf5ff;
+
+  /* ============ SIDEBAR COLORS ============ */
+  --sidebar-bg: linear-gradient(180deg, #ffffff 0%, #f8faff 50%, #f4f7ff 100%);
+  --sidebar-text: #2d3748;
+  --sidebar-text-light: #4a5568;
+  --sidebar-text-active: #2563eb;
+  --sidebar-text-hover: #4f46e5;
+
+  /* ============ BACKGROUND VARIANTS ============ */
+  --sidebar-hover-bg: linear-gradient(90deg, rgba(37, 99, 235, 0.08) 0%, rgba(124, 58, 237, 0.06) 100%);
+  --sidebar-active-bg: linear-gradient(90deg, rgba(37, 99, 235, 0.12) 0%, rgba(124, 58, 237, 0.1) 100%);
+  --sidebar-accent-bg: linear-gradient(135deg, #f1eeff 0%, #eaf5ff 100%);
+
+  /* ============ BORDERS & DIVIDERS ============ */
+  --sidebar-border: #e2e8f0;
+  --sidebar-border-accent: #cbd5e1;
+  --sidebar-divider: linear-gradient(90deg, transparent 0%, #cbd5e1 50%, transparent 100%);
+
+  /* ============ PRIMARY GRADIENT ============ */
+  --gradient-primary: linear-gradient(135deg, #2563eb 0%, #4f46e5 45%, #7c3aed 75%, #06b6d4 100%);
+  --gradient-primary-soft: linear-gradient(135deg, rgba(37, 99, 235, 0.15) 0%, rgba(79, 70, 229, 0.12) 45%, rgba(124, 58, 237, 0.1) 75%, rgba(6, 182, 212, 0.08) 100%);
+  --gradient-avatar: linear-gradient(135deg, #2563eb 0%, #4f46e5 50%, #7c3aed 100%);
+  --gradient-accent-line: linear-gradient(180deg, #2563eb 0%, #4f46e5 25%, #7c3aed 50%, #06b6d4 75%, #2563eb 100%);
+  --gradient-scrollbar: linear-gradient(180deg, #2563eb, #4f46e5, #7c3aed, #06b6d4);
+
+  /* ============ SHADOWS ============ */
+  --shadow-sm: 0 1px 2px rgba(17, 25, 54, 0.05);
+  --shadow-md: 0 4px 12px rgba(37, 99, 235, 0.1);
+  --shadow-lg: 0 8px 24px rgba(37, 99, 235, 0.12);
+
+  /* ============ TRANSITIONS ============ */
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===================== SIDEBAR CONTAINER ===================== */
+
+.sidebar {
+  width: 280px;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--sidebar-border);
+  padding: 16px 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-shadow: 2px 0 8px rgba(37, 99, 235, 0.08);
+  transition: var(--transition);
+}
+
+/* Left accent gradient indicator */
+.sidebar::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--gradient-accent-line);
+  border-radius: 0 2px 2px 0;
+  box-shadow: 1px 0 4px rgba(37, 99, 235, 0.2);
+}
+
+/* ===================== SIDEBAR HEADER/LOGO ===================== */
+
+.sidebar-header {
+  padding: 16px;
+  margin: 8px;
+  text-align: center;
+  border-radius: 12px;
+  background: var(--sidebar-accent-bg);
+  border: 1px solid rgba(37, 99, 235, 0.15);
+  margin-bottom: 16px;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Gradient overlay effect */
+.sidebar-header::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: var(--gradient-primary-soft);
+  opacity: 0;
+  transition: var(--transition);
+  pointer-events: none;
+}
+
+.sidebar-header:hover::after {
+  opacity: 1;
+}
+
+.sidebar-logo-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: var(--transition);
+  position: relative;
+  z-index: 1;
+}
+
+.sidebar-logo-container:hover {
+  transform: scale(1.06);
+}
+
+.sidebar-logo {
+  width: 120px;
+  height: 45px;
+  object-fit: contain;
+  transition: var(--transition);
+  filter: drop-shadow(0 2px 4px rgba(37, 99, 235, 0.15));
+}
+
+/* ===================== SIDEBAR NAVIGATION ===================== */
+
+.sidebar-nav {
+  list-style: none;
+  flex: 1;
+  padding: 8px;
+  margin: 0;
+}
+
+.sidebar-nav li {
+  margin: 6px 0;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: var(--transition);
+  position: relative;
+}
+
+.sidebar-nav a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 16px;
+  color: var(--sidebar-text);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  transition: var(--transition);
+  position: relative;
+  min-height: 48px;
+  border-radius: 10px;
+}
+
+/* Navigation link hover state */
+.sidebar-nav li:hover a {
+  color: var(--sidebar-text-hover);
+  background: var(--sidebar-hover-bg);
+  padding-left: 18px;
+}
+
+/* Active navigation item */
+.sidebar-nav li.active a {
+  color: var(--sidebar-text-active);
+  background: var(--sidebar-active-bg);
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  box-shadow: inset 0 0 8px rgba(37, 99, 235, 0.08);
+}
+
+/* Active left indicator line */
+.sidebar-nav li.active a::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--gradient-primary);
+  border-radius: 0 2px 2px 0;
+  box-shadow: 1px 0 3px rgba(37, 99, 235, 0.3);
+}
+
+.sidebar-nav li.active a {
+  padding-left: 12px;
+}
+
+/* Navigation icons */
+.sidebar-nav a::after {
+  content: attr(data-icon);
+  position: absolute;
+  left: 16px;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar-nav a {
+  padding-left: 50px;
+}
+
+/* ===================== SIDEBAR FOOTER ===================== */
+
+.sidebar-footer {
+  padding: 16px;
+  border-top: 1px solid var(--sidebar-divider);
+  margin-top: auto;
+  background: linear-gradient(180deg, rgba(37, 99, 235, 0.02) 0%, rgba(124, 58, 237, 0.03) 100%);
+  transition: var(--transition);
+}
+
+/* User info section */
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 8px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.5);
+  transition: var(--transition);
+}
+
+.user-info:hover {
+  background: rgba(37, 99, 235, 0.05);
+}
+
+.user-avatar {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  border-radius: 12px;
+  background: var(--gradient-avatar);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 18px;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+  transition: var(--transition);
+}
+
+.user-avatar:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+}
+
+.user-details {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.user-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-deep-navy);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.2;
+}
+
+.user-role {
+  font-size: 10px;
+  color: var(--sidebar-text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Logout button */
+.logout-btn {
+  width: 100%;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.1) 0%, rgba(124, 58, 237, 0.08) 100%);
+  color: var(--sidebar-text-active);
+  border: 1.5px solid rgba(37, 99, 235, 0.2);
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.logout-btn::before {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--gradient-primary);
+  transition: var(--transition);
+  z-index: -1;
+}
+
+.logout-btn:hover {
+  color: white;
+  border-color: var(--sidebar-text-active);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.logout-btn:hover::before {
+  top: 0;
+}
+
+.logout-btn:active {
+  transform: translateY(1px);
+}
+
+/* ===================== SCROLLBAR ===================== */
+
+.sidebar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background: linear-gradient(180deg, rgba(37, 99, 235, 0.05) 0%, rgba(124, 58, 237, 0.03) 100%);
+  border-radius: 4px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: var(--gradient-scrollbar);
+  border-radius: 4px;
+  box-shadow: 0 0 6px rgba(37, 99, 235, 0.2);
+  transition: var(--transition);
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+  box-shadow: 0 0 10px rgba(37, 99, 235, 0.4);
+}
+
+/* ===================== DIVIDER ===================== */
+
+.sidebar-footer::before {
+  content: '';
+  display: block;
+  height: 1px;
+  background: var(--sidebar-divider);
+  margin: -16px -16px 16px -16px;
+  position: relative;
+}
+
+/* ===================== GRADIENT ACCENT ELEMENTS ===================== */
+
+/* Add subtle gradient accent to navigation items on hover */
+.sidebar-nav li:hover a::after {
+  box-shadow: inset 0 -2px 4px rgba(124, 58, 237, 0.1);
+}
+
+/* Glow effect for active items */
+.sidebar-nav li.active a {
+  position: relative;
+}
+
+.sidebar-nav li.active a::after {
+  box-shadow: inset 0 0 8px rgba(37, 99, 235, 0.12);
+}
+
+/* ===================== ANIMATIONS ===================== */
+
+@keyframes slideInNav {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.sidebar-nav li {
+  animation: slideInNav 0.4s ease-out forwards;
+  opacity: 0;
+}
+
+.sidebar-nav li:nth-child(1) { animation-delay: 0.05s; }
+.sidebar-nav li:nth-child(2) { animation-delay: 0.1s; }
+.sidebar-nav li:nth-child(3) { animation-delay: 0.15s; }
+.sidebar-nav li:nth-child(4) { animation-delay: 0.2s; }
+.sidebar-nav li:nth-child(5) { animation-delay: 0.25s; }
+.sidebar-nav li:nth-child(6) { animation-delay: 0.3s; }
+.sidebar-nav li:nth-child(7) { animation-delay: 0.35s; }
+.sidebar-nav li:nth-child(8) { animation-delay: 0.4s; }
+.sidebar-nav li:nth-child(9) { animation-delay: 0.45s; }
+.sidebar-nav li:nth-child(10) { animation-delay: 0.5s; }
+.sidebar-nav li:nth-child(11) { animation-delay: 0.55s; }
+.sidebar-nav li:nth-child(12) { animation-delay: 0.6s; }
+
+/* ===================== RESPONSIVE ===================== */
+
+@media (max-width: 1024px) {
+  .sidebar {
+    width: 260px;
+  }
+
+  .sidebar-nav a {
+    padding: 12px 14px;
+    font-size: 12px;
+    min-height: 46px;
+    gap: 12px;
+  }
+
+  .sidebar-logo {
+    width: 110px;
+    height: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%;
+    height: auto;
+    border-right: none;
+    border-bottom: 2px solid;
+    border-image: var(--gradient-accent-line) 1;
+    padding: 0;
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+    box-shadow: none;
+  }
+
+  .sidebar::before {
+    display: none;
+  }
+
+  .sidebar-header {
+    display: none;
+  }
+
+  .sidebar-nav {
+    display: flex;
+    gap: 4px;
+    padding: 8px;
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .sidebar-nav li {
+    flex-shrink: 0;
+    margin: 0 2px;
+  }
+
+  .sidebar-footer {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .sidebar {
+    width: 100%;
+  }
+
+  .sidebar-nav a {
+    padding: 10px 12px;
+    font-size: 11px;
+    gap: 8px;
+  }
+}
+
+/* ===================== ACCESSIBILITY ===================== */
+
+.sidebar-nav a:focus {
+  outline: 2px solid var(--sidebar-text-active);
+  outline-offset: -2px;
+  border-radius: 8px;
+}
+
+.sidebar-nav a:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* High contrast mode */
+@media (prefers-contrast: more) {
+  .sidebar-nav a {
+    font-weight: 600;
+  }
+
+  .sidebar-nav li.active a {
+    font-weight: 700;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .sidebar-nav a,
+  .sidebar-logo-container,
+  .user-avatar,
+  .logout-btn {
+    transition: none;
+  }
+
+  .sidebar-nav li {
+    animation: none;
+    opacity: 1;
+  }
+
+  .logout-btn::before {
+    transition: none;
+  }
+}
+
+/* Dark mode preference (if applicable) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sidebar-bg: linear-gradient(180deg, #1a202c 0%, #161f36 50%, #151e36 100%);
+    --sidebar-text: #e2e8f0;
+    --sidebar-text-light: #cbd5e1;
+    --sidebar-border: #2d3748;
+  }
+}
+
+/* ===================== PRINT STYLES ===================== */
+
+@media print {
+  .sidebar {
+    display: none;
+  }
+}
+
+/* ===================== UTILITY CLASSES ===================== */
+
+/* Gradient text utility */
+.gradient-text {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Gradient border utility */
+.gradient-border {
+  border: 2px solid;
+  border-image: var(--gradient-primary) 1;
+}

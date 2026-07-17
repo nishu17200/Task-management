@@ -1,0 +1,85 @@
+================================================================================
+                    IMPORT FIX - QUICK REFERENCE
+================================================================================
+
+ERROR:
+  ModuleNotFoundError: No module named 'database'
+
+FIXED BY:
+  Changing 8 incorrect absolute imports to correct relative imports
+
+================================================================================
+
+FILES MODIFIED:
+
+1. backend/app/main.py
+   Line 3:  from database import Base
+   Change: from .database import Base
+
+   Line 4:  from routes.incidents import router as incidents_router
+   Change: from .routes.incidents import router as incidents_router
+
+2. backend/app/models.py
+   Line 3:  from database import Base
+   Change: from .database import Base
+
+3. backend/app/utils.py
+   Line 2:  from models import PriorityLevel, ImpactLevel, UrgencyLevel
+   Change: from .models import PriorityLevel, ImpactLevel, UrgencyLevel
+
+   Line 5:  def calculate_priority(...):"
+   Change: Add 'r' prefix -> r"""
+
+4. backend/app/routes/incidents.py
+   Line 5:  from database import get_db
+   Change: from ..database import get_db
+
+   Line 6:  from models import Incident, IncidentState
+   Change: from ..models import Incident, IncidentState
+
+   Line 7:  from schemas import (
+   Change: from ..schemas import (
+
+   Line 16: from utils import calculate_priority, generate_incident_number
+   Change: from ..utils import calculate_priority, generate_incident_number
+
+================================================================================
+
+IMPORT RULES:
+
+Same folder imports:
+  from .database import Base
+  from .models import Model
+  from .schemas import Schema
+
+Parent folder imports (routes/ -> app/):
+  from ..database import get_db
+  from ..models import Model
+  from ..utils import function
+
+================================================================================
+
+HOW TO RUN:
+
+cd backend
+python -m uvicorn app.main:app --reload
+
+Access:
+  http://localhost:8000
+  http://localhost:8000/docs (API documentation)
+
+================================================================================
+
+VERIFICATION:
+  ✓ All imports fixed
+  ✓ All syntax errors fixed
+  ✓ Import test passed
+  ✓ Backend ready to run
+
+================================================================================
+
+DOCUMENTS:
+  • IMPORT_FIX_SUMMARY.md - Detailed explanation
+  • FIXED_CODE_REFERENCE.md - Complete code
+
+================================================================================

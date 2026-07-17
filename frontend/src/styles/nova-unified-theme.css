@@ -1,0 +1,595 @@
+/* =====================================================
+   NOVA UNIFIED THEME SYSTEM
+   Premium Blue-Indigo-Violet-Cyan SaaS Dashboard
+   Single source of truth for all UI components
+   ===================================================== */
+
+:root {
+  /* ============ CORE COLORS ============ */
+  --nova-navy: #17213f;
+  --nova-dark: #111936;
+  --nova-blue: #2563eb;
+  --nova-indigo: #4f46e5;
+  --nova-violet: #7c3aed;
+  --nova-cyan: #06b6d4;
+
+  /* ============ BACKGROUND COLORS ============ */
+  --nova-bg: #f3f6ff;
+  --nova-soft-blue: #eef4ff;
+  --nova-soft-violet: #f2ecff;
+  --nova-white: #ffffff;
+  --nova-surface: #f8faff;
+
+  /* ============ TEXT COLORS ============ */
+  --nova-text: #33446a;
+  --nova-text-secondary: #475569;
+  --nova-muted: #64748b;
+  --nova-light: #94a3b8;
+
+  /* ============ BORDERS & DIVIDERS ============ */
+  --nova-border: #dce5f5;
+  --nova-border-light: #e5ecfa;
+  --nova-border-soft: #eef4ff;
+
+  /* ============ SEMANTIC COLORS ============ */
+  --nova-error: #ef4444;
+  --nova-error-light: #fee2e2;
+  --nova-success: #10b981;
+  --nova-success-light: #d1fae5;
+  --nova-warning: #f59e0b;
+  --nova-warning-light: #fef3c7;
+  --nova-info: #3b82f6;
+
+  /* ============ PRIMARY GRADIENT ============ */
+  --nova-gradient-primary: linear-gradient(
+    135deg,
+    #2563eb 0%,
+    #4f46e5 42%,
+    #7c3aed 72%,
+    #06b6d4 100%
+  );
+
+  /* ============ GRADIENT VARIANTS ============ */
+  --nova-gradient-soft: linear-gradient(
+    135deg,
+    rgba(37, 99, 235, 0.12),
+    rgba(79, 70, 229, 0.10),
+    rgba(124, 58, 237, 0.08),
+    rgba(6, 182, 212, 0.06)
+  );
+
+  --nova-gradient-avatar: linear-gradient(135deg, #2563eb, #7c3aed, #06b6d4);
+
+  --nova-gradient-accent-line: linear-gradient(
+    180deg,
+    #2563eb,
+    #4f46e5,
+    #7c3aed,
+    #06b6d4
+  );
+
+  /* ============ SHADOWS ============ */
+  --nova-shadow-sm: 0 2px 8px rgba(37, 99, 235, 0.06);
+  --nova-shadow-md: 0 4px 16px rgba(37, 99, 235, 0.10);
+  --nova-shadow-lg: 0 12px 32px rgba(37, 99, 235, 0.14);
+  --nova-shadow-xl: 0 20px 48px rgba(37, 99, 235, 0.16);
+
+  /* ============ TRANSITIONS ============ */
+  --nova-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --nova-transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===================== RESET & GLOBAL ===================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--nova-bg);
+  color: var(--nova-text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===================== INPUT FIELDS - UNIVERSAL FIX ===================== */
+
+input,
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+input[type="search"],
+textarea,
+select {
+  color: var(--nova-text) !important;
+  background: var(--nova-white) !important;
+  -webkit-text-fill-color: var(--nova-text) !important;
+  caret-color: var(--nova-blue);
+  border: 1px solid var(--nova-border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: var(--nova-transition-fast);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--nova-light) !important;
+  -webkit-text-fill-color: var(--nova-light) !important;
+  opacity: 1 !important;
+}
+
+input:hover,
+textarea:hover,
+select:hover {
+  border-color: #aabbea;
+  background: var(--nova-white) !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  background: var(--nova-white) !important;
+  color: var(--nova-text) !important;
+  -webkit-text-fill-color: var(--nova-text) !important;
+  border-color: var(--nova-indigo);
+  box-shadow:
+    0 0 0 4px rgba(79, 70, 229, 0.12),
+    0 8px 22px rgba(37, 99, 235, 0.08);
+}
+
+/* Autofill fix */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-text-fill-color: var(--nova-text) !important;
+  caret-color: var(--nova-blue) !important;
+  -webkit-box-shadow: 0 0 0 1000px var(--nova-white) inset !important;
+  box-shadow: 0 0 0 1000px var(--nova-white) inset !important;
+  transition: background-color 9999s ease-out 0s;
+}
+
+input:-moz-autofill {
+  color: var(--nova-text) !important;
+  background: var(--nova-white) !important;
+}
+
+/* Error state */
+input.is-invalid,
+input.has-error,
+.form-field.has-error input {
+  background: #fffafa !important;
+  border-color: var(--nova-error);
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.08);
+}
+
+/* Success state */
+input.is-valid,
+input.has-success,
+.form-field.has-success input {
+  background: var(--nova-white) !important;
+  border-color: var(--nova-success);
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.07);
+}
+
+/* Disabled state */
+input:disabled,
+input[disabled],
+textarea:disabled,
+select:disabled {
+  background: #f9fafb !important;
+  color: var(--nova-muted) !important;
+  -webkit-text-fill-color: var(--nova-muted) !important;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Select dropdown styling */
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%234f46e5' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+}
+
+select option {
+  background: var(--nova-white);
+  color: var(--nova-text);
+  padding: 8px;
+}
+
+/* ===================== FORM LABELS ===================== */
+
+label,
+.form-label,
+.input-label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--nova-text-secondary) !important;
+  font-size: 13px;
+  font-weight: 600 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+/* ===================== BUTTONS - PRIMARY ===================== */
+
+button,
+.btn,
+.button {
+  font-family: inherit;
+  transition: var(--nova-transition);
+  outline: none;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primary,
+.button-primary,
+button[type="submit"],
+.auth-submit-btn,
+.register-btn {
+  background: var(--nova-gradient-primary);
+  color: white;
+  padding: 12px 28px;
+  border-radius: 10px;
+  font-weight: 700;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.25);
+}
+
+.btn-primary:hover,
+.button-primary:hover,
+button[type="submit"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(79, 70, 229, 0.32);
+}
+
+.btn-primary:active,
+.button-primary:active,
+button[type="submit"]:active {
+  transform: translateY(0);
+}
+
+.btn-primary:disabled,
+.button-primary:disabled,
+button[type="submit"]:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ===================== BUTTONS - SECONDARY ===================== */
+
+.btn-secondary,
+.button-secondary {
+  background: linear-gradient(135deg, var(--nova-soft-blue), var(--nova-soft-violet));
+  color: var(--nova-blue);
+  border: 1px solid var(--nova-border);
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  min-height: 44px;
+}
+
+.btn-secondary:hover,
+.button-secondary:hover {
+  border-color: var(--nova-indigo);
+  color: var(--nova-indigo);
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.12);
+}
+
+/* ===================== LOGOUT BUTTON ===================== */
+
+.logout-btn {
+  color: var(--nova-blue);
+  border: 1px solid rgba(37, 99, 235, 0.25);
+  background: linear-gradient(135deg, #f5f8ff, #f2eeff);
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: var(--nova-transition);
+}
+
+.logout-btn:hover {
+  color: white;
+  background: var(--nova-gradient-primary);
+  border-color: transparent;
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.25);
+  transform: translateY(-1px);
+}
+
+/* ===================== FORM CARDS ===================== */
+
+.card,
+.form-card,
+.auth-card {
+  background: var(--nova-white);
+  border: 1px solid var(--nova-border);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: var(--nova-shadow-md);
+  transition: var(--nova-transition);
+}
+
+.card:hover {
+  border-color: var(--nova-indigo);
+  box-shadow: var(--nova-shadow-lg);
+}
+
+/* ===================== HEADINGS ===================== */
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--nova-navy);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 28px;
+}
+
+h2 {
+  font-size: 24px;
+}
+
+h3 {
+  font-size: 20px;
+}
+
+/* ===================== TEXT UTILITIES ===================== */
+
+.text-primary {
+  color: var(--nova-blue);
+}
+
+.text-success {
+  color: var(--nova-success);
+}
+
+.text-error {
+  color: var(--nova-error);
+}
+
+.text-muted {
+  color: var(--nova-muted);
+}
+
+.text-light {
+  color: var(--nova-light);
+}
+
+/* ===================== BADGES ===================== */
+
+.badge,
+.badge-primary {
+  display: inline-block;
+  padding: 6px 12px;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.12), rgba(79, 70, 229, 0.10));
+  border: 1px solid rgba(79, 70, 229, 0.20);
+  color: var(--nova-blue);
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge-success {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(16, 185, 129, 0.08));
+  border-color: rgba(16, 185, 129, 0.20);
+  color: var(--nova-success);
+}
+
+.badge-error {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.12), rgba(239, 68, 68, 0.08));
+  border-color: rgba(239, 68, 68, 0.20);
+  color: var(--nova-error);
+}
+
+/* ===================== TABLES ===================== */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead th {
+  background: linear-gradient(90deg, rgba(37, 99, 235, 0.08), rgba(124, 58, 237, 0.06));
+  color: var(--nova-navy);
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 700;
+  font-size: 12px;
+  border-bottom: 2px solid var(--nova-border);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+tbody td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--nova-border-light);
+  color: var(--nova-text);
+}
+
+tbody tr {
+  background: var(--nova-white);
+  transition: var(--nova-transition);
+}
+
+tbody tr:hover {
+  background: var(--nova-soft-blue);
+  box-shadow: inset 0 0 8px rgba(37, 99, 235, 0.06);
+}
+
+/* ===================== MODALS & OVERLAYS ===================== */
+
+.modal-overlay {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(6px);
+}
+
+.modal-content {
+  background: var(--nova-white);
+  border-radius: 20px;
+  box-shadow: 0 28px 70px rgba(37, 99, 235, 0.15);
+  border: 1px solid rgba(79, 70, 229, 0.10);
+}
+
+/* ===================== ANIMATIONS ===================== */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ===================== UTILITY CLASSES ===================== */
+
+.gradient-text {
+  background: var(--nova-gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-border {
+  border: 2px solid;
+  border-image: var(--nova-gradient-primary) 1;
+}
+
+.glass-effect {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+.glow-primary {
+  box-shadow: 0 0 20px rgba(37, 99, 235, 0.20);
+}
+
+.glow-accent {
+  box-shadow: 0 0 20px rgba(79, 70, 229, 0.25);
+}
+
+/* ===================== ACCESSIBILITY ===================== */
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ===================== FOCUS STATES ===================== */
+
+*:focus-visible {
+  outline: 2px solid var(--nova-blue);
+  outline-offset: 2px;
+}
+
+button:focus-visible,
+a:focus-visible {
+  border-radius: 4px;
+}
+
+/* ===================== PRINT STYLES ===================== */
+
+@media print {
+  body {
+    background: white;
+  }
+
+  .sidebar,
+  .navbar,
+  .header,
+  .notice-banner {
+    display: none;
+  }
+}
+
+/* ===================== RESPONSIVE ===================== */
+
+@media (max-width: 1024px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  label {
+    font-size: 12px;
+  }
+
+  input,
+  textarea,
+  select {
+    padding: 11px 12px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  input,
+  textarea,
+  select {
+    padding: 10px 11px;
+    font-size: 14px;
+  }
+
+  .card,
+  .form-card {
+    padding: 16px;
+  }
+}

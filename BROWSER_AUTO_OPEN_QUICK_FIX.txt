@@ -1,0 +1,86 @@
+================================================================================
+                  BROWSER AUTO-OPEN FIX - QUICK REFERENCE
+================================================================================
+
+PROBLEM:
+  ❌ Browser wasn't opening automatically when running: npm run dev
+
+ROOT CAUSE:
+  frontend/.env had: BROWSER=none
+  This setting tells Create React App to NOT open any browser
+
+SOLUTION:
+  Changed frontend/.env from: BROWSER=none
+  Changed frontend/.env to:   BROWSER=chrome
+
+FILE MODIFIED:
+  frontend/.env
+
+LINES CHANGED:
+  Line 3: BROWSER=none  →  BROWSER=chrome
+
+================================================================================
+
+BEFORE (.env):
+  REACT_APP_API_URL=http://localhost:8000
+  REACT_APP_API_BASE_PATH=/api
+  BROWSER=none                    ❌ Browser won't open
+  SKIP_PREFLIGHT_CHECK=true
+
+AFTER (.env):
+  REACT_APP_API_URL=http://localhost:8000
+  REACT_APP_API_BASE_PATH=/api
+  BROWSER=chrome                  ✓ Browser opens automatically
+  SKIP_PREFLIGHT_CHECK=true
+
+================================================================================
+
+HOW IT WORKS:
+
+When you run: npm run dev
+
+React Scripts starts → Code compiles → Server listens on :3000 →
+Chrome opens automatically → App loads → You're coding!
+
+================================================================================
+
+BROWSER OPTIONS:
+
+BROWSER=chrome      → Opens Google Chrome (CURRENT)
+BROWSER=firefox     → Opens Mozilla Firefox
+BROWSER=edge        → Opens Microsoft Edge
+BROWSER=none        → Doesn't open any browser (manual open needed)
+
+To change: Edit frontend/.env and set BROWSER to your preference
+
+================================================================================
+
+FINAL COMMAND:
+
+cd frontend && npm run dev
+
+Result:
+  ✓ Server starts
+  ✓ Code compiles
+  ✓ Chrome browser opens automatically
+  ✓ App loads at http://localhost:3000
+
+================================================================================
+
+WHAT CHANGED:
+
+Files Modified:       1
+  ✓ frontend/.env
+
+Lines Changed:        1
+  ✓ BROWSER=none → BROWSER=chrome
+
+UI Components:        PRESERVED (No changes)
+Business Logic:       PRESERVED (No changes)
+Project Structure:    PRESERVED (No changes)
+
+================================================================================
+
+STATUS: ✅ FIXED - Browser will now open automatically
+
+================================================================================

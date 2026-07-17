@@ -1,0 +1,281 @@
+/* =====================================================
+   NOVA FORM CONTROLS SYSTEM - Light Theme
+   Unified input, select, textarea styling
+   ===================================================== */
+
+/* ===== BASE FORM ELEMENTS ===== */
+input:not([type="checkbox"]):not([type="radio"]),
+textarea,
+select,
+.nova-input,
+.nova-select,
+.nova-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  color: #0f172a !important;
+  background-color: #ffffff !important;
+  border: 1px solid #b8c8e8 !important;
+  border-radius: 12px;
+  font: inherit;
+  opacity: 1;
+  -webkit-text-fill-color: #0f172a !important;
+  caret-color: #1478ff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+/* ===== INPUT & SELECT DIMENSIONS ===== */
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+.nova-input,
+.nova-select {
+  min-height: 52px;
+  padding: 0 15px;
+  display: flex;
+  align-items: center;
+}
+
+/* ===== TEXTAREA ===== */
+textarea,
+.nova-textarea {
+  min-height: 120px;
+  padding: 14px 15px;
+  resize: vertical;
+  font-family: inherit;
+  line-height: 1.5;
+}
+
+/* ===== PASSWORD FIELDS ===== */
+input[type="password"] {
+  color: #0f172a !important;
+  background: #ffffff !important;
+  -webkit-text-fill-color: #0f172a !important;
+  letter-spacing: 0.3em;
+}
+
+/* ===== DATE/TIME FIELDS ===== */
+input[type="date"],
+input[type="time"],
+input[type="datetime-local"],
+input[type="month"],
+input[type="week"] {
+  color: #0f172a !important;
+  background-color: #ffffff !important;
+  color-scheme: light;
+}
+
+/* ===== EMAIL FIELDS ===== */
+input[type="email"] {
+  color: #0f172a !important;
+  background: #ffffff !important;
+  -webkit-text-fill-color: #0f172a !important;
+}
+
+/* ===== SELECT OPTIONS ===== */
+select,
+select option {
+  color: #0f172a !important;
+  background-color: #ffffff !important;
+}
+
+/* ===== PLACEHOLDER TEXT ===== */
+input::placeholder,
+textarea::placeholder,
+.nova-input::placeholder,
+.nova-textarea::placeholder {
+  color: #71809d !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: #71809d !important;
+}
+
+/* ===== FOCUS STATE ===== */
+input:focus,
+textarea:focus,
+select:focus,
+.nova-input:focus,
+.nova-select:focus,
+.nova-textarea:focus {
+  outline: none;
+  color: #0f172a !important;
+  background-color: #ffffff !important;
+  border-color: #1478ff !important;
+  box-shadow: 0 0 0 4px rgba(20, 120, 255, 0.14) !important;
+  -webkit-text-fill-color: #0f172a !important;
+}
+
+/* ===== ACTIVE STATE ===== */
+input:active,
+textarea:active,
+select:active {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  -webkit-text-fill-color: #0f172a !important;
+}
+
+/* ===== AUTOFILL FIX - CRITICAL ===== */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus {
+  -webkit-text-fill-color: #0f172a !important;
+  caret-color: #1478ff;
+  border: 1px solid #1478ff !important;
+  box-shadow: 0 0 0 1000px #ffffff inset !important;
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+  transition: background-color 9999s ease-out 0s;
+}
+
+input:-webkit-autofill::first-line,
+textarea:-webkit-autofill::first-line {
+  color: #0f172a !important;
+  font-family: inherit;
+}
+
+/* ===== AUTOFILL (Standard) ===== */
+input:autofill,
+textarea:autofill,
+select:autofill {
+  color: #0f172a !important;
+  background-color: #ffffff !important;
+  -webkit-text-fill-color: #0f172a !important;
+}
+
+/* ===== DISABLED STATE ===== */
+input:disabled,
+textarea:disabled,
+select:disabled,
+.nova-input:disabled,
+.nova-select:disabled,
+.nova-textarea:disabled {
+  color: #334155 !important;
+  background-color: #eef4ff !important;
+  border-color: #ccd8ee !important;
+  opacity: 1;
+  cursor: not-allowed;
+  -webkit-text-fill-color: #334155 !important;
+}
+
+/* ===== READ-ONLY STATE ===== */
+input[readonly],
+textarea[readonly],
+select[readonly],
+.nova-input[readonly],
+.nova-textarea[readonly] {
+  color: #334155 !important;
+  background-color: #eef4ff !important;
+  border-color: #ccd8ee !important;
+  opacity: 1;
+  cursor: default;
+  -webkit-text-fill-color: #334155 !important;
+}
+
+/* ===== VALIDATION - ERROR STATE ===== */
+input[aria-invalid="true"],
+textarea[aria-invalid="true"],
+select[aria-invalid="true"],
+.field-error input,
+.field-error textarea,
+.field-error select,
+.nova-input[aria-invalid="true"],
+.nova-textarea[aria-invalid="true"],
+.nova-select[aria-invalid="true"] {
+  border-color: #dc2626 !important;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12) !important;
+}
+
+/* ===== LABELS ===== */
+.form-group label,
+.nova-field label,
+.auth-form label,
+label {
+  display: block;
+  margin-bottom: 8px;
+  color: #0f172a !important;
+  font-weight: 700;
+  opacity: 1;
+  -webkit-text-fill-color: #0f172a !important;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+/* ===== REQUIRED INDICATOR ===== */
+.form-group label span,
+.nova-field label span,
+.auth-form label span,
+label span {
+  color: #dc2626 !important;
+  margin-left: 4px;
+}
+
+/* ===== FORM GROUP ===== */
+.form-group,
+.nova-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+  width: 100%;
+}
+
+/* ===== HELP TEXT ===== */
+.form-group small,
+.nova-field small,
+.field-hint,
+.form-hint {
+  color: #71809d;
+  font-size: 12px;
+  margin-top: 4px;
+  font-weight: 400;
+}
+
+/* ===== ERROR MESSAGE ===== */
+.form-group .error-message,
+.nova-field .error-message,
+.field-error-message,
+.error-text {
+  color: #dc2626;
+  font-size: 12px;
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+/* ===== SUCCESS MESSAGE ===== */
+.form-group .success-message,
+.nova-field .success-message,
+.field-success-message,
+.success-text {
+  color: #10b981;
+  font-size: 12px;
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+/* ===== FOCUS-WITHIN ===== */
+.form-group:focus-within label,
+.nova-field:focus-within label {
+  color: #1478ff;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  textarea,
+  select,
+  .nova-input,
+  .nova-select,
+  .nova-textarea {
+    font-size: 16px;
+    min-height: 48px;
+  }
+
+  textarea,
+  .nova-textarea {
+    min-height: 100px;
+  }
+}

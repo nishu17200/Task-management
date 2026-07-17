@@ -1,0 +1,238 @@
+/* ============================================
+   TASK DETAIL PAGE - PREMIUM LABEL STYLING
+   ============================================ */
+
+/* Task Detail Labels - Premium Appearance */
+.card strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #8B9DFF;
+  text-shadow: 0 0 8px rgba(139, 157, 255, 0.25);
+  margin-bottom: 8px;
+  transition: all 0.3s ease;
+}
+
+/* Hover effect for labels */
+.card strong:hover {
+  color: #A9B7FF;
+  text-shadow: 0 0 12px rgba(169, 183, 255, 0.4);
+}
+
+/* Task Detail Values */
+.card p {
+  font-size: 18px;
+  font-weight: 500;
+  color: #F5F7FF;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Modal Labels */
+.modal-body strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #8B9DFF;
+  text-shadow: 0 0 8px rgba(139, 157, 255, 0.25);
+  margin-bottom: 8px;
+  transition: all 0.3s ease;
+}
+
+.modal-body strong:hover {
+  color: #A9B7FF;
+  text-shadow: 0 0 12px rgba(169, 183, 255, 0.4);
+}
+
+/* Form Labels */
+.form-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #8B9DFF;
+  text-shadow: 0 0 8px rgba(139, 157, 255, 0.25);
+  margin-bottom: 8px;
+  transition: all 0.3s ease;
+}
+
+.form-group label:hover {
+  color: #A9B7FF;
+  text-shadow: 0 0 12px rgba(169, 183, 255, 0.4);
+}
+
+/* Status Info Section Labels */
+.card > div[style*="display: flex"] strong {
+  display: inline;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #8B9DFF;
+  text-shadow: 0 0 8px rgba(139, 157, 255, 0.25);
+  margin-right: 8px;
+}
+
+.card > div[style*="display: flex"] strong:hover {
+  color: #A9B7FF;
+  text-shadow: 0 0 12px rgba(169, 183, 255, 0.4);
+}
+
+/* Ensure proper spacing between label and value */
+.card > div[style*="gridTemplateColumns"] > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card > div[style*="gridTemplateColumns"] > div > strong {
+  margin-bottom: 0;
+}
+
+.card > div[style*="gridTemplateColumns"] > div > p {
+  margin-top: 0;
+}
+
+/* Modal header styling */
+.modal-header h2 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #F5F7FF;
+  margin: 0;
+}
+
+/* Ensure badge values stay unchanged */
+.badge {
+  color: inherit;
+}
+
+/* Resolution Notes Section */
+.card div[style*="gridColumn"] {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card div[style*="gridColumn"] strong {
+  margin-bottom: 0;
+}
+
+.card div[style*="gridColumn"] p {
+  margin-top: 0;
+}
+
+/* Timestamp section styling */
+.card > div[style*="fontSize: 12px"] strong {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #8B9DFF;
+  text-shadow: 0 0 8px rgba(139, 157, 255, 0.25);
+  margin-bottom: 6px;
+  transition: all 0.3s ease;
+}
+
+.card > div[style*="fontSize: 12px"] strong:hover {
+  color: #A9B7FF;
+  text-shadow: 0 0 12px rgba(169, 183, 255, 0.4);
+}
+
+.card > div[style*="fontSize: 12px"] p {
+  font-size: 14px;
+  font-weight: 400;
+  color: #D1D5DB;
+  margin: 0;
+}
+
+/* Required field indicator */
+span[style*="color: red"] {
+  color: #ccff00 !important;
+  font-weight: 700;
+  text-shadow: 0 0 8px rgba(255, 22, 84, 0.3);
+}
+
+/* Ensure contrast and readability */
+@media (prefers-contrast: more) {
+  .card strong {
+    color: #A9B7FF;
+    text-shadow: 0 0 12px rgba(139, 157, 255, 0.35);
+  }
+
+  .form-group label {
+    color: #A9B7FF;
+    text-shadow: 0 0 12px rgba(139, 157, 255, 0.35);
+  }
+
+  .modal-body strong {
+    color: #A9B7FF;
+    text-shadow: 0 0 12px rgba(139, 157, 255, 0.35);
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .card strong {
+    color: #8B9DFF;
+    text-shadow: 0 0 8px rgba(139, 157, 255, 0.25);
+  }
+
+  .form-group label {
+    color: #8B9DFF;
+    text-shadow: 0 0 8px rgba(139, 157, 255, 0.25);
+  }
+
+  .modal-body strong {
+    color: #8B9DFF;
+    text-shadow: 0 0 8px rgba(139, 157, 255, 0.25);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .card strong {
+    font-size: 11px;
+  }
+
+  .card p {
+    font-size: 16px;
+  }
+
+  .card > div[style*="fontSize: 12px"] p {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .card strong {
+    font-size: 10px;
+  }
+
+  .card p {
+    font-size: 15px;
+  }
+
+  .card > div[style*="fontSize: 12px"] p {
+    font-size: 12px;
+  }
+}
+
+/* Print styling */
+@media print {
+  .card strong {
+    text-shadow: none;
+    color: #8B9DFF;
+  }
+
+  .card p {
+    color: #000;
+  }
+}
+
+

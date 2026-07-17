@@ -1,0 +1,335 @@
+/* =====================================================
+   NOVA AUTH PAGES - Official Light Theme
+   Login, Register, Forgot Password
+   ===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, var(--nova-bg) 0%, var(--nova-page-bg) 100%);
+  color: var(--nova-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+.auth-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  width: 100%;
+  padding: 20px;
+  background: linear-gradient(135deg, var(--nova-bg) 0%, var(--nova-page-bg) 100%);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 480px;
+  padding: 32px;
+  background: var(--nova-surface);
+  border: 1px solid var(--nova-border);
+  border-radius: 16px;
+  box-shadow: var(--nova-shadow-lg);
+}
+
+.auth-logo {
+  width: min(280px, 90vw);
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto 24px;
+  display: block;
+  border-radius: 10px;
+}
+
+.auth-title {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--nova-primary-dark);
+  margin: 0 0 6px 0;
+  letter-spacing: -0.5px;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.auth-subtitle {
+  font-size: 13px;
+  color: var(--nova-text-soft);
+  margin: 0;
+  text-align: center;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.auth-error {
+  background: var(--nova-danger-bg);
+  border: 1px solid #f87171;
+  color: var(--nova-danger);
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin: 14px 0;
+  font-size: 12px;
+  text-align: center;
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+.auth-success {
+  background: var(--nova-success-bg);
+  border: 1px solid #86efac;
+  color: var(--nova-success);
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin: 14px 0;
+  font-size: 12px;
+  text-align: center;
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 26px 0 18px 0;
+  width: 100%;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+}
+
+.form-group small {
+  color: var(--nova-text-muted);
+  font-size: 11px;
+  margin-top: 3px;
+  font-weight: 400;
+}
+
+.form-group label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--nova-text);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  display: block;
+  margin-bottom: 5px;
+  opacity: 1;
+}
+
+.form-group label span {
+  color: var(--nova-danger);
+  margin-left: 2px;
+}
+
+.form-group input,
+.form-group select {
+  padding: 10px 12px;
+  background-color: #ffffff !important;
+  border: 1px solid var(--nova-border) !important;
+  border-radius: 8px;
+  color: var(--nova-text) !important;
+  font-size: 13px;
+  font-family: 'Inter', sans-serif;
+  transition: var(--nova-transition);
+  width: 100%;
+  -webkit-text-fill-color: var(--nova-text) !important;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--nova-blue) !important;
+  box-shadow: 0 0 0 3px rgba(20, 120, 255, 0.1);
+  background: #ffffff !important;
+  color: var(--nova-text) !important;
+  -webkit-text-fill-color: var(--nova-text) !important;
+}
+
+.form-group input:active,
+.form-group select:active {
+  background: #ffffff !important;
+  color: var(--nova-text) !important;
+  -webkit-text-fill-color: var(--nova-text) !important;
+}
+
+.form-group input::placeholder {
+  color: var(--nova-text-soft);
+  -webkit-text-fill-color: var(--nova-text-soft) !important;
+  opacity: 1;
+}
+
+/* ===== AUTOFILL FIX - CRITICAL ===== */
+.form-group input:-webkit-autofill,
+.form-group input:-webkit-autofill:hover,
+.form-group input:-webkit-autofill:focus,
+.form-group input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+  box-shadow: 0 0 0 1000px #ffffff inset !important;
+  -webkit-text-fill-color: var(--nova-text) !important;
+  color: var(--nova-text) !important;
+  background-color: #ffffff !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+.form-group input:-webkit-autofill::first-line {
+  color: var(--nova-text) !important;
+}
+
+.auth-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 20px 0 14px 0;
+  width: 100%;
+}
+
+.auth-submit-btn,
+.auth-btn {
+  padding: 11px 18px;
+  background: var(--nova-gradient);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--nova-transition);
+  font-family: 'Inter', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  box-shadow: 0 4px 12px rgba(90, 45, 255, 0.2);
+}
+
+.auth-submit-btn:hover,
+.auth-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(90, 45, 255, 0.3);
+}
+
+.auth-submit-btn:active,
+.auth-btn:active {
+  transform: translateY(0);
+}
+
+.auth-submit-btn:disabled,
+.auth-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.auth-footer {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--nova-border-soft);
+  text-align: center;
+  font-size: 12px;
+  color: var(--nova-text-soft);
+  line-height: 1.6;
+}
+
+.auth-footer a {
+  color: var(--nova-blue);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color var(--nova-transition);
+}
+
+.auth-footer a:hover {
+  color: var(--nova-primary-dark);
+  text-decoration: underline;
+}
+
+.auth-links {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+  font-size: 12px;
+}
+
+.auth-links a {
+  color: var(--nova-blue);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color var(--nova-transition);
+}
+
+.auth-links a:hover {
+  color: var(--nova-primary-dark);
+}
+
+.auth-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--nova-blue);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.auth-spinner {
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--nova-surface-soft);
+  border-top-color: var(--nova-blue);
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 768px) {
+  .auth-card {
+    padding: 24px 18px;
+    border-radius: 14px;
+  }
+
+  .auth-title {
+    font-size: 22px;
+  }
+
+  .auth-logo {
+    width: min(240px, 85vw);
+    margin: 0 auto 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-container {
+    padding: 14px;
+  }
+
+  .auth-card {
+    padding: 18px;
+  }
+
+  .auth-title {
+    font-size: 18px;
+  }
+
+  .auth-form {
+    gap: 11px;
+  }
+
+  .auth-buttons {
+    margin: 16px 0 10px 0;
+  }
+}

@@ -1,0 +1,288 @@
+================================================================================
+ATTENDANCE PHASE 2: EMPLOYEE ATTENDANCE BACKEND APIS - QUICK REFERENCE
+================================================================================
+
+STATUS: ✅ COMPLETE & READY FOR DEPLOYMENT
+DATE: July 4, 2026
+
+================================================================================
+WHAT WAS IMPLEMENTED
+================================================================================
+
+4 REST APIs:
+  ✓ GET  /api/attendance/today
+  ✓ POST /api/attendance/check-in
+  ✓ POST /api/attendance/check-out
+  ✓ GET  /api/attendance/my-history
+
+All APIs require JWT authentication (Bearer token)
+
+================================================================================
+FILES CHANGED
+================================================================================
+
+NEW:
+  ✓ backend/app/routes/attendance.py (268 lines)
+
+MODIFIED:
+  ✓ backend/app/schemas.py (added 4 Pydantic models)
+  ✓ backend/app/main.py (added router import and registration)
+
+BACKUPS:
+  → safe_backups/attendance_phase_2_employee_backend/
+    - attendance.py (new file)
+    - schemas.py (updated)
+    - main.py (updated)
+    - schemas.py.backup (original)
+    - main.py.backup (original)
+
+================================================================================
+API QUICK GUIDE
+================================================================================
+
+[1] GET /api/attendance/today
+    Purpose: Get today's attendance record
+    Auth: JWT required
+    Params: None
+    Return: { record: {...}, status: "NOT_CHECKED_IN"|"CHECKED_IN"|"CHECKED_OUT" }
+    Status: 200 (success), 401 (auth), 403 (inactive)
+
+[2] POST /api/attendance/check-in
+    Purpose: Check in for the day
+    Auth: JWT required
+    Body: { work_mode: "OFFICE"|"WFH", wfh_reason?: "..." }
+    OFFICE: No reason needed, status = PRESENT
+    WFH: Reason required, status = WFH_PENDING
+    Return: AttendanceRecord
+    Status: 200 (success), 400 (duplicate/validation), 401, 403
+
+[3] POST /api/attendance/check-out
+    Purpose: Check out for the day
+    Auth: JWT required
+    Body: Empty
+    Return: AttendanceRecord (with check_out_time and total_work_seconds)
+    Status: 200 (success), 400 (not checked in/duplicate), 401, 403
+
+[4] GET /api/attendance/my-history
+    Purpose: Get user's attendance history
+    Auth: JWT required
+    Params: start_date? (YYYY-MM-DD), end_date? (YYYY-MM-DD)
+    Return: { total_records: N, records: [...] }
+    Status: 200 (success), 400 (invalid date), 401, 403
+
+================================================================================
+TESTING CHECKLIST
+================================================================================
+
+✓ Backend starts without errors
+✓ Attendance routes registered (return 401 without auth)
+✓ GET /attendance/today works with valid token
+✓ POST /attendance/check-in creates record
+✓ Duplicate check-in returns 400
+✓ POST /attendance/check-out sets check_out_time
+✓ Duplicate check-out returns 400
+✓ GET /attendance/my-history returns records
+✓ WFH without reason returns 400
+✓ All existing APIs still work
+✓ No data loss
+✓ No breaking changes
+
+================================================================================
+DEPLOYMENT
+================================================================================
+
+1. Copy files from safe_backups to backend/app/
+   - attendance.py → backend/app/routes/
+   - schemas.py → backend/app/
+   - main.py → backend/app/
+
+2. Start backend:
+   python -m uvicorn app.main:app --reload
+
+3. Verify routes exist:
+   curl http://127.0.0.1:8000/api/attendance/today (should get 401 or 403)
+
+4. Get token and test:
+   POST /api/auth/login
+   GET /api/attendance/today (with Authorization header)
+
+================================================================================
+KEY FEATURES
+================================================================================
+
+✓ JWT Authentication: All endpoints require valid token
+✓ User Isolation: Employees only see own records
+✓ WFH Support: Check-in with "WFH" mode, requires reason
+✓ OFFICE Support: Check-in with "OFFICE" mode, status = PRESENT
+✓ Time Calculation: Automatic total_work_seconds on check-out
+✓ UTC Timezone: All times in UTC, timezone-safe arithmetic
+✓ Duplicate Prevention: Can't check-in/out twice same day
+✓ Date Filtering: History supports date range queries
+✓ Error Handling: Clear 400 error messages
+✓ Backward Compatible: No breaking changes
+
+================================================================================
+VALIDATION RULES
+================================================================================
+
+Check-In:
+  - work_mode must be "OFFICE" or "WFH"
+  - WFH requires non-empty wfh_reason
+  - Cannot check in twice same day
+  - Returns 400 with message if validation fails
+
+Check-Out:
+  - Must have checked in first
+  - Cannot check out twice same day
+  - Returns 400 if not checked in
+  - Returns 400 if already checked out
+
+History:
+  - Date format: YYYY-MM-DD only
+  - Invalid format returns 400
+  - Date range is inclusive
+  - Only returns current user's records
+
+================================================================================
+DATETIME HANDLING
+================================================================================
+
+All datetimes are UTC timezone-aware internally
+Database stores naive UTC format
+API returns ISO-8601 UTC (e.g., 2026-07-04T09:15:30Z)
+
+Safe implementation using:
+  - get_utc_now() from timezone_utils (timezone-aware UTC)
+  - normalize_datetime() helper (converts to naive UTC)
+  - Safe subtraction for total_work_seconds calculation
+
+No "can't subtract offset-naive and offset-aware" errors
+
+================================================================================
+AUTHORIZATION MODEL
+================================================================================
+
+Any Employee can:
+  ✓ Check in
+  ✓ Check out
+  ✓ View own today record
+  ✓ View own history
+  ✓ Filter history by date
+
+Any Employee CANNOT:
+  ✗ View other users' records
+  ✗ Approve WFH
+  ✗ Reject WFH
+  ✗ Mark absent
+  ✗ Modify records
+
+Admin/HR features reserved for Phase 3+
+
+================================================================================
+CODE STATISTICS
+================================================================================
+
+New Code:
+  - attendance.py: 268 lines
+  - schemas.py: +37 lines
+  - main.py: +2 lines
+  Total Added: 307 lines
+
+Files Modified: 3
+Files Created: 1
+Files Deleted: 0
+Breaking Changes: 0
+Database Changes: 0 (uses Phase 1 table)
+
+================================================================================
+WHAT'S NOT INCLUDED
+================================================================================
+
+❌ Admin/HR APIs
+❌ WFH Approval/Rejection
+❌ Absence Management
+❌ Leave Management
+❌ Frontend Pages
+❌ Navbar Integration
+❌ Reports
+❌ Email Notifications
+
+These are planned for Phase 3+
+
+================================================================================
+DOCUMENTATION FILES
+================================================================================
+
+In project root:
+  - ATTENDANCE_PHASE_2_COMPLETION_REPORT.md (full report)
+  - ATTENDANCE_PHASE_2_QUICK_REFERENCE.txt (this file)
+
+In safe_backups/attendance_phase_2_employee_backend/:
+  - attendance.py (new router)
+  - schemas.py (with new models)
+  - main.py (with registration)
+  - schemas.py.backup (original)
+  - main.py.backup (original)
+
+================================================================================
+TECH STACK
+================================================================================
+
+Framework: FastAPI
+ORM: SQLAlchemy
+Database: SQLite (existing)
+Auth: JWT (existing)
+Datetime: timezone-aware UTC
+Response Format: JSON with Pydantic models
+
+No new external dependencies required
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+Route returns 404:
+  → Check if attendance.py is in backend/app/routes/
+  → Check if router is registered in main.py
+  → Restart backend
+
+Route returns 401:
+  → Add Authorization header with Bearer token
+  → This is expected behavior
+
+Route returns 403:
+  → User might be inactive
+  → Check user status in database
+
+Duplicate check-in error:
+  → Already checked in today
+  → Call GET /today to see current record
+  → WFH rejection with no reason:
+    → Add wfh_reason field to request body
+
+DateTime calculation issues:
+  → All datetimes are UTC
+  → normalize_datetime() handles conversions
+  → check total_work_seconds is positive
+
+================================================================================
+ROLLBACK
+================================================================================
+
+If needed, quickly revert:
+
+1. Restore files:
+   cp safe_backups/attendance_phase_2_employee_backend/schemas.py.backup backend/app/schemas.py
+   cp safe_backups/attendance_phase_2_employee_backend/main.py.backup backend/app/main.py
+
+2. Delete attendance router:
+   rm backend/app/routes/attendance.py
+
+3. Restart backend:
+   python -m uvicorn app.main:app --reload
+
+No database changes needed.
+
+================================================================================
+STATUS: ✅ IMPLEMENTATION COMPLETE - READY FOR DEPLOYMENT
+================================================================================

@@ -1,0 +1,328 @@
+/* =====================================================
+   CREATE TASK FORM - COLOR CONTRAST FIX
+   ===================================================== */
+
+/* Form container scoped styles */
+.create-task-form {
+  width: 100%;
+}
+
+/* All inputs, selects, and textareas */
+.create-task-form input,
+.create-task-form select,
+.create-task-form textarea {
+  width: 100%;
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+  -webkit-text-fill-color: #f8fafc !important;
+  border: 1px solid rgba(186, 255, 0, 0.4);
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Placeholder text */
+.create-task-form input::placeholder,
+.create-task-form textarea::placeholder {
+  color: #94a3b8 !important;
+  opacity: 1 !important;
+}
+
+/* Read-only fields */
+.create-task-form input[readonly],
+.create-task-form textarea[readonly] {
+  color: #f8fafc !important;
+  -webkit-text-fill-color: #f8fafc !important;
+  opacity: 1 !important;
+  background-color: #1e293b !important;
+  border-color: rgba(186, 255, 0, 0.3);
+  cursor: not-allowed;
+}
+
+/* Disabled fields */
+.create-task-form input:disabled,
+.create-task-form select:disabled,
+.create-task-form textarea:disabled {
+  color: #cbd5e1 !important;
+  -webkit-text-fill-color: #cbd5e1 !important;
+  opacity: 1 !important;
+  background-color: #1e293b !important;
+  border-color: rgba(186, 255, 0, 0.2);
+  cursor: not-allowed;
+}
+
+/* Select options styling */
+.create-task-form select option {
+  color: #f8fafc !important;
+  background-color: #111827 !important;
+  padding: 8px;
+}
+
+.create-task-form select option:checked {
+  background: linear-gradient(#baff00, #baff00) !important;
+  background-color: #baff00 !important;
+  color: #1e293b !important;
+}
+
+/* Focus state */
+.create-task-form input:focus,
+.create-task-form select:focus,
+.create-task-form textarea:focus {
+  outline: none;
+  border-color: #baff00;
+  box-shadow: 0 0 0 3px rgba(186, 255, 0, 0.15);
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+}
+
+/* Labels - dark text on light form background */
+.create-task-form .form-group label {
+  color: #1e293b !important;
+  font-weight: 700 !important;
+  opacity: 1 !important;
+  display: block;
+  margin-bottom: 10px;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+/* Required star */
+.create-task-form .form-group label span {
+  color: #ef4444 !important;
+  margin-left: 2px;
+}
+
+/* Helper/error text */
+.create-task-form .helper-text,
+.create-task-form .error-message,
+.create-task-form .alert {
+  color: #52627a !important;
+}
+
+/* Form group spacing */
+.create-task-form .form-group {
+  margin-bottom: 20px;
+}
+
+.create-task-form .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 768px) {
+  .create-task-form .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =====================================================
+   TASK TYPE RADIO BUTTONS - CUSTOM STYLING
+   ===================================================== */
+
+.create-task-form .task-type-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #1e293b;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  transition: all 0.2s ease;
+  user-select: none;
+  margin-right: 15px;
+  margin-bottom: 10px;
+}
+
+/* Radio input custom appearance */
+.create-task-form .task-type-option input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  border: 2px solid #64748b;
+  border-radius: 50%;
+  background: #ffffff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+/* Unchecked radio state */
+.create-task-form .task-type-option input[type="radio"]:not(:checked) {
+  border-color: #64748b;
+  box-shadow: 0 0 0 0 transparent;
+}
+
+/* Checked radio state */
+.create-task-form .task-type-option input[type="radio"]:checked {
+  border-color: #baff00;
+  border-width: 6px;
+  background: #1e293b;
+  box-shadow: 0 0 0 2px rgba(186, 255, 0, 0.3);
+}
+
+/* Radio label hover state */
+.create-task-form .task-type-option:hover {
+  background-color: rgba(186, 255, 0, 0.08);
+  border-color: rgba(186, 255, 0, 0.3);
+}
+
+/* Radio focus state for keyboard navigation */
+.create-task-form .task-type-option input[type="radio"]:focus-visible {
+  outline: 3px solid rgba(186, 255, 0, 0.3);
+  outline-offset: 3px;
+}
+
+/* Radio label focus through input */
+.create-task-form .task-type-option input[type="radio"]:focus-visible + label {
+  color: #baff00;
+}
+
+/* Checked option styling */
+.create-task-form .task-type-option input[type="radio"]:checked + label {
+  color: #baff00;
+  font-weight: 700;
+}
+
+/* Option label */
+.create-task-form .task-type-option label {
+  color: #1e293b !important;
+  margin: 0;
+  cursor: pointer;
+  font-weight: 600;
+  display: inline;
+  margin-left: 0;
+  padding: 0;
+}
+
+.create-task-form .task-type-option input[type="radio"]:checked ~ label {
+  color: #baff00;
+}
+
+/* =====================================================
+   CUSTOM SELECT DROPDOWN - SCOPED OVERRIDE
+   ===================================================== */
+
+.create-task-form .custom-select-container {
+  width: 100%;
+}
+
+/* Select trigger - override default colors */
+.create-task-form .select-trigger {
+  background-color: #1e293b !important;
+  border-color: rgba(186, 255, 0, 0.4) !important;
+  color: #f8fafc !important;
+}
+
+.create-task-form .select-value {
+  color: #f8fafc !important;
+}
+
+.create-task-form .placeholder {
+  color: #94a3b8 !important;
+}
+
+.create-task-form .select-trigger.disabled {
+  background-color: #1e293b !important;
+  color: #cbd5e1 !important;
+  border-color: rgba(186, 255, 0, 0.2) !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: #cbd5e1 !important;
+}
+
+/* Dropdown menu */
+.create-task-form .select-dropdown {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important;
+  border-color: rgba(186, 255, 0, 0.4) !important;
+}
+
+/* Dropdown options */
+.create-task-form .select-option {
+  color: #f8fafc !important;
+}
+
+.create-task-form .select-option:hover:not(.disabled) {
+  background: rgba(186, 255, 0, 0.15) !important;
+  color: #baff00 !important;
+}
+
+.create-task-form .select-option.selected {
+  background: rgba(186, 255, 0, 0.25) !important;
+  color: #baff00 !important;
+}
+
+.create-task-form .select-option.disabled {
+  color: #cbd5e1 !important;
+}
+
+/* Option text */
+.create-task-form .option-text {
+  color: inherit;
+}
+
+/* Checkmark icon */
+.create-task-form .checkmark {
+  color: #baff00 !important;
+}
+
+/* Focus states */
+.create-task-form .select-trigger:focus {
+  border-color: #baff00 !important;
+  box-shadow: 0 0 0 3px rgba(186, 255, 0, 0.15) !important;
+}
+
+/* =====================================================
+   MOTION/FRAMER MOTION INPUTS - COLOR FIX
+   ===================================================== */
+
+.create-task-form motion input,
+.create-task-form motion select,
+.create-task-form motion textarea {
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+  -webkit-text-fill-color: #f8fafc !important;
+}
+
+.create-task-form motion input::placeholder,
+.create-task-form motion textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+.create-task-form motion input:disabled,
+.create-task-form motion select:disabled,
+.create-task-form motion textarea:disabled {
+  color: #cbd5e1 !important;
+  -webkit-text-fill-color: #cbd5e1 !important;
+  background-color: #1e293b !important;
+}
+
+.create-task-form motion input[readonly],
+.create-task-form motion textarea[readonly] {
+  color: #f8fafc !important;
+  -webkit-text-fill-color: #f8fafc !important;
+  background-color: #1e293b !important;
+}
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+@media (max-width: 768px) {
+  .create-task-form input,
+  .create-task-form select,
+  .create-task-form textarea {
+    font-size: 16px; /* Prevent zoom on iOS */
+  }
+
+  .create-task-form .task-type-option {
+    display: flex;
+    width: 100%;
+    margin-bottom: 12px;
+  }
+}

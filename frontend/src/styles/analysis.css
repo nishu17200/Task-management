@@ -1,0 +1,582 @@
+.analysis-container {
+  width: 100%;
+  min-height: 100vh;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 50%, #0f0f1e 100%);
+  color: #e0e0e0;
+}
+
+.analysis-header {
+  text-align: center;
+  margin-bottom: 40px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid rgba(0, 255, 255, 0.2);
+}
+
+.analysis-header h1 {
+  font-size: 2rem;
+  margin: 0 0 10px 0;
+  background: linear-gradient(90deg, #00ffff, #ff00ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+}
+
+.analysis-header p {
+  font-size: 1rem;
+  color: #b0b0c0;
+  margin: 0;
+}
+
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  max-width: 1400px;
+  margin: 0 auto 50px;
+}
+
+.card {
+  background: linear-gradient(135deg, rgba(15, 15, 30, 0.9), rgba(26, 26, 46, 0.9));
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  border-radius: 12px;
+  padding: 25px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  border-color: rgba(0, 255, 255, 0.5);
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+  transform: translateY(-5px);
+}
+
+.card.in-progress {
+  border-color: rgba(255, 200, 0, 0.2);
+}
+
+.card.in-progress:hover {
+  border-color: rgba(255, 200, 0, 0.5);
+  box-shadow: 0 0 20px rgba(255, 200, 0, 0.2);
+}
+
+.card.completed {
+  border-color: rgba(0, 255, 100, 0.2);
+}
+
+.card.completed:hover {
+  border-color: rgba(0, 255, 100, 0.5);
+  box-shadow: 0 0 20px rgba(0, 255, 100, 0.2);
+}
+
+.card.time {
+  border-color: rgba(255, 100, 150, 0.2);
+}
+
+.card.time:hover {
+  border-color: rgba(255, 100, 150, 0.5);
+  box-shadow: 0 0 20px rgba(255, 100, 150, 0.2);
+}
+
+.card-label {
+  font-size: 0.9rem;
+  color: #b0b0c0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.card-value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #00ffff;
+}
+
+.analysis-section {
+  max-width: 1400px;
+  margin: 0 auto 50px;
+}
+
+.analysis-section h2 {
+  font-size: 1.5rem;
+  color: #00ffff;
+  margin: 0 0 20px 0;
+  padding-bottom: 10px;
+  border-bottom: 2px solid rgba(0, 255, 255, 0.3);
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  background: linear-gradient(135deg, rgba(15, 15, 30, 0.9), rgba(26, 26, 46, 0.9));
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  border-radius: 12px;
+  padding: 20px;
+  backdrop-filter: blur(10px);
+}
+
+.analysis-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.analysis-table thead {
+  background: rgba(0, 255, 255, 0.1);
+  border-bottom: 2px solid rgba(0, 255, 255, 0.3);
+}
+
+.analysis-table th {
+  padding: 12px;
+  text-align: left;
+  color: #00ffff;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.analysis-table td {
+  padding: 12px;
+  border-bottom: 1px solid rgba(0, 255, 255, 0.1);
+  color: #e0e0e0;
+}
+
+.analysis-table tbody tr:hover {
+  background: rgba(0, 255, 255, 0.05);
+}
+
+.no-data {
+  text-align: center;
+  padding: 40px;
+  color: #888;
+}
+
+.loading,
+.error-message,
+.access-denied {
+  text-align: center;
+  padding: 40px;
+  background: linear-gradient(135deg, rgba(15, 15, 30, 0.9), rgba(26, 26, 46, 0.9));
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  border-radius: 12px;
+  max-width: 600px;
+  margin: 100px auto;
+}
+
+.loading {
+  color: #b0b0c0;
+  font-size: 1.1rem;
+}
+
+.error-message {
+  border-color: rgba(255, 100, 100, 0.5);
+  background: rgba(255, 100, 100, 0.1);
+  color: #ff6464;
+}
+
+.access-denied h2 {
+  color: #ff6464;
+  margin: 0 0 10px 0;
+}
+
+.access-denied p {
+  color: #b0b0c0;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .analysis-container {
+    padding: 20px 10px;
+  }
+
+  .analysis-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .summary-cards {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-bottom: 30px;
+  }
+
+  .card {
+    padding: 15px;
+  }
+
+  .card-label {
+    font-size: 0.75rem;
+  }
+
+  .card-value {
+    font-size: 1.8rem;
+  }
+
+  .analysis-section h2 {
+    font-size: 1.2rem;
+  }
+
+  .analysis-table th,
+  .analysis-table td {
+    padding: 8px;
+    font-size: 0.75rem;
+  }
+
+  .table-wrapper {
+    padding: 10px;
+  }
+}
+
+/* Branch Manager specific styles */
+.analysis-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  max-width: 1400px;
+  margin: 0 auto 50px;
+}
+
+.analysis-card {
+  background: linear-gradient(135deg, rgba(15, 15, 30, 0.9), rgba(26, 26, 46, 0.9));
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  border-radius: 12px;
+  padding: 25px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.analysis-card:hover {
+  border-color: rgba(0, 255, 255, 0.5);
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+  transform: translateY(-5px);
+}
+
+.card-icon {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.card-content h3 {
+  margin: 10px 0;
+  color: #b0b0c0;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.card-content .card-value {
+  font-size: 2rem;
+  color: #00ffff;
+  margin: 0;
+}
+
+.tasks-table-wrapper {
+  overflow-x: auto;
+  background: linear-gradient(135deg, rgba(15, 15, 30, 0.9), rgba(26, 26, 46, 0.9));
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  border-radius: 12px;
+  padding: 20px;
+  backdrop-filter: blur(10px);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.tasks-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.tasks-table thead {
+  background: rgba(0, 255, 255, 0.1);
+  border-bottom: 2px solid rgba(0, 255, 255, 0.3);
+}
+
+.tasks-table th {
+  padding: 12px;
+  text-align: left;
+  color: #00ffff;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.tasks-table td {
+  padding: 12px;
+  border-bottom: 1px solid rgba(0, 255, 255, 0.1);
+  color: #e0e0e0;
+}
+
+.tasks-table tbody tr:hover {
+  background: rgba(0, 255, 255, 0.05);
+}
+
+.task-status {
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.task-status.status-assigned {
+  background: rgba(100, 150, 255, 0.2);
+  color: #64a0ff;
+}
+
+.task-status.status-in-progress {
+  background: rgba(255, 200, 0, 0.2);
+  color: #ffc800;
+}
+
+.task-status.status-completed {
+  background: rgba(0, 255, 100, 0.2);
+  color: #00ff64;
+}
+
+.task-status.status-closed {
+  background: rgba(0, 255, 100, 0.2);
+  color: #00ff64;
+}
+
+.task-status.status-new {
+  background: rgba(100, 150, 255, 0.2);
+  color: #64a0ff;
+}
+
+.task-status.status-not-completed {
+  background: rgba(239, 68, 68, 0.16);
+  color: #b91c1c;
+}
+
+.team-analysis-section {
+  max-width: 1400px;
+  margin: 50px auto 0;
+  padding-top: 30px;
+  border-top: 2px solid rgba(0, 255, 255, 0.2);
+}
+
+.team-analysis-section h2 {
+  font-size: 1.5rem;
+  color: #00ffff;
+  margin: 0 0 20px 0;
+}
+
+.team-analysis-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.team-analysis-card {
+  background: linear-gradient(135deg, rgba(15, 15, 30, 0.9), rgba(26, 26, 46, 0.9));
+  border: 1px solid rgba(0, 200, 255, 0.2);
+  border-radius: 12px;
+  padding: 20px;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.team-analysis-card:hover {
+  border-color: rgba(0, 200, 255, 0.5);
+  box-shadow: 0 0 20px rgba(0, 200, 255, 0.2);
+  transform: translateY(-5px);
+}
+
+.team-analysis-card h3 {
+  color: #00ffff;
+  margin: 0 0 15px 0;
+  font-size: 1.1rem;
+}
+
+.team-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stat {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(0, 255, 255, 0.1);
+}
+
+.stat:last-child {
+  border-bottom: none;
+}
+
+.stat-label {
+  color: #b0b0c0;
+  font-size: 0.9rem;
+}
+
+.stat-value {
+  color: #00ffff;
+  font-weight: 600;
+}
+
+@media (prefers-color-scheme: light) {
+  .analysis-container {
+    background: linear-gradient(135deg, #f5f5f7 0%, #e8e8f0 50%, #f5f5f7 100%);
+    color: #333;
+  }
+
+  .card {
+    background: linear-gradient(135deg, rgba(240, 240, 250, 0.9), rgba(230, 230, 245, 0.9));
+    border: 1px solid rgba(0, 100, 150, 0.2);
+  }
+
+  .card-label {
+    color: #666;
+  }
+
+  .card-value {
+    color: #0066aa;
+  }
+
+  .analysis-section h2 {
+    color: #0066aa;
+    border-bottom-color: rgba(0, 100, 150, 0.3);
+  }
+
+  .table-wrapper {
+    background: linear-gradient(135deg, rgba(240, 240, 250, 0.9), rgba(230, 230, 245, 0.9));
+    border: 1px solid rgba(0, 100, 150, 0.2);
+  }
+
+  .analysis-table thead {
+    background: rgba(0, 100, 150, 0.05);
+    border-bottom-color: rgba(0, 100, 150, 0.2);
+  }
+
+  .analysis-table th {
+    color: #0066aa;
+  }
+
+  .analysis-table td {
+    color: #333;
+    border-bottom-color: rgba(0, 100, 150, 0.1);
+  }
+
+  .analysis-card {
+    background: linear-gradient(135deg, rgba(240, 240, 250, 0.9), rgba(230, 230, 245, 0.9));
+    border: 1px solid rgba(0, 100, 150, 0.2);
+  }
+
+  .analysis-card:hover {
+    border-color: rgba(0, 100, 150, 0.5);
+    box-shadow: 0 0 20px rgba(0, 100, 150, 0.2);
+  }
+
+  .card-content h3 {
+    color: #666;
+  }
+
+  .card-content .card-value {
+    color: #0066aa;
+  }
+
+  .tasks-table-wrapper {
+    background: linear-gradient(135deg, rgba(240, 240, 250, 0.9), rgba(230, 230, 245, 0.9));
+    border: 1px solid rgba(0, 100, 150, 0.2);
+  }
+
+  .tasks-table thead {
+    background: rgba(0, 100, 150, 0.05);
+    border-bottom-color: rgba(0, 100, 150, 0.2);
+  }
+
+  .tasks-table th {
+    color: #0066aa;
+  }
+
+  .tasks-table td {
+    color: #333;
+    border-bottom-color: rgba(0, 100, 150, 0.1);
+  }
+
+  .team-analysis-card {
+    background: linear-gradient(135deg, rgba(240, 240, 250, 0.9), rgba(230, 230, 245, 0.9));
+    border: 1px solid rgba(0, 100, 150, 0.2);
+  }
+
+  .team-analysis-card:hover {
+    border-color: rgba(0, 100, 150, 0.5);
+    box-shadow: 0 0 20px rgba(0, 100, 150, 0.2);
+  }
+
+  .team-analysis-card h3 {
+    color: #0066aa;
+  }
+
+  .stat-label {
+    color: #666;
+  }
+
+  .stat-value {
+    color: #0066aa;
+  }
+
+  .stat {
+    border-bottom-color: rgba(0, 100, 150, 0.1);
+  }
+
+  .team-analysis-section {
+    border-top-color: rgba(0, 100, 150, 0.2);
+  }
+
+  .team-analysis-section h2 {
+    color: #0066aa;
+  }
+}
+
+/* Task Title Button - Clickable Link */
+.task-title-button {
+  background: none;
+  border: none;
+  color: #00ffff;
+  cursor: pointer;
+  padding: 0;
+  font-size: 0.9rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  font-weight: inherit;
+}
+
+.task-title-button:hover {
+  color: #baff00;
+  text-decoration: underline wavy;
+  transform: scale(1.02);
+}
+
+.task-title-button:active {
+  transform: scale(0.98);
+}
+
+.task-title-button:focus-visible {
+  outline: 2px solid #baff00;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+@media (prefers-color-scheme: light) {
+  .task-title-button {
+    color: #0066aa;
+  }
+
+  .task-title-button:hover {
+    color: #00aa00;
+  }
+
+  .task-title-button:focus-visible {
+    outline-color: #00aa00;
+  }
+}
+

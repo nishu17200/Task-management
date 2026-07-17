@@ -1,0 +1,35 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <linearGradient id="novaGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#6366f1;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#0066ff;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0099ff;stop-opacity:1" />
+    </linearGradient>
+
+    <linearGradient id="novaGradientDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4f46e5;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1e40af;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Left N shape (dark) -->
+  <path d="M 70 60 L 70 140 Q 70 145 75 145 L 85 145 Q 90 145 90 140 L 90 85 L 110 125 Q 112 130 117 130 L 125 130 Q 130 130 130 125 L 130 65 Q 130 60 125 60 L 115 60 Q 110 60 110 65 L 110 120 L 90 80 Q 88 75 83 75 L 75 75 Q 70 75 70 80 Z" fill="url(#novaGradientDark)" opacity="0.9"/>
+
+  <!-- Right N shape (bright) -->
+  <path d="M 85 70 L 85 130 L 115 70 Q 118 65 123 65 L 133 65 Q 138 65 138 70 L 138 130 Q 138 135 133 135 L 123 135 Q 118 135 118 130 L 118 85 L 88 135 Q 85 140 80 140 L 70 140 Q 65 140 65 135 L 65 75 Q 65 70 70 70 L 80 70 Q 85 70 85 75 Z" fill="url(#novaGradient)"/>
+
+  <!-- Checkmark -->
+  <g transform="translate(120, 50)">
+    <!-- Upper arrow part -->
+    <path d="M 0 0 L 20 -15 L 25 -10" stroke="#0099ff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Sparkles -->
+  <circle cx="50" cy="45" r="3" fill="#0099ff"/>
+  <circle cx="55" cy="35" r="2" fill="#0099ff"/>
+
+  <!-- Star sparkle -->
+  <g transform="translate(48, 50)">
+    <path d="M 0 -4 L 1 -1 L 4 0 L 1 1 L 0 4 L -1 1 L -4 0 L -1 -1 Z" fill="#0099ff"/>
+  </g>
+</svg>

@@ -1,0 +1,515 @@
+/* =====================================================================
+   PAGE-SPECIFIC VISIBILITY FIXES
+   Fixes text contrast issues on specific pages
+   Date: 2026-07-11
+   ===================================================== */
+
+/* =====================================================================
+   PAGE 1: BIRTHDAY CALENDAR
+   ===================================================== */
+
+.birthday-page .birthday-container {
+  /* Ensure light text on dark cards is readable */
+}
+
+.birthday-page .card-header h2 {
+  color: #0f172a !important;
+  opacity: 1 !important;
+  font-weight: 800 !important;
+}
+
+.birthday-page .section-title,
+.birthday-page .month-label,
+.birthday-page h2,
+.birthday-page h3 {
+  color: #0f172a !important;
+  opacity: 1 !important;
+  font-weight: 700 !important;
+}
+
+.birthday-page .form-group label {
+  color: #0f172a !important;
+  font-weight: 700 !important;
+  opacity: 1 !important;
+}
+
+.birthday-page .month-select {
+  color: #111827 !important;
+  background: #f8fafc !important;
+  border: 1px solid #cbd5e1 !important;
+  -webkit-text-fill-color: #111827 !important;
+}
+
+.birthday-page .month-select option {
+  color: #111827 !important;
+  background: #ffffff !important;
+}
+
+.birthday-page .empty-state,
+.birthday-page .no-birthdays-message {
+  color: #475569 !important;
+  font-weight: 600 !important;
+  opacity: 1 !important;
+}
+
+.birthday-page .birthday-name {
+  color: #0f172a !important;
+  font-weight: 700 !important;
+}
+
+.birthday-page .birthday-team {
+  color: #475569 !important;
+  font-weight: 500 !important;
+}
+
+.birthday-page .date-badge {
+  color: #0f172a !important;
+  background: #d9f99d !important;
+  font-weight: 700 !important;
+  opacity: 1 !important;
+}
+
+.birthday-page .today-badge {
+  color: #1e7e34 !important;
+  background: #dcfce7 !important;
+  font-weight: 700 !important;
+  opacity: 1 !important;
+}
+
+/* =====================================================================
+   PAGE 2: ATTENDANCE
+   ===================================================== */
+
+.attendance-page h1,
+.attendance-page h2,
+.attendance-page h3,
+.attendance-page .section-title {
+  color: #0f172a !important;
+  opacity: 1 !important;
+  font-weight: 800 !important;
+}
+
+.attendance-page .summary-label {
+  color: #334155 !important;
+  font-weight: 700 !important;
+  opacity: 1 !important;
+}
+
+.attendance-page .summary-value {
+  color: #111827 !important;
+  font-weight: 800 !important;
+  opacity: 1 !important;
+}
+
+.attendance-page .card-header h2 {
+  color: #0f172a !important;
+  opacity: 1 !important;
+  font-weight: 800 !important;
+}
+
+.attendance-page .attendance-item .label {
+  color: #334155 !important;
+  font-weight: 700 !important;
+  opacity: 1 !important;
+}
+
+.attendance-page .attendance-item .value {
+  color: #111827 !important;
+  font-weight: 800 !important;
+  opacity: 1 !important;
+}
+
+.attendance-page label {
+  color: #1e293b !important;
+  opacity: 1 !important;
+  font-weight: 700 !important;
+}
+
+.attendance-page input,
+.attendance-page select,
+.attendance-page textarea {
+  color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+  opacity: 1 !important;
+}
+
+.attendance-page input::placeholder,
+.attendance-page select::placeholder,
+.attendance-page textarea::placeholder {
+  color: #64748b !important;
+  opacity: 1 !important;
+}
+
+.attendance-page input:disabled,
+.attendance-page select:disabled,
+.attendance-page textarea:disabled {
+  color: #0f172a !important;
+  -webkit-text-fill-color: #0f172a !important;
+  opacity: 1 !important;
+}
+
+/* =====================================================================
+   PAGE 3: ASSIGN TASK
+   ===================================================== */
+
+.assign-task-page .form-group label {
+  color: #0f172a !important;
+  opacity: 1 !important;
+  font-weight: 700 !important;
+}
+
+.assign-task-page textarea {
+  background: #f8fafc !important;
+  color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+  border: 1px solid #cbd5e1 !important;
+  opacity: 1 !important;
+}
+
+.assign-task-page textarea:focus {
+  background: #ffffff !important;
+  border-color: #bef264 !important;
+  color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+}
+
+.assign-task-page textarea::placeholder {
+  color: #64748b !important;
+  opacity: 1 !important;
+}
+
+.assign-task-page input,
+.assign-task-page select {
+  color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+  opacity: 1 !important;
+}
+
+.assign-task-page input::placeholder,
+.assign-task-page select::placeholder {
+  color: #64748b !important;
+  opacity: 1 !important;
+}
+
+.assign-task-page input:disabled,
+.assign-task-page input[readonly],
+.assign-task-page select:disabled {
+  color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+  opacity: 1 !important;
+  background: #f3f4f6 !important;
+}
+
+.assign-task-page .form-group small {
+  color: #475569 !important;
+  opacity: 1 !important;
+  font-weight: 500 !important;
+}
+
+.assign-task-page .read-only {
+  color: #1e293b !important;
+  -webkit-text-fill-color: #1e293b !important;
+  opacity: 1 !important;
+}
+
+.assign-task-page input.read-only::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* =====================================================================
+   PAGE 4: TEAM MANAGEMENT
+   ===================================================== */
+
+.team-management-page .team-header h1 {
+  color: #111827 !important;
+  opacity: 1 !important;
+  font-weight: 800 !important;
+}
+
+.team-management-page .filter-group label {
+  color: #374151 !important;
+  opacity: 1 !important;
+  font-weight: 700 !important;
+}
+
+.team-management-page .filter-select {
+  color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+  background: #ffffff !important;
+  opacity: 1 !important;
+}
+
+.team-management-page .filter-select option {
+  color: #111827 !important;
+  background: #ffffff !important;
+}
+
+.team-management-page .create-form-container h2 {
+  color: #111827 !important;
+  opacity: 1 !important;
+  font-weight: 800 !important;
+}
+
+.team-management-page .form-group label {
+  color: #374151 !important;
+  opacity: 1 !important;
+  font-weight: 700 !important;
+}
+
+.team-management-page .form-group input[type="text"],
+.team-management-page .form-group select {
+  color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+  background: #ffffff !important;
+  opacity: 1 !important;
+}
+
+.team-management-page .form-group input[type="text"]::placeholder,
+.team-management-page .form-group select::placeholder {
+  color: #64748b !important;
+  opacity: 1 !important;
+}
+
+.team-management-page .form-group input[type="text"]:disabled,
+.team-management-page .form-group select:disabled {
+  color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+  background: #f9fafb !important;
+  opacity: 1 !important;
+}
+
+.team-management-page .form-group.checkbox label {
+  color: #374151 !important;
+  opacity: 1 !important;
+  font-weight: 600 !important;
+}
+
+.team-management-page .teams-table th {
+  color: #111827 !important;
+  opacity: 1 !important;
+  font-weight: 700 !important;
+  background: #f3f4f6 !important;
+}
+
+.team-management-page .teams-table td {
+  color: #111827 !important;
+  opacity: 1 !important;
+  font-weight: 500 !important;
+}
+
+.team-management-page .teams-table tbody tr:nth-child(odd) {
+  background: #ffffff !important;
+}
+
+.team-management-page .teams-table tbody tr:nth-child(even) {
+  background: #f9fafb !important;
+}
+
+.team-management-page .team-name-clickable {
+  color: #1d4ed8 !important;
+  opacity: 1 !important;
+  font-weight: 700 !important;
+}
+
+.team-management-page .status-badge.active {
+  background: #dcfce7 !important;
+  color: #166534 !important;
+  border: 1px solid #22c55e !important;
+  opacity: 1 !important;
+  font-weight: 700 !important;
+}
+
+.team-management-page .status-badge.inactive {
+  background: #fee2e2 !important;
+  color: #991b1b !important;
+  border: 1px solid #ef4444 !important;
+  opacity: 1 !important;
+  font-weight: 700 !important;
+}
+
+.team-management-page .modal-content h2,
+.team-management-page .modal-content h3 {
+  color: #111827 !important;
+  opacity: 1 !important;
+  font-weight: 800 !important;
+}
+
+.team-management-page .modal-content label {
+  color: #374151 !important;
+  opacity: 1 !important;
+  font-weight: 700 !important;
+}
+
+.team-management-page .modal-content input[type="text"],
+.team-management-page .modal-content select {
+  color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+  background: #ffffff !important;
+  opacity: 1 !important;
+}
+
+/* =====================================================================
+   PAGE 5: ADMIN TASK CONTROL
+   ===================================================== */
+
+.admin-task-control-page .admin-title {
+  color: #ffffff !important;
+  opacity: 1 !important;
+  font-weight: 800 !important;
+}
+
+.admin-task-control-page .admin-subtitle {
+  color: #d1d5db !important;
+  opacity: 1 !important;
+}
+
+.admin-task-control-page .filter-input-group label {
+  color: #f0f0f0 !important;
+  opacity: 1 !important;
+  font-weight: 700 !important;
+}
+
+.admin-task-control-page .filter-input,
+.admin-task-control-page .filter-select {
+  color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+  background: #f8fafc !important;
+  opacity: 1 !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+.admin-task-control-page .filter-input::placeholder,
+.admin-task-control-page .filter-select::placeholder {
+  color: #64748b !important;
+  opacity: 1 !important;
+}
+
+.admin-task-control-page .admin-table th {
+  color: #f8fafc !important;
+  opacity: 1 !important;
+  font-weight: 800 !important;
+  background: #1e293b !important;
+  text-transform: uppercase !important;
+}
+
+.admin-task-control-page .admin-table td {
+  color: #111827 !important;
+  opacity: 1 !important;
+  font-weight: 600 !important;
+}
+
+.admin-task-control-page .admin-table tbody tr {
+  background: rgba(248, 249, 250, 0.8) !important;
+}
+
+.admin-task-control-page .admin-table tbody tr:hover {
+  background: rgba(229, 231, 235, 0.8) !important;
+}
+
+.admin-task-control-page .empty-value {
+  color: #475569 !important;
+  opacity: 1 !important;
+  font-weight: 500 !important;
+}
+
+.admin-task-control-page .team-badge {
+  color: #1d4ed8 !important;
+  opacity: 1 !important;
+  font-weight: 700 !important;
+  background: #dbeafe !important;
+  border: 1px solid #93c5fd !important;
+}
+
+.admin-task-control-page .branch-badge {
+  color: #4f7c2e !important;
+  opacity: 1 !important;
+  font-weight: 700 !important;
+  background: #dcfce7 !important;
+  border: 1px solid #22c55e !important;
+}
+
+.admin-task-control-page .btn-sm {
+  opacity: 1 !important;
+}
+
+.admin-task-control-page .btn-info {
+  color: #1d4ed8 !important;
+  opacity: 1 !important;
+  font-weight: 700 !important;
+  background: #dbeafe !important;
+}
+
+.admin-task-control-page .btn-success {
+  color: #16a34a !important;
+  opacity: 1 !important;
+  font-weight: 700 !important;
+  background: #dcfce7 !important;
+}
+
+.admin-task-control-page .btn-danger {
+  color: #991b1b !important;
+  opacity: 1 !important;
+  font-weight: 700 !important;
+  background: #fee2e2 !important;
+}
+
+.admin-task-control-page .no-data {
+  color: #475569 !important;
+  opacity: 1 !important;
+  font-weight: 600 !important;
+}
+
+/* =====================================================================
+   GENERAL FORM CONTROL VISIBILITY FIXES
+   Applied to all pages above
+   ===================================================== */
+
+/* Light form controls - ensure text is visible on light backgrounds */
+.assign-task-page input:not(:disabled):not([readonly]),
+.birthday-page input:not(:disabled):not([readonly]),
+.attendance-page input:not(:disabled):not([readonly]),
+.team-management-page input:not(:disabled):not([readonly]),
+.admin-task-control-page input:not(:disabled):not([readonly]) {
+  color: #111827 !important;
+  opacity: 1 !important;
+}
+
+/* Disabled inputs - show text clearly */
+.assign-task-page input:disabled,
+.assign-task-page input[readonly],
+.birthday-page input:disabled,
+.birthday-page input[readonly],
+.attendance-page input:disabled,
+.attendance-page input[readonly],
+.team-management-page input:disabled,
+.team-management-page input[readonly],
+.admin-task-control-page input:disabled,
+.admin-task-control-page input[readonly] {
+  color: #0f172a !important;
+  -webkit-text-fill-color: #0f172a !important;
+  opacity: 1 !important;
+}
+
+/* Make sure text is never transparent */
+.assign-task-page *,
+.birthday-page *,
+.attendance-page *,
+.team-management-page *,
+.admin-task-control-page * {
+  -webkit-text-fill-color: unset;
+}
+
+/* Ensure critical elements are never invisible */
+.assign-task-page [type="text"],
+.assign-task-page textarea,
+.birthday-page [type="text"],
+.birthday-page select,
+.attendance-page [type="text"],
+.attendance-page select,
+.team-management-page [type="text"],
+.team-management-page select,
+.admin-task-control-page [type="text"],
+.admin-task-control-page select {
+  opacity: 1 !important;
+  color: inherit !important;
+}

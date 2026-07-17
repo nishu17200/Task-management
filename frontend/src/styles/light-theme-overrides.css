@@ -1,0 +1,570 @@
+/* =====================================================
+   LIGHT THEME COLOR OVERRIDES
+   Replace all old dark/neon-green theme with NOVA light theme
+   ===================================================== */
+
+@import url('./nova-light-theme.css');
+
+/* ============ GLOBAL BACKGROUND OVERRIDE ============ */
+
+body,
+html,
+#root,
+.app,
+.app-container {
+  background: var(--nova-bg) !important;
+  color: var(--nova-text) !important;
+}
+
+.main-content,
+.content,
+.page-content {
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(20, 120, 255, 0.10),
+      transparent 30%
+    ),
+    var(--nova-bg) !important;
+  color: var(--nova-text) !important;
+}
+
+/* ============ REPLACE ALL GREEN (#ccff00 and variants) ============ */
+
+[style*="#ccff00"],
+[style*="#aaff00"],
+[style*="#9cff00"],
+[style*="#bfff00"],
+[class*="lime"],
+[class*="green"] {
+  --override-color: var(--nova-blue) !important;
+}
+
+/* ============ SIDEBAR OVERRIDE ============ */
+
+.sidebar {
+  background: var(--nova-surface) !important;
+  border-right: 1px solid var(--nova-border) !important;
+  box-shadow: 8px 0 24px rgba(15, 35, 90, 0.06) !important;
+  color: var(--nova-text) !important;
+}
+
+.sidebar-header {
+  border-bottom: 1px solid var(--nova-border) !important;
+}
+
+.sidebar-header h1 {
+  color: var(--nova-navy) !important;
+  background: none !important;
+  -webkit-text-fill-color: unset !important;
+}
+
+.sidebar-nav li {
+  color: #334155 !important;
+}
+
+.sidebar-nav li:hover {
+  background: var(--nova-surface-soft) !important;
+  color: var(--nova-blue-dark) !important;
+  border-left-color: var(--nova-blue) !important;
+}
+
+.sidebar-nav li.active {
+  background: linear-gradient(90deg, rgba(97, 36, 234, 0.12), rgba(20, 120, 255, 0.14)) !important;
+  border-left-color: var(--nova-blue) !important;
+  color: var(--nova-navy) !important;
+}
+
+.sidebar-footer {
+  border-top: 1px solid var(--nova-border) !important;
+}
+
+.user-avatar {
+  background: var(--nova-gradient) !important;
+}
+
+.logout-btn {
+  background: var(--nova-surface-soft) !important;
+  border: 1px solid var(--nova-border-strong) !important;
+  color: var(--nova-blue-dark) !important;
+}
+
+/* ============ HEADER OVERRIDE ============ */
+
+.header {
+  background: var(--nova-surface) !important;
+  border-bottom: 1px solid var(--nova-border) !important;
+  box-shadow: 0 4px 16px rgba(15, 35, 90, 0.08) !important;
+  color: var(--nova-navy) !important;
+}
+
+.header-title,
+.header h1 {
+  color: var(--nova-navy) !important;
+  background: none !important;
+  -webkit-text-fill-color: unset !important;
+}
+
+.header-subtitle {
+  color: var(--nova-text-muted) !important;
+}
+
+/* ============ CARD OVERRIDE ============ */
+
+.card,
+.panel,
+.card-wrapper,
+.dashboard-card,
+.stat-card {
+  background: var(--nova-surface) !important;
+  border: 1px solid var(--nova-border) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--nova-shadow-card) !important;
+  color: var(--nova-text) !important;
+}
+
+.card:hover,
+.panel:hover {
+  box-shadow: 0 16px 40px rgba(18, 52, 120, 0.12) !important;
+}
+
+.card-title,
+.stat-label {
+  color: var(--nova-text) !important;
+}
+
+.card-value {
+  color: var(--nova-navy) !important;
+}
+
+.card-icon {
+  color: var(--nova-blue) !important;
+}
+
+/* ============ TABLE OVERRIDE ============ */
+
+table,
+.table,
+.table-wrapper {
+  background: var(--nova-surface) !important;
+  border: 1px solid var(--nova-border) !important;
+  color: var(--nova-text) !important;
+}
+
+table thead,
+.table thead {
+  background: linear-gradient(90deg, #10245e, #1746d1) !important;
+  color: #ffffff !important;
+}
+
+table thead th,
+.table thead th {
+  color: #ffffff !important;
+  border-color: transparent !important;
+}
+
+table tbody tr:nth-child(odd),
+.table tbody tr:nth-child(odd) {
+  background: var(--nova-surface) !important;
+}
+
+table tbody tr:nth-child(even),
+.table tbody tr:nth-child(even) {
+  background: var(--nova-bg) !important;
+}
+
+table tbody tr:hover,
+.table tbody tr:hover {
+  background: #eaf2ff !important;
+}
+
+table tbody td,
+.table tbody td {
+  color: #17213e !important;
+  border-color: var(--nova-border) !important;
+}
+
+/* ============ FORM OVERRIDE ============ */
+
+.form-group,
+.form-control-group {
+  color: var(--nova-text) !important;
+}
+
+.form-label,
+label {
+  color: var(--nova-text) !important;
+  opacity: 1 !important;
+}
+
+input,
+textarea,
+select,
+.form-control {
+  background: #f8fbff !important;
+  color: var(--nova-text) !important;
+  border: 1px solid var(--nova-border-strong) !important;
+  -webkit-text-fill-color: var(--nova-text) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #7a879f !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: #7a879f !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus,
+.form-control:focus {
+  border-color: var(--nova-blue) !important;
+  box-shadow: 0 0 0 4px rgba(20, 120, 255, 0.13) !important;
+  outline: none !important;
+}
+
+input:read-only,
+textarea:read-only {
+  background: var(--nova-surface-soft) !important;
+  color: #24355f !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: #24355f !important;
+}
+
+/* ============ BUTTON OVERRIDE ============ */
+
+button,
+.btn,
+.button,
+.submit-btn,
+[type="submit"],
+.action-btn {
+  font-family: 'Inter', sans-serif !important;
+  transition: all 0.25s ease !important;
+}
+
+.btn-primary,
+[type="submit"],
+.submit-btn {
+  background: var(--nova-gradient) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: 0 8px 20px rgba(20, 120, 255, 0.2) !important;
+}
+
+.btn-primary:hover,
+[type="submit"]:hover,
+.submit-btn:hover {
+  box-shadow: 0 12px 28px rgba(20, 120, 255, 0.3) !important;
+  transform: translateY(-2px) !important;
+}
+
+.btn-secondary,
+.secondary-btn {
+  background: var(--nova-surface-soft) !important;
+  color: var(--nova-blue-dark) !important;
+  border: 1px solid var(--nova-border-strong) !important;
+}
+
+.btn-secondary:hover,
+.secondary-btn:hover {
+  background: var(--nova-border-strong) !important;
+}
+
+.btn-danger,
+.delete-btn {
+  background: var(--nova-danger-bg) !important;
+  color: var(--nova-danger) !important;
+  border: 1px solid var(--nova-danger-border) !important;
+}
+
+.btn-danger:hover,
+.delete-btn:hover {
+  background: var(--nova-danger) !important;
+  color: #ffffff !important;
+}
+
+.btn-success,
+.save-btn {
+  background: var(--nova-success-bg) !important;
+  color: var(--nova-success) !important;
+  border: 1px solid var(--nova-success-border) !important;
+}
+
+.btn-success:hover,
+.save-btn:hover {
+  background: var(--nova-success) !important;
+  color: #ffffff !important;
+}
+
+/* ============ MODAL OVERRIDE ============ */
+
+.modal,
+.dialog,
+.modal-content {
+  background: var(--nova-surface) !important;
+  border: 1px solid var(--nova-border) !important;
+  color: var(--nova-text) !important;
+}
+
+.modal-overlay,
+.modal-backdrop {
+  background: rgba(7, 20, 63, 0.45) !important;
+  backdrop-filter: blur(5px) !important;
+}
+
+.modal-header,
+.dialog-header {
+  background: #f7f9ff !important;
+  border-bottom: 1px solid var(--nova-border) !important;
+}
+
+.modal-close,
+.close-btn {
+  background: #e8efff !important;
+  color: var(--nova-blue-dark) !important;
+  border: none !important;
+}
+
+.modal-close:hover,
+.close-btn:hover {
+  background: var(--nova-border-strong) !important;
+}
+
+.modal-body label {
+  color: var(--nova-text-secondary) !important;
+}
+
+.modal-body p {
+  color: var(--nova-text) !important;
+}
+
+/* ============ STATUS BADGE OVERRIDE ============ */
+
+.badge,
+.status-badge,
+.tag {
+  font-weight: 600 !important;
+  font-size: 12px !important;
+  border-radius: 8px !important;
+  border: 1px solid !important;
+}
+
+.badge-assigned,
+.status-badge.assigned,
+.status-badge.new,
+.badge-new {
+  background: var(--nova-info-bg) !important;
+  color: var(--nova-info) !important;
+  border-color: var(--nova-info-border) !important;
+}
+
+.badge-in-progress,
+.status-badge.in-progress {
+  background: var(--nova-warning-bg) !important;
+  color: #9a5a00 !important;
+  border-color: var(--nova-warning-border) !important;
+}
+
+.badge-completed,
+.status-badge.completed,
+.status-badge.closed,
+.badge-closed {
+  background: var(--nova-success-bg) !important;
+  color: var(--nova-success) !important;
+  border-color: var(--nova-success-border) !important;
+}
+
+.badge-inactive,
+.status-badge.inactive,
+.badge-deleted,
+.status-badge.deleted,
+.status-badge.canceled,
+.badge-canceled {
+  background: var(--nova-danger-bg) !important;
+  color: var(--nova-danger) !important;
+  border-color: var(--nova-danger-border) !important;
+}
+
+.badge-on-hold,
+.status-badge.on-hold {
+  background: #ecebff !important;
+  color: var(--nova-violet) !important;
+  border-color: #d8b4fe !important;
+}
+
+.badge-reopened,
+.status-badge.reopened {
+  background: var(--nova-info-bg) !important;
+  color: var(--nova-info) !important;
+  border-color: var(--nova-info-border) !important;
+}
+
+/* ============ TEXT & LINK OVERRIDE ============ */
+
+a,
+.link {
+  color: var(--nova-blue) !important;
+  text-decoration: none;
+}
+
+a:hover,
+.link:hover {
+  color: var(--nova-blue-dark) !important;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--nova-navy) !important;
+}
+
+.text-muted {
+  color: var(--nova-text-muted) !important;
+}
+
+.text-secondary {
+  color: var(--nova-text-secondary) !important;
+}
+
+.text-primary {
+  color: var(--nova-text) !important;
+}
+
+/* ============ MESSAGE OVERRIDE ============ */
+
+.success-message,
+.alert-success,
+.toast-success {
+  background: var(--nova-success-bg) !important;
+  color: var(--nova-success) !important;
+  border-color: var(--nova-success-border) !important;
+}
+
+.error-message,
+.alert-error,
+.toast-error {
+  background: var(--nova-danger-bg) !important;
+  color: var(--nova-danger) !important;
+  border-color: var(--nova-danger-border) !important;
+}
+
+.warning-message,
+.alert-warning,
+.toast-warning {
+  background: var(--nova-warning-bg) !important;
+  color: var(--nova-warning) !important;
+  border-color: var(--nova-warning-border) !important;
+}
+
+.info-message,
+.alert-info,
+.toast-info {
+  background: var(--nova-info-bg) !important;
+  color: var(--nova-info) !important;
+  border-color: var(--nova-info-border) !important;
+}
+
+/* ============ SCROLLBAR OVERRIDE ============ */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(20, 120, 255, 0.2);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(20, 120, 255, 0.4);
+}
+
+/* ============ LOADING & SPINNER ============ */
+
+.spinner,
+.loading-spinner {
+  border-color: #e6edfb !important;
+  border-top-color: var(--nova-blue) !important;
+}
+
+.loading {
+  color: var(--nova-text-secondary) !important;
+}
+
+/* ============ REMOVE NEON GREEN EVERYWHERE ============ */
+
+/* Force remove all #ccff00 colors */
+[style*="#ccff00"] {
+  color: var(--nova-blue) !important;
+  border-color: var(--nova-border) !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+/* Force remove all green gradients */
+[style*="gradient"][style*="ccff00"],
+[style*="linear-gradient"][style*="ccff00"] {
+  background: var(--nova-gradient) !important;
+}
+
+/* ============ BORDER & FOCUS STATES ============ */
+
+*:focus-visible {
+  outline: 2px solid var(--nova-blue) !important;
+  outline-offset: 2px !important;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(20, 120, 255, 0.1) !important;
+}
+
+/* ============ VISIBILITY FIXES ============ */
+
+/* Ensure text is always readable */
+.page-title,
+.section-title,
+h1,
+h2,
+h3 {
+  color: var(--nova-navy) !important;
+  opacity: 1 !important;
+}
+
+/* Ensure secondary text is readable */
+.subtitle,
+.description,
+.help-text {
+  color: var(--nova-text-secondary) !important;
+  opacity: 1 !important;
+}
+
+/* Ensure muted text is still visible */
+.muted,
+.secondary-text,
+.hint {
+  color: var(--nova-text-muted) !important;
+  opacity: 1 !important;
+}
+
+/* ============ ANIMATION SMOOTHNESS ============ */
+
+* {
+  transition-property: background-color, color, border-color, box-shadow, transform;
+  transition-duration: 0.25s;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+button:active,
+.btn:active {
+  transform: scale(0.98);
+}
