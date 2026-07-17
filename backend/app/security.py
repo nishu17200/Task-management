@@ -151,7 +151,7 @@ def require_employee_or_higher(current_user: User = Depends(get_current_user)) -
 
 
 # ============================================================================
-# ROLE HELPER FUNCTIONS (Phase 2 Foundation)
+# ROLE HELPER FUNCTIONS
 # ============================================================================
 
 def is_admin(user: User) -> bool:

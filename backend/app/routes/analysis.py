@@ -153,7 +153,7 @@ def get_analysis_summary(
     """
     Get task analysis summary based on user role.
 
-    PHASE 9 REQUIREMENT:
+    Access rules:
     - Admin: All tasks
     - Branch Manager: Own branch tasks
     - Team Lead: Own team tasks
@@ -190,7 +190,7 @@ def get_branch_wise_analysis(
     """
     Get branch-wise task analysis.
 
-    PHASE 9 REQUIREMENT:
+    Access rules:
     - Admin only
     - Returns analysis for each branch
     """
@@ -233,7 +233,7 @@ def get_team_wise_analysis(
     """
     Get team-wise task analysis.
 
-    PHASE 9 REQUIREMENT:
+    Access rules:
     - Admin: All teams
     - Branch Manager: Teams in own branch
     """
@@ -289,7 +289,7 @@ def get_my_team_analysis(
     """
     Get own team analysis.
 
-    PHASE 9 REQUIREMENT:
+    Access rules:
     - Team Lead only
     - Returns analysis for own team
     """
@@ -501,7 +501,7 @@ def get_analysis_task_list(
     """
     Get task list for analysis based on user role.
 
-    PHASE 9 REQUIREMENT:
+    Access rules:
     - Admin: All tasks
     - Branch Manager: Own branch tasks
     - Team Lead: Own team tasks

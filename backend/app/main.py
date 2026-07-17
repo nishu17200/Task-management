@@ -67,12 +67,12 @@ print("\n[4b/7] Initializing daily work types...")
 initialize_daily_work_types()
 print("[OK] Daily work types initialized")
 
-# Step 4c: Initialize default branches (PHASE 10)
+# Step 4c: Initialize default branches
 print("\n[4c/7] Initializing default branches...")
 initialize_default_branches()
 print("[OK] Default branches initialized")
 
-# Step 4d: Initialize default teams (PHASE 10)
+# Step 4d: Initialize default teams
 print("\n[4d/7] Initializing default teams...")
 initialize_default_teams()
 print("[OK] Default teams initialized")
@@ -127,7 +127,7 @@ print("="*80 + "\n")
 # Create FastAPI app
 app = FastAPI(
     title="Task Management System",
-    description="ServiceNow-like Task Management API",
+    description="Task management API with authentication, assignments, attendance, notifications, and reporting workflows.",
     version="1.0.0",
 )
 

@@ -1,7 +1,7 @@
 {
   "name": "incident-management-frontend",
   "version": "1.0.0",
-  "description": "ServiceNow-like Incident Management Frontend",
+  "description": "Task management frontend with role-based workflows and dashboards",
   "private": true,
   "dependencies": {
     "@emotion/react": "^11.14.0",

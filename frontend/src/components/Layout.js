@@ -95,7 +95,6 @@ const Layout = ({ children }) => {
   };
 
   // Base items available to all authenticated users
-  // Note: Create Task, Task Send, Task Received are old workflow - not used by Admin (Phase 10)
   const baseNavItems = [
     { path: '/', label: 'Dashboard', icon: LayoutDashboard },
     { path: '/tasks', label: 'All Tasks', icon: ListChecks },
@@ -144,11 +143,11 @@ const Layout = ({ children }) => {
   const dashboardPath = getDashboardPath(user);
   const dashboardItem = { path: dashboardPath, label: 'Dashboard', icon: LayoutDashboard };
 
-  // Team Lead assign task item (Phase 7)
+  // Team lead assignment items
   const assignTaskItem = { path: '/assign-task', label: 'Assign Task', icon: ClipboardPlus };
   const assignMyTaskItem = { path: '/assign-my-task', label: 'Assign My Task', icon: PlusCircle };
 
-  // Employee my tasks item (Phase 8)
+  // Employee task item
   const myTasksItem = { path: '/my-tasks', label: 'My Tasks', icon: ListChecks };
 
   // Branch Manager items

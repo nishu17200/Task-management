@@ -169,7 +169,7 @@ class TaskAssignmentResponse(BaseModel):
         from_attributes = True
 
 
-# PHASE 8: Employee Task Action Schemas
+# Employee task action schemas
 
 class EmployeeTaskResponse(BaseModel):
     id: int
@@ -255,7 +255,7 @@ class TaskResponse(BaseModel):
         from_attributes = True
 
 
-# PHASE 11: Enriched Task Details Response (Shared across all task views)
+# Enriched task details response shared across task views.
 class TaskDetailsResponse(BaseModel):
     """
     Enriched task details with all relational data resolved.
@@ -488,7 +488,7 @@ class TaskAttachmentResponse(BaseModel):
         from_attributes = True
 
 
-# PHASE 9: Task Analysis Schemas
+# Task analysis schemas
 
 class TaskAnalysisSummaryResponse(BaseModel):
     total_tasks: int

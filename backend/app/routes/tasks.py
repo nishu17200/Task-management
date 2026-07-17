@@ -215,7 +215,7 @@ def get_all_tasks(
     """
     Get all tasks with optional filters (team, state, priority, etc.)
 
-    PHASE 10 PERMISSION FIX:
+    Role-based access rules:
     - Admin: can see all tasks
     - Branch Manager: can see only tasks in their branch
     - Team Lead: can see only tasks in their team
@@ -437,7 +437,7 @@ def quick_search(
         raise HTTPException(status_code=400, detail=f"Search error: {str(e)}")
 
 
-# ==================== PHASE 7-8: Team Lead & Employee Endpoints (MUST COME BEFORE /{task_id}) ====================
+# ==================== Team Lead & Employee Endpoints (MUST COME BEFORE /{task_id}) ====================
 
 @router.get("/team", response_model=list[TaskAssignmentResponse])
 def get_team_tasks(
@@ -447,7 +447,7 @@ def get_team_tasks(
     """
     Team Lead retrieves all tasks for their own team.
 
-    PHASE 7 REQUIREMENT:
+    Team lead access rules:
     - Only Team Lead can use this endpoint
     - Returns only tasks for their own team
     """
@@ -525,7 +525,7 @@ def get_task_details(
     Get enriched task details for modal display.
     Returns resolved relationships: caller name, branch name, team name, assigned employee name.
 
-    PHASE 11: Unified Task Details
+    Unified task details
     - Resolves created_by_id to caller_name
     - Resolves assigned_to_id to assigned_employee_name
     - Resolves branch_id to branch_name
@@ -603,7 +603,7 @@ def get_team_employees(
     """
     Team Lead retrieves active employees in their own team for task assignment dropdown.
 
-    PHASE 7 REQUIREMENT:
+    Team lead access rules:
     - Only Team Lead can use this endpoint
     - Returns only active employees from their own team
     """
@@ -652,7 +652,7 @@ def get_my_tasks(
     """
     Employee retrieves current-day tasks assigned to them.
 
-    PHASE 8 REQUIREMENT:
+    Employee access rules:
     - Employee can see only own assigned tasks from current day (IST)
     - Task statuses: ASSIGNED, IN_PROGRESS, COMPLETED
     - Shows start_time, end_time, actual_time_taken_seconds
@@ -997,7 +997,7 @@ def delete_task(
         raise HTTPException(status_code=400, detail=f"Error deleting task: {str(e)}")
 
 
-# PHASE 7: Task Assignment Endpoints (Team Lead creates tasks for own team employees)
+# Task assignment endpoints for team leads
 
 @router.post("/assign", response_model=TaskAssignmentResponse)
 def assign_task(
@@ -1008,7 +1008,7 @@ def assign_task(
     """
     Team Lead assigns a task to an employee in their own team, or to themself.
 
-    PHASE 7 REQUIREMENTS:
+    Team lead assignment rules:
     - Only Team Lead can assign tasks
     - Task must be assigned to employee in same branch and team, or to the Team Lead themself
     - Status automatically set to ASSIGNED
@@ -1072,10 +1072,10 @@ def assign_task(
             state=TaskState.NEW,
             task_date=task_data.scheduled_date.date() if task_data.scheduled_date else None,
             task_type=(task_data.task_type or "CUSTOM").upper(),
-            # PHASE 7: Set default values for required old fields
+            # Set defaults for legacy task fields
             short_description=task_data.title[:100],
             category="Task Assignment",
-            subcategory="Phase 7 Assignment",
+            subcategory="Team Assignment",
             assignment_group="Team Tasks",
         )
 
@@ -1190,7 +1190,7 @@ def complete_task(
     """
     Employee completes an in-progress task.
 
-    PHASE 8 REQUIREMENTS:
+    Employee task rules:
     - Employee must be assigned to task
     - Task status must be IN_PROGRESS
     - start_time must exist

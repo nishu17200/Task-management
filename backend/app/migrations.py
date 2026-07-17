@@ -209,7 +209,7 @@ def migration_002_create_task_state_history_table(engine):
 
 
 def migration_003_create_attendance_records_table(engine):
-    """Create attendance_records table for Attendance Phase 1"""
+    """Create attendance_records table for attendance tracking"""
     logger.info("Executing Migration 003: Create attendance_records table")
 
     if table_exists(engine, "attendance_records"):
@@ -250,14 +250,14 @@ def migration_003_create_attendance_records_table(engine):
 
 
 def migration_phase_1_database_foundation(engine):
-    """Phase 1: Role-Based Task Management System - Database Foundation
+    """Role-Based Task Management System - Database Foundation
 
     Creates branches, teams tables and adds branch_id, team_id to users and tasks.
     Safely handles existing data without disruption.
     """
     logger.info("")
     logger.info("=" * 80)
-    logger.info("PHASE 1 DATABASE FOUNDATION MIGRATION")
+    logger.info("DATABASE FOUNDATION MIGRATION")
     logger.info("=" * 80)
 
     # Step 1: Create branches table if missing
@@ -406,13 +406,13 @@ def migration_phase_1_database_foundation(engine):
         raise
 
     logger.info("=" * 80)
-    logger.info("PHASE 1 DATABASE FOUNDATION MIGRATION COMPLETED")
+    logger.info("DATABASE FOUNDATION MIGRATION COMPLETED")
     logger.info("=" * 80)
     logger.info("")
 
 
 def migration_phase_7_team_lead_task_assignment_columns(engine):
-    """Phase 7: Team Lead Task Assignment - Add task_type and task_date columns
+    """Team Lead Task Assignment - Add task_type and task_date columns
 
     Adds task_type and task_date columns for task assignment feature.
     Allows Team Lead to assign repeatable and custom tasks with dates.
@@ -420,13 +420,13 @@ def migration_phase_7_team_lead_task_assignment_columns(engine):
     """
     logger.info("")
     logger.info("=" * 80)
-    logger.info("PHASE 7 TEAM LEAD TASK ASSIGNMENT MIGRATION")
+    logger.info("TEAM LEAD TASK ASSIGNMENT MIGRATION")
     logger.info("=" * 80)
 
     if not table_exists(engine, "tasks"):
         logger.info("✓ Tasks table doesn't exist yet, skipping task_type/task_date columns")
         logger.info("=" * 80)
-        logger.info("PHASE 7 TEAM LEAD TASK ASSIGNMENT MIGRATION COMPLETED")
+        logger.info("TEAM LEAD TASK ASSIGNMENT MIGRATION COMPLETED")
         logger.info("=" * 80)
         logger.info("")
         return
@@ -454,13 +454,13 @@ def migration_phase_7_team_lead_task_assignment_columns(engine):
         logger.info("✓ Column 'tasks.task_date' already exists")
 
     logger.info("=" * 80)
-    logger.info("PHASE 7 TEAM LEAD TASK ASSIGNMENT MIGRATION COMPLETED")
+    logger.info("TEAM LEAD TASK ASSIGNMENT MIGRATION COMPLETED")
     logger.info("=" * 80)
     logger.info("")
 
 
 def migration_phase_2_role_system_upgrade(engine):
-    """Phase 2: User Role System Upgrade - Normalize Role Values
+    """User Role System Upgrade - Normalize Role Values
 
     Standardizes role values from old format to new BRD format.
     Uses raw SQL to avoid SQLAlchemy enum validation crashes.
@@ -477,13 +477,13 @@ def migration_phase_2_role_system_upgrade(engine):
     """
     logger.info("")
     logger.info("=" * 80)
-    logger.info("PHASE 2 ROLE SYSTEM UPGRADE MIGRATION - Role Normalization")
+    logger.info("ROLE SYSTEM UPGRADE MIGRATION - Role Normalization")
     logger.info("=" * 80)
 
     if not table_exists(engine, "users"):
         logger.info("✓ Users table doesn't exist yet, skipping role normalization")
         logger.info("=" * 80)
-        logger.info("PHASE 2 ROLE SYSTEM UPGRADE MIGRATION COMPLETED")
+        logger.info("ROLE SYSTEM UPGRADE MIGRATION COMPLETED")
         logger.info("=" * 80)
         logger.info("")
         return
@@ -595,13 +595,13 @@ def migration_phase_2_role_system_upgrade(engine):
         logger.warning(f"  Continuing despite normalization issue...")
 
     logger.info("=" * 80)
-    logger.info("PHASE 2 ROLE SYSTEM UPGRADE MIGRATION COMPLETED")
+    logger.info("ROLE SYSTEM UPGRADE MIGRATION COMPLETED")
     logger.info("=" * 80)
     logger.info("")
 
 
 def migration_phase_4_task_archive_columns(engine):
-    """Phase 4: Task Archive System - Add is_archived and archived_at columns
+    """Task Archive System - Add is_archived and archived_at columns
 
     Adds columns to support the task archive retention cycle:
     - is_archived: Boolean flag, default False
@@ -612,13 +612,13 @@ def migration_phase_4_task_archive_columns(engine):
     """
     logger.info("")
     logger.info("=" * 80)
-    logger.info("PHASE 4 TASK ARCHIVE COLUMNS MIGRATION")
+    logger.info("TASK ARCHIVE COLUMNS MIGRATION")
     logger.info("=" * 80)
 
     if not table_exists(engine, "tasks"):
         logger.info("✓ Tasks table doesn't exist yet, skipping archive columns")
         logger.info("=" * 80)
-        logger.info("PHASE 4 TASK ARCHIVE COLUMNS MIGRATION COMPLETED")
+        logger.info("TASK ARCHIVE COLUMNS MIGRATION COMPLETED")
         logger.info("=" * 80)
         logger.info("")
         return
@@ -646,13 +646,13 @@ def migration_phase_4_task_archive_columns(engine):
         logger.info("✓ Column 'tasks.archived_at' already exists")
 
     logger.info("=" * 80)
-    logger.info("PHASE 4 TASK ARCHIVE COLUMNS MIGRATION COMPLETED")
+    logger.info("TASK ARCHIVE COLUMNS MIGRATION COMPLETED")
     logger.info("=" * 80)
     logger.info("")
 
 
 def migration_phase_5_user_soft_delete_columns(engine):
-    """Phase 5: User Soft Delete - Add is_deleted, deleted_at, and deleted_by_id columns
+    """User Soft Delete - Add is_deleted, deleted_at, and deleted_by_id columns
 
     Adds columns to support soft-delete for users:
     - is_deleted: Boolean flag, default False
@@ -664,13 +664,13 @@ def migration_phase_5_user_soft_delete_columns(engine):
     """
     logger.info("")
     logger.info("=" * 80)
-    logger.info("PHASE 5 USER SOFT DELETE COLUMNS MIGRATION")
+    logger.info("USER SOFT DELETE COLUMNS MIGRATION")
     logger.info("=" * 80)
 
     if not table_exists(engine, "users"):
         logger.info("✓ Users table doesn't exist yet, skipping soft delete columns")
         logger.info("=" * 80)
-        logger.info("PHASE 5 USER SOFT DELETE COLUMNS MIGRATION COMPLETED")
+        logger.info("USER SOFT DELETE COLUMNS MIGRATION COMPLETED")
         logger.info("=" * 80)
         logger.info("")
         return
@@ -709,13 +709,13 @@ def migration_phase_5_user_soft_delete_columns(engine):
         logger.info("✓ Column 'users.deleted_by_id' already exists")
 
     logger.info("=" * 80)
-    logger.info("PHASE 5 USER SOFT DELETE COLUMNS MIGRATION COMPLETED")
+    logger.info("USER SOFT DELETE COLUMNS MIGRATION COMPLETED")
     logger.info("=" * 80)
     logger.info("")
 
 
 def migration_phase_6_user_hr_admin_column(engine):
-    """Phase 6: HR Admin Permission - Add is_hr_admin column
+    """HR Admin Permission - Add is_hr_admin column
 
     Adds column to support HR admin-equivalent access:
     - is_hr_admin: Boolean flag, default False
@@ -725,13 +725,13 @@ def migration_phase_6_user_hr_admin_column(engine):
     """
     logger.info("")
     logger.info("=" * 80)
-    logger.info("PHASE 6 USER HR ADMIN COLUMN MIGRATION")
+    logger.info("USER HR ADMIN COLUMN MIGRATION")
     logger.info("=" * 80)
 
     if not table_exists(engine, "users"):
         logger.info("✓ Users table doesn't exist yet, skipping HR admin column")
         logger.info("=" * 80)
-        logger.info("PHASE 6 USER HR ADMIN COLUMN MIGRATION COMPLETED")
+        logger.info("USER HR ADMIN COLUMN MIGRATION COMPLETED")
         logger.info("=" * 80)
         logger.info("")
         return
@@ -748,26 +748,26 @@ def migration_phase_6_user_hr_admin_column(engine):
         logger.info("✓ Column 'users.is_hr_admin' already exists")
 
     logger.info("=" * 80)
-    logger.info("PHASE 6 USER HR ADMIN COLUMN MIGRATION COMPLETED")
+    logger.info("USER HR ADMIN COLUMN MIGRATION COMPLETED")
     logger.info("=" * 80)
     logger.info("")
 
 
 def migration_phase_8_task_completion_remark_column(engine):
-    """Phase 8: Employee completion remarks for tasks.
+    """Employee completion remarks for tasks.
 
     Adds a nullable text column used when an assigned employee completes a task.
     The remark explains whether the work was smooth or what problem they faced.
     """
     logger.info("")
     logger.info("=" * 80)
-    logger.info("PHASE 8 TASK COMPLETION REMARK COLUMN MIGRATION")
+    logger.info("TASK COMPLETION REMARK COLUMN MIGRATION")
     logger.info("=" * 80)
 
     if not table_exists(engine, "tasks"):
         logger.info("Tasks table doesn't exist yet, skipping completion_remark column")
         logger.info("=" * 80)
-        logger.info("PHASE 8 TASK COMPLETION REMARK COLUMN MIGRATION COMPLETED")
+        logger.info("TASK COMPLETION REMARK COLUMN MIGRATION COMPLETED")
         logger.info("=" * 80)
         logger.info("")
         return
@@ -775,7 +775,7 @@ def migration_phase_8_task_completion_remark_column(engine):
     add_column_if_missing(engine, "tasks", "completion_remark", "TEXT")
 
     logger.info("=" * 80)
-    logger.info("PHASE 8 TASK COMPLETION REMARK COLUMN MIGRATION COMPLETED")
+    logger.info("TASK COMPLETION REMARK COLUMN MIGRATION COMPLETED")
     logger.info("=" * 80)
     logger.info("")
 
@@ -797,42 +797,42 @@ MIGRATIONS: List[Migration] = [
     ),
     Migration(
         name="003_create_attendance_records_table",
-        description="Create attendance_records table for Attendance Phase 1",
+        description="Create attendance_records table for attendance tracking",
         migrate_func=migration_003_create_attendance_records_table
     ),
     Migration(
         name="phase_1_database_foundation",
-        description="Phase 1: Role-Based Task Management System - Database Foundation",
+        description="Role-Based Task Management System - Database Foundation",
         migrate_func=migration_phase_1_database_foundation
     ),
     Migration(
         name="phase_2_role_system_upgrade",
-        description="Phase 2: User Role System Upgrade - Normalize Role Values",
+        description="User Role System Upgrade - Normalize Role Values",
         migrate_func=migration_phase_2_role_system_upgrade
     ),
     Migration(
         name="phase_7_team_lead_task_assignment_columns",
-        description="Phase 7: Team Lead Task Assignment - Add task_type and task_date columns",
+        description="Team Lead Task Assignment - Add task_type and task_date columns",
         migrate_func=migration_phase_7_team_lead_task_assignment_columns
     ),
     Migration(
         name="phase_4_task_archive_columns",
-        description="Phase 4: Task Archive System - Add is_archived and archived_at columns",
+        description="Task Archive System - Add is_archived and archived_at columns",
         migrate_func=migration_phase_4_task_archive_columns
     ),
     Migration(
         name="phase_5_user_soft_delete_columns",
-        description="Phase 5: User Soft Delete - Add is_deleted, deleted_at, and deleted_by_id columns",
+        description="User Soft Delete - Add is_deleted, deleted_at, and deleted_by_id columns",
         migrate_func=migration_phase_5_user_soft_delete_columns
     ),
     Migration(
         name="phase_6_user_hr_admin_column",
-        description="Phase 6: User HR Admin Permission - Add is_hr_admin column",
+        description="User HR Admin Permission - Add is_hr_admin column",
         migrate_func=migration_phase_6_user_hr_admin_column
     ),
     Migration(
         name="phase_8_task_completion_remark_column",
-        description="Phase 8: Task Completion Remark - Add completion_remark column",
+        description="Task Completion Remark - Add completion_remark column",
         migrate_func=migration_phase_8_task_completion_remark_column
     ),
 ]

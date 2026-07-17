@@ -164,7 +164,7 @@ export const dailyWorkService = {
     return api.get('/daily-work/manage', { params });
   },
 
-  // Phase 5: Reports endpoints
+  // Report endpoints
   getDailyWorkReportSummary: (params = {}) => api.get('/daily-work/reports/summary', { params }),
 
   getDailyWorkRepeatAnalysis: (params = {}) => api.get('/daily-work/reports/repeat-analysis', { params }),

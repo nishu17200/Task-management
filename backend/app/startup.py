@@ -186,13 +186,12 @@ def initialize_default_branches():
 def initialize_default_teams():
     """
     Initialize default teams if they don't exist.
-    PHASE 10 REQUIREMENT: Seed 9 approved teams across branches.
     Teams belong to branches, so each team is assigned to each branch.
     Creates: 9 teams x 3 branches = 27 total records (idempotent).
     """
     db = SessionLocal()
     try:
-        # Approved team names for Phase 10
+        # Default team names used for a new installation.
         approved_teams = [
             "IT Team",
             "Account Team",

@@ -984,7 +984,7 @@ def export_summary_csv(
 
 
 # ============================================================================
-# ATTENDANCE REQUESTS APIs (Phase A: Backend)
+# ATTENDANCE REQUESTS APIs
 # ============================================================================
 
 @router.post("/requests", response_model=AttendanceRequestResponse)
