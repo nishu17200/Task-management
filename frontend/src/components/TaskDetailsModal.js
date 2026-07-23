@@ -4,7 +4,15 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { formatDateTime, formatDuration } from '../utils/dateUtils';
 import '../styles/task-details-modal.css';
 
-const TaskDetailsModal = ({ isOpen, task, loading, error, onClose, token }) => {
+const TaskDetailsModal = ({
+  isOpen,
+  task,
+  loading,
+  error,
+  onClose,
+  token,
+  notice = 'This is a read-only view. Use the task table actions to start or complete this task.',
+}) => {
   // Lock body scroll when modal is open
   useEffect(() => {
     if (!isOpen) return;
@@ -181,7 +189,7 @@ const TaskDetailsModal = ({ isOpen, task, loading, error, onClose, token }) => {
 
                 {/* Read-Only Notice */}
                 <div className="info-banner">
-                  ℹ️ This is a read-only view. Use the Current Day Tasks table to start or complete this task.
+                  {notice}
                 </div>
               </div>
             )}

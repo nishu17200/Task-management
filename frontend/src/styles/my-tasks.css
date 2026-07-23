@@ -34,6 +34,70 @@
   margin: 0 auto;
 }
 
+.my-tasks-dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(140px, 1fr));
+  gap: 16px;
+  max-width: 1400px;
+  margin: 0 auto 24px;
+}
+
+.my-tasks-dashboard-card {
+  position: relative;
+  min-height: 104px;
+  padding: 18px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(15, 15, 30, 0.94), rgba(26, 26, 46, 0.9));
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+}
+
+.my-tasks-dashboard-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: #00ffff;
+}
+
+.my-tasks-dashboard-card.total::before {
+  background: linear-gradient(90deg, #00ffff, #8b5cf6);
+}
+
+.my-tasks-dashboard-card.assigned::before {
+  background: #6496ff;
+}
+
+.my-tasks-dashboard-card.in-progress::before {
+  background: #ffc800;
+}
+
+.my-tasks-dashboard-card.on-hold::before {
+  background: #ff9f1c;
+}
+
+.my-tasks-dashboard-card.completed::before {
+  background: #00ff64;
+}
+
+.my-tasks-dashboard-label {
+  display: block;
+  margin-bottom: 10px;
+  color: #b0b0c0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.my-tasks-dashboard-value {
+  display: block;
+  color: #f8fafc;
+  font-size: 2rem;
+  line-height: 1;
+}
+
 .success-message {
   background: rgba(0, 255, 100, 0.1);
   border: 1px solid rgba(0, 255, 100, 0.5);
@@ -188,8 +252,8 @@
   white-space: nowrap;
 }
 
-.actions-cell .btn-action + .btn-action {
-  margin-left: 8px;
+.actions-cell .btn-action {
+  margin: 3px 4px;
 }
 
 .status-badge {
@@ -236,8 +300,22 @@
   transition: all 0.3s ease;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   white-space: nowrap;
+}
+
+.btn-view {
+  background: rgba(37, 99, 235, 0.16);
+  color: #bfdbfe;
+  border: 1px solid rgba(37, 99, 235, 0.38);
+}
+
+.btn-view:hover:not(:disabled) {
+  background: rgba(37, 99, 235, 0.24);
+  box-shadow: 0 0 15px rgba(37, 99, 235, 0.28);
 }
 
 .btn-start {
@@ -410,6 +488,10 @@
 }
 
 @media (max-width: 1024px) {
+  .my-tasks-dashboard-grid {
+    grid-template-columns: repeat(3, minmax(140px, 1fr));
+  }
+
   .tasks-table {
     font-size: 0.8rem;
   }
@@ -433,6 +515,20 @@
 
   .my-tasks-header h1 {
     font-size: 1.5rem;
+  }
+
+  .my-tasks-dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .my-tasks-dashboard-card {
+    min-height: 92px;
+    padding: 14px;
+  }
+
+  .my-tasks-dashboard-value {
+    font-size: 1.55rem;
   }
 
   .tasks-table-wrapper {
@@ -461,12 +557,17 @@
   .btn-action {
     padding: 4px 8px;
     font-size: 0.75rem;
+    gap: 4px;
   }
 }
 
 @media (max-width: 480px) {
   .my-tasks-header h1 {
     font-size: 1.2rem;
+  }
+
+  .my-tasks-dashboard-grid {
+    grid-template-columns: 1fr;
   }
 
   .tasks-table-wrapper {
@@ -505,6 +606,19 @@
   .tasks-table-wrapper {
     background: linear-gradient(135deg, rgba(240, 240, 250, 0.9), rgba(230, 230, 245, 0.9));
     border: 1px solid rgba(0, 100, 150, 0.2);
+  }
+
+  .my-tasks-dashboard-card {
+    background: linear-gradient(135deg, rgba(248, 250, 252, 0.95), rgba(226, 232, 240, 0.92));
+    border: 1px solid rgba(0, 100, 150, 0.16);
+  }
+
+  .my-tasks-dashboard-label {
+    color: #64748b;
+  }
+
+  .my-tasks-dashboard-value {
+    color: #0f172a;
   }
 
   .tasks-table thead {

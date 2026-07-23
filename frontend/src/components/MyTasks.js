@@ -1,8 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useCallback, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { Eye } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { normalizeRole } from '../utils/roleHelper';
 import { formatDateTime } from '../utils/dateUtils';
+import TaskDetailsModal from './TaskDetailsModal';
 import '../styles/my-tasks.css';
 
 const MyTasks = () => {
@@ -14,15 +16,21 @@ const MyTasks = () => {
   const [successMessage, setSuccessMessage] = useState('');
   const [completionModalTask, setCompletionModalTask] = useState(null);
   const [completionRemark, setCompletionRemark] = useState('');
+  const [selectedTask, setSelectedTask] = useState(null);
+  const [isTaskDetailsOpen, setIsTaskDetailsOpen] = useState(false);
+  const [taskDetailsLoading, setTaskDetailsLoading] = useState(false);
+  const [taskDetailsError, setTaskDetailsError] = useState('');
 
-  useEffect(() => {
-    fetchMyTasks();
-    // Refresh every 5 seconds for real-time updates
-    const interval = setInterval(fetchMyTasks, 5000);
-    return () => clearInterval(interval);
-  }, []);
+  const normalizedRole = normalizeRole(user?.role);
+  const canViewMyTasks = normalizedRole === 'EMPLOYEE' || normalizedRole === 'TEAM_LEAD';
 
-  const fetchMyTasks = async () => {
+  const fetchMyTasks = useCallback(async () => {
+    if (!token || !canViewMyTasks) {
+      setTasks([]);
+      setLoading(false);
+      return;
+    }
+
     try {
       const response = await fetch('http://localhost:8000/api/tasks/my-tasks', {
         headers: {
@@ -43,7 +51,14 @@ const MyTasks = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [token, canViewMyTasks]);
+
+  useEffect(() => {
+    fetchMyTasks();
+    // Refresh every 5 seconds for real-time updates
+    const interval = setInterval(fetchMyTasks, 5000);
+    return () => clearInterval(interval);
+  }, [fetchMyTasks]);
 
   const handleStartTask = async (taskId) => {
     setActingTaskId(taskId);
@@ -117,6 +132,40 @@ const MyTasks = () => {
     if (actingTaskId) return;
     setCompletionModalTask(null);
     setCompletionRemark('');
+  };
+
+  const openTaskDetails = async (taskId) => {
+    setSelectedTask(null);
+    setTaskDetailsError('');
+    setTaskDetailsLoading(true);
+    setIsTaskDetailsOpen(true);
+
+    try {
+      const response = await fetch(`http://localhost:8000/api/tasks/${taskId}/details`, {
+        headers: {
+          'Authorization': `Bearer ${token}`,
+        },
+      });
+
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        throw new Error(data.detail || 'Failed to load task details');
+      }
+
+      setSelectedTask(data);
+    } catch (err) {
+      setTaskDetailsError(err.message || 'Failed to load task details');
+      console.error('Error fetching task details:', err);
+    } finally {
+      setTaskDetailsLoading(false);
+    }
+  };
+
+  const closeTaskDetails = () => {
+    setIsTaskDetailsOpen(false);
+    setSelectedTask(null);
+    setTaskDetailsError('');
   };
 
   const handleCompleteTask = async (taskId, remark) => {
@@ -205,8 +254,7 @@ const MyTasks = () => {
     );
   }
 
-  const normalizedRole = normalizeRole(user?.role);
-  if (normalizedRole !== 'EMPLOYEE') {
+  if (!canViewMyTasks) {
     return (
       <motion.div
         className="my-tasks-container"
@@ -216,11 +264,40 @@ const MyTasks = () => {
       >
         <div className="access-denied">
           <h2>Access Denied</h2>
-          <p>Only employees can view my tasks.</p>
+          <p>Only employees and team leads can view my tasks.</p>
         </div>
       </motion.div>
     );
   }
+
+  const taskSummary = tasks.reduce(
+    (summary, task) => {
+      const state = task.state || 'New';
+      summary.total += 1;
+
+      if (state === 'New') summary.assigned += 1;
+      if (state === 'In Progress') summary.inProgress += 1;
+      if (state === 'On Hold') summary.onHold += 1;
+      if (state === 'Closed') summary.completed += 1;
+
+      return summary;
+    },
+    {
+      total: 0,
+      assigned: 0,
+      inProgress: 0,
+      onHold: 0,
+      completed: 0,
+    }
+  );
+
+  const summaryCards = [
+    { label: 'Total Tasks', value: taskSummary.total, tone: 'total' },
+    { label: 'New', value: taskSummary.assigned, tone: 'assigned' },
+    { label: 'In Progress', value: taskSummary.inProgress, tone: 'in-progress' },
+    { label: 'On Hold', value: taskSummary.onHold, tone: 'on-hold' },
+    { label: 'Completed', value: taskSummary.completed, tone: 'completed' },
+  ];
 
   return (
     <motion.div
@@ -255,6 +332,21 @@ const MyTasks = () => {
           ⚠️ {error}
         </motion.div>
       )}
+
+      <div className="my-tasks-dashboard-grid">
+        {summaryCards.map((card, index) => (
+          <motion.div
+            key={card.label}
+            className={`my-tasks-dashboard-card ${card.tone}`}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.05 * index, duration: 0.25 }}
+          >
+            <span className="my-tasks-dashboard-label">{card.label}</span>
+            <strong className="my-tasks-dashboard-value">{card.value}</strong>
+          </motion.div>
+        ))}
+      </div>
 
       {completionModalTask && (
         <div className="completion-modal-backdrop" onClick={closeCompletionModal}>
@@ -360,6 +452,16 @@ const MyTasks = () => {
                     <td className="time-cell">{formatDateTime(task.end_time)}</td>
                     <td className="duration-cell">{formatDuration(task.actual_time_taken_seconds)}</td>
                     <td className="actions-cell">
+                      <motion.button
+                        className="btn-action btn-view"
+                        onClick={() => openTaskDetails(task.id)}
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 0.95 }}
+                        title="View task details"
+                      >
+                        <Eye size={15} />
+                        View
+                      </motion.button>
                       {task.state === 'On Hold' && (
                         <motion.button
                           className="btn-action btn-start"
@@ -419,6 +521,16 @@ const MyTasks = () => {
           </div>
         )}
       </div>
+
+      <TaskDetailsModal
+        isOpen={isTaskDetailsOpen}
+        task={selectedTask}
+        loading={taskDetailsLoading}
+        error={taskDetailsError}
+        onClose={closeTaskDetails}
+        token={token}
+        notice="This is a read-only view. Use My Tasks actions to start, hold, or complete this task."
+      />
     </motion.div>
   );
 };

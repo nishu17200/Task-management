@@ -344,7 +344,7 @@ const BranchTeams = () => {
                   value={myBranch?.branch_name || user?.branch_name || 'Your Branch'}
                   disabled
                   className="form-input"
-                  style={{ backgroundColor: '#f0f0f0', cursor: 'not-allowed' }}
+                  style={{ backgroundColor: '#f0f0f0', cursor: 'default' }}
                 />
                 <small>Your branch is automatically assigned</small>
               </div>
@@ -372,7 +372,7 @@ const BranchTeams = () => {
                       value="Assign after creating the team"
                       disabled
                       className="form-input"
-                      style={{ backgroundColor: '#f0f0f0', cursor: 'not-allowed' }}
+                      style={{ backgroundColor: '#f0f0f0', cursor: 'default' }}
                     />
                     <small style={{ color: '#666' }}>
                       Create the team first, then edit it to assign Team Lead from team employees.

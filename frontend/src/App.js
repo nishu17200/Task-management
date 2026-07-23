@@ -26,7 +26,6 @@ import BranchManagerDashboard from './components/BranchManagerDashboard';
 import TeamLeadDashboard from './components/TeamLeadDashboard';
 import EmployeeDashboard from './components/EmployeeDashboard';
 import AssignTask from './components/AssignTask';
-import AssignMyTask from './components/AssignMyTask';
 import MyTasks from './components/MyTasks';
 import TaskAnalysis from './components/TaskAnalysis';
 import EmployeePerformance from './components/EmployeePerformance';
@@ -207,11 +206,7 @@ function App() {
                     />
                     <Route
                       path="/assign-my-task"
-                      element={
-                        <ProtectedDashboardRoute requiredRole="TEAM_LEAD">
-                          <AssignMyTask />
-                        </ProtectedDashboardRoute>
-                      }
+                      element={<Navigate to="/assign-task" replace />}
                     />
                     <Route
                       path="/my-tasks"

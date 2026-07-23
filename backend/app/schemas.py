@@ -149,13 +149,13 @@ class TaskAssignmentResponse(BaseModel):
     title: str
     description: str
     task_date: Optional[date] = None
-    branch_id: int
+    branch_id: Optional[int] = None
     branch_name: Optional[str] = None
-    team_id: int
+    team_id: Optional[int] = None
     team_name: Optional[str] = None
-    assigned_to_id: int
+    assigned_to_id: Optional[int] = None
     assigned_employee_name: Optional[str] = None
-    created_by_id: int
+    created_by_id: Optional[int] = None
     created_by_name: Optional[str] = None
     state: TaskState
     start_time: Optional[datetime] = None
@@ -176,13 +176,13 @@ class EmployeeTaskResponse(BaseModel):
     title: str
     description: str
     task_date: Optional[date] = None
-    branch_id: int
+    branch_id: Optional[int] = None
     branch_name: Optional[str] = None
-    team_id: int
+    team_id: Optional[int] = None
     team_name: Optional[str] = None
-    assigned_to_id: int
+    assigned_to_id: Optional[int] = None
     assigned_employee_name: Optional[str] = None
-    created_by_id: int
+    created_by_id: Optional[int] = None
     created_by_name: Optional[str] = None
     state: TaskState
     start_time: Optional[datetime] = None

@@ -222,7 +222,6 @@ const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  const [failedCredentialKey, setFailedCredentialKey] = useState('');
   const [runawayIndex, setRunawayIndex] = useState(0);
   const [buttonOffset, setButtonOffset] = useState({ x: 0, y: 0 });
   const [crackScene, setCrackScene] = useState(null);
@@ -233,12 +232,10 @@ const Login = () => {
   const navigate = useNavigate();
 
   const trimmedEmail = email.trim();
-  const credentialKey = `${trimmedEmail.toLowerCase()}::${password}`;
   const hasValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail);
   const hasPassword = password.trim().length > 0;
   const isLoginReady = hasValidEmail && hasPassword;
-  const isRejectedCredential = failedCredentialKey === credentialKey && failedCredentialKey !== '';
-  const shouldButtonRun = !loading && (!isLoginReady || isRejectedCredential);
+  const shouldButtonRun = !loading && !isLoginReady;
 
   useEffect(() => {
     if (!shouldButtonRun) {
@@ -340,12 +337,6 @@ const Login = () => {
       return;
     }
 
-    if (isRejectedCredential) {
-      setError('These login details were rejected. Please update them and try again.');
-      dodgeSignInButton();
-      return;
-    }
-
     setLoading(true);
     let loginSucceeded = false;
 
@@ -355,7 +346,6 @@ const Login = () => {
       loginSucceeded = true;
       startCrackTransition(dashboardPath);
     } catch (err) {
-      setFailedCredentialKey(credentialKey);
       setError(err.message);
     } finally {
       if (!loginSucceeded) {
@@ -547,7 +537,7 @@ const Login = () => {
                 </>
               ) : shouldButtonRun ? (
                 <>
-                  {isRejectedCredential ? 'Update Details' : 'Complete Details'}
+                  Complete Details
                   <ArrowRight size={18} />
                 </>
               ) : (

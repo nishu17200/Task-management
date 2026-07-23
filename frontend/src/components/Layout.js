@@ -123,6 +123,7 @@ const Layout = ({ children }) => {
     { path: '/user-management', label: 'User Management', icon: Users },
     { path: '/branch-management', label: 'Branch Management', icon: Building2 },
     { path: '/team-management', label: 'Team Management', icon: Network },
+    { path: '/assign-task', label: 'Assign Task', icon: ClipboardPlus },
     { path: '/admin-task-control', label: 'Admin Task Control', icon: SlidersHorizontal },
     { path: '/task-analysis', label: 'Task Analysis', icon: BarChart3 },
     employeePerformanceItem,
@@ -143,9 +144,8 @@ const Layout = ({ children }) => {
   const dashboardPath = getDashboardPath(user);
   const dashboardItem = { path: dashboardPath, label: 'Dashboard', icon: LayoutDashboard };
 
-  // Team lead assignment items
+  // Assignment items
   const assignTaskItem = { path: '/assign-task', label: 'Assign Task', icon: ClipboardPlus };
-  const assignMyTaskItem = { path: '/assign-my-task', label: 'Assign My Task', icon: PlusCircle };
 
   // Employee task item
   const myTasksItem = { path: '/my-tasks', label: 'My Tasks', icon: ListChecks };
@@ -163,9 +163,9 @@ const Layout = ({ children }) => {
   const navItems = isAdmin
     ? [dashboardItem, ...adminNavItems, attendanceManagementNavItem, approvalsNavItem, birthdayCalendarNavItem, profileNavItem]
     : isBranchManager
-    ? [dashboardItem, branchTasksItem, branchTeamsItem, branchEmployeesItem, branchAnalysisItem, employeePerformanceItem, branchTaskHistoryItem, profileNavItem]
+    ? [dashboardItem, branchTasksItem, assignTaskItem, branchTeamsItem, branchEmployeesItem, branchAnalysisItem, employeePerformanceItem, branchTaskHistoryItem, profileNavItem]
     : isTeamLead
-    ? [dashboardItem, assignTaskItem, assignMyTaskItem, teamTaskHistoryItem, birthdayCalendarNavItem, attendanceNavItem, profileNavItem]
+    ? [dashboardItem, myTasksItem, assignTaskItem, teamTaskHistoryItem, birthdayCalendarNavItem, attendanceNavItem, profileNavItem]
     : isEmployee
     ? [dashboardItem, myTasksItem, birthdayCalendarNavItem, attendanceNavItem, profileNavItem]
     : [dashboardItem, ...baseNavItems.slice(1), birthdayCalendarNavItem, attendanceNavItem, profileNavItem];

@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
+import { Trash2 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { formatDate } from '../utils/dateUtils';
 import { hasAdminAccess } from '../utils/roleHelper';
@@ -9,6 +10,7 @@ import '../styles/team-management.css';
 
 const TeamManagement = () => {
   const { user, token } = useAuth();
+  const teamFormRef = useRef(null);
   const [allTeams, setAllTeams] = useState([]);
   const [teams, setTeams] = useState([]);
   const [branches, setBranches] = useState([]);
@@ -198,6 +200,32 @@ const TeamManagement = () => {
     setTeams(filtered);
   };
 
+  const resetFormData = () => {
+    setFormData({
+      name: '',
+      branch_id: '',
+      team_lead_id: '',
+      is_active: true,
+    });
+    setTeamUsers([]);
+  };
+
+  const handleCreateClick = () => {
+    resetFormData();
+    setEditingId(null);
+    setShowEditForm(true);
+    setError(null);
+  };
+
+  const scrollToTeamForm = () => {
+    window.setTimeout(() => {
+      teamFormRef.current?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      });
+    }, 0);
+  };
+
   const handleEditClick = (team) => {
     setFormData({
       name: team.name,
@@ -207,6 +235,7 @@ const TeamManagement = () => {
     });
     setEditingId(team.id);
     setShowEditForm(true);
+    scrollToTeamForm();
 
     if (team.branch_id && team.id) {
       fetchTeamUsers(team.branch_id, team.id);
@@ -224,16 +253,10 @@ const TeamManagement = () => {
     if (name === 'branch_id') {
       newFormData.team_lead_id = '';
       setFormData(newFormData);
-      setTeamUsers([]);
-    }
-
-    if (newFormData.branch_id) {
-      const selectedTeam = allTeams.find(
-        t => t.id === editingId && t.branch_id === parseInt(newFormData.branch_id)
-      );
-
-      if (selectedTeam) {
-        fetchTeamUsers(parseInt(newFormData.branch_id), selectedTeam.id);
+      if (editingId && value) {
+        fetchTeamUsers(parseInt(value), editingId);
+      } else {
+        setTeamUsers([]);
       }
     }
   };
@@ -260,42 +283,57 @@ const TeamManagement = () => {
         throw new Error('Team name is required');
       }
 
-      if (formData.team_lead_id) {
+      if (editingId && formData.team_lead_id) {
         payload.team_lead_id = parseInt(formData.team_lead_id);
-      } else {
+      } else if (editingId) {
         payload.team_lead_id = 0;
+      } else if (formData.team_lead_id) {
+        payload.team_lead_id = parseInt(formData.team_lead_id);
       }
 
-      const response = await fetch(`http://localhost:8000/api/teams/${editingId}`, {
-        method: 'PUT',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`,
-        },
-        body: JSON.stringify(payload),
-      });
+      const isEditing = Boolean(editingId);
+      const response = await fetch(
+        isEditing
+          ? `http://localhost:8000/api/teams/${editingId}`
+          : 'http://localhost:8000/api/teams',
+        {
+          method: isEditing ? 'PUT' : 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`,
+          },
+          body: JSON.stringify(payload),
+        }
+      );
 
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.detail || 'Failed to update team');
+        throw new Error(data.detail || `Failed to ${isEditing ? 'update' : 'create'} team`);
       }
 
-      setSuccessMessage('Team updated successfully!');
+      setSuccessMessage(`Team ${isEditing ? 'updated' : 'created'} successfully!`);
       setTimeout(() => setSuccessMessage(''), 3000);
 
       setShowEditForm(false);
       setEditingId(null);
+      resetFormData();
       fetchTeams();
-      if (showDetailsModal) {
+      if (showDetailsModal && isEditing) {
         fetchTeamDetails(editingId);
       }
     } catch (err) {
-      setError(err.message || 'Failed to update team');
+      setError(err.message || 'Failed to save team');
       console.error('Error submitting team:', err);
     } finally {
       setSubmitting(false);
     }
+  };
+
+  const handleCloseForm = () => {
+    setShowEditForm(false);
+    setEditingId(null);
+    resetFormData();
   };
 
   const handleStatusToggle = async (teamId, currentStatus) => {
@@ -388,6 +426,9 @@ const TeamManagement = () => {
     >
       <div className="team-header">
         <h1>Team Management</h1>
+        <button type="button" className="btn-create-team" onClick={handleCreateClick}>
+          + Create Team
+        </button>
       </div>
 
       {successMessage && (
@@ -468,12 +509,13 @@ const TeamManagement = () => {
 
       {showEditForm && (
         <motion.div
+          ref={teamFormRef}
           className="create-form-container"
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -20 }}
         >
-          <h2>Edit Team</h2>
+          <h2>{editingId ? 'Edit Team' : 'Create Team'}</h2>
           <form onSubmit={handleSubmit}>
             <div className="form-group">
               <label htmlFor="branch_id">Branch *</label>
@@ -508,37 +550,52 @@ const TeamManagement = () => {
 
             <div className="form-group">
               <label htmlFor="team_lead_id">Team Lead (Optional)</label>
-              <select
-                id="team_lead_id"
-                name="team_lead_id"
-                value={formData.team_lead_id}
-                onChange={handleInputChange}
-                disabled={!formData.branch_id || loadingTeamUsers}
-              >
-                <option value="">
-                  {!formData.branch_id
-                    ? 'Select branch first'
-                    : loadingTeamUsers
-                    ? 'Loading...'
-                    : 'Select Team Lead (Optional)'}
-                </option>
-                {teamUsers.length === 0 && formData.branch_id && !loadingTeamUsers ? (
-                  <option disabled>No active users found in this branch</option>
-                ) : (
-                  teamUsers.map(user => (
-                    <option key={user.id} value={user.id}>
-                      {user.full_name} - {user.role === 'Team Lead' ? 'Team Lead' : 'Employee'}
-                      {user.team_name && user.team_id !== editingId ? ` (${user.team_name})` : ''}
+              {editingId ? (
+                <>
+                  <select
+                    id="team_lead_id"
+                    name="team_lead_id"
+                    value={formData.team_lead_id}
+                    onChange={handleInputChange}
+                    disabled={!formData.branch_id || loadingTeamUsers}
+                  >
+                    <option value="">
+                      {!formData.branch_id
+                        ? 'Select branch first'
+                        : loadingTeamUsers
+                        ? 'Loading...'
+                        : 'Select Team Lead (Optional)'}
                     </option>
-                  ))
-                )}
-              </select>
-              {formData.branch_id && teamUsers.length > 0 && !loadingTeamUsers && (
-                <small style={{ color: '#00ffff' }}>
-                  {teamUsers.find(u => u.id === parseInt(formData.team_lead_id))?.role === 'Employee'
-                    ? 'Selected employee will be promoted to Team Lead and attached to this team.'
-                    : 'Selected user is already a Team Lead.'}
-                </small>
+                    {teamUsers.length === 0 && formData.branch_id && !loadingTeamUsers ? (
+                      <option disabled>No active users found in this branch</option>
+                    ) : (
+                      teamUsers.map(user => (
+                        <option key={user.id} value={user.id}>
+                          {user.full_name} - {user.role === 'Team Lead' ? 'Team Lead' : 'Employee'}
+                          {user.team_name && user.team_id !== editingId ? ` (${user.team_name})` : ''}
+                        </option>
+                      ))
+                    )}
+                  </select>
+                  {formData.branch_id && teamUsers.length > 0 && !loadingTeamUsers && (
+                    <small style={{ color: '#00ffff' }}>
+                      {teamUsers.find(u => u.id === parseInt(formData.team_lead_id))?.role === 'Employee'
+                        ? 'Selected employee will be promoted to Team Lead and attached to this team.'
+                        : 'Selected user is already a Team Lead.'}
+                    </small>
+                  )}
+                </>
+              ) : (
+                <>
+                  <input
+                    type="text"
+                    id="team_lead_id"
+                    value="Assign after creating the team"
+                    readOnly
+                    className="read-only-field"
+                  />
+                  <small>Create the team first, then edit it to assign Team Lead from team employees.</small>
+                </>
               )}
             </div>
 
@@ -563,12 +620,12 @@ const TeamManagement = () => {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
-                {submitting ? 'Saving...' : 'Update Team'}
+                {submitting ? 'Saving...' : editingId ? 'Update Team' : 'Create Team'}
               </motion.button>
               <motion.button
                 type="button"
                 className="btn-cancel"
-                onClick={() => setShowEditForm(false)}
+                onClick={handleCloseForm}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
@@ -624,7 +681,9 @@ const TeamManagement = () => {
                   </td>
                   <td>{formatDate(team.created_at)}</td>
                   <td className="actions">
+                    <div className="team-action-buttons">
                     <motion.button
+                      type="button"
                       className="btn-edit"
                       onClick={() => handleEditClick(team)}
                       whileHover={{ scale: 1.1 }}
@@ -634,15 +693,18 @@ const TeamManagement = () => {
                       ✏️
                     </motion.button>
                     <motion.button
+                      type="button"
                       className="btn-delete"
                       onClick={() => handleDeleteTeam(team)}
                       whileHover={{ scale: 1.1 }}
                       whileTap={{ scale: 0.9 }}
                       title="Delete team"
+                      aria-label={`Delete ${team.name}`}
                     >
-                      Delete
+                      <Trash2 size={16} strokeWidth={2.4} />
                     </motion.button>
                     <motion.button
+                      type="button"
                       className={`btn-status ${team.is_active ? 'deactivate' : 'activate'}`}
                       onClick={() => handleStatusToggle(team.id, team.is_active)}
                       whileHover={{ scale: 1.1 }}
@@ -651,6 +713,7 @@ const TeamManagement = () => {
                     >
                       {team.is_active ? '🔴' : '🟢'}
                     </motion.button>
+                    </div>
                   </td>
                 </motion.tr>
               ))}

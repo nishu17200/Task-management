@@ -2,6 +2,7 @@ from sqlalchemy.orm import Session
 from .models import User, UserRole, UserStatus, DailyWorkType, Branch, Team, Task
 from .database import SessionLocal
 from .security import hash_password, verify_password
+import os
 
 
 def create_first_admin():
@@ -13,8 +14,8 @@ def create_first_admin():
     """
     db = SessionLocal()
     try:
-        admin_email = "admin@example.com"
-        admin_password = "Admin@123"
+        admin_email = os.getenv("DEFAULT_ADMIN_EMAIL", "admin@example.com").strip().lower()
+        admin_password = os.getenv("DEFAULT_ADMIN_PASSWORD", "Admin@123")
 
         # Step 1: Check if admin@example.com already exists by email
         existing_admin = db.query(User).filter(User.email == admin_email).first()
@@ -49,6 +50,24 @@ def create_first_admin():
                     needs_update = True
             except Exception as e:
                 print(f"  [WARNING] Could not update status: {str(e)}")
+
+            # Ensure the documented default admin password stays usable after
+            # deploys/cold starts. Without this, a stale hash in production can
+            # lock out the default admin even though startup reports it exists.
+            if not verify_password(admin_password, existing_admin.hashed_password):
+                try:
+                    existing_admin.hashed_password = hash_password(admin_password)
+                    print("  -> Reset default admin password to configured startup password")
+                    needs_update = True
+                except Exception as e:
+                    print(f"  [WARNING] Could not reset default admin password: {str(e)}")
+
+            if getattr(existing_admin, "is_deleted", False):
+                existing_admin.is_deleted = False
+                existing_admin.deleted_at = None
+                existing_admin.deleted_by_id = None
+                print("  -> Restored default admin from deleted state")
+                needs_update = True
 
             # Commit any updates
             if needs_update:

@@ -285,7 +285,7 @@ const CreateTask = () => {
             placeholder="Your name"
             required
             whileFocus={{ scale: 1.02 }}
-            style={{ opacity: 0.7, cursor: 'not-allowed' }}
+            style={{ opacity: 0.7, cursor: 'default' }}
           />
         </motion.div>
 

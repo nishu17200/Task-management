@@ -362,7 +362,7 @@ const BranchEmployees = () => {
                   value={myBranch?.branch_name || user?.branch_name || 'Your Branch'}
                   disabled
                   className="form-input"
-                  style={{ backgroundColor: '#f0f0f0', cursor: 'not-allowed' }}
+                  style={{ backgroundColor: '#f0f0f0', cursor: 'default' }}
                 />
                 <small>Your branch is automatically assigned to employees</small>
               </div>

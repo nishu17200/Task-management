@@ -116,10 +116,14 @@ export const AuthProvider = ({ children }) => {
     try {
       setError(null);
       console.log("Login URL:", loginUrl);
-      const response = await api.post('/auth/login', {
-        email,
-        password,
-      });
+      const response = await api.post(
+        '/auth/login',
+        {
+          email,
+          password,
+        },
+        { skipAuthRedirect: true }
+      );
 
       const { access_token, user: userData } = response.data;
       localStorage.setItem('access_token', access_token);

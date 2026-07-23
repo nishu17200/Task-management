@@ -244,6 +244,9 @@ const TaskHistory = ({ userRole = 'team-lead' }) => {
   const employeeSuggestions = availableEmployees
     .filter(emp => normalizeText(emp.full_name).includes(normalizeText(employeeSearch)))
     .slice(0, 8);
+  const getCompletionRemark = (remark) => (
+    typeof remark === 'string' ? remark.trim() : remark
+  );
 
   const renderEmployeeNameFilter = () => (
     <div className="filter-group employee-name-filter">
@@ -413,30 +416,39 @@ const TaskHistory = ({ userRole = 'team-lead' }) => {
                     <th>Start Time</th>
                     <th>End Time</th>
                     <th>Time Taken</th>
-                    <th>Completion Remark</th>
+                    <th className="completion-remark-column">Completion Remark</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {tasks.map((task) => (
-                    <tr key={task.id}>
-                      <td title={task.title}>{task.title || task.short_description}</td>
-                      <td>{task.task_type}</td>
-                      <td className={userRole === 'admin' ? '' : 'hide-column'}>{task.branch_name || '-'}</td>
-                      <td className={userRole === 'admin' || userRole === 'branch-manager' ? '' : 'hide-column'}>{task.team_name || '-'}</td>
-                      <td>{task.assigned_to || 'Unassigned'}</td>
-                      <td>{task.assigned_by || '-'}</td>
-                      <td>{task.task_date || '-'}</td>
-                      <td>
-                        <span className={getStatusBadgeClass(task.state)}>
-                          {task.state}
-                        </span>
-                      </td>
-                      <td>{formatDateTime(task.start_time)}</td>
-                      <td>{formatDateTime(task.end_time)}</td>
-                      <td>{formatDuration(task.actual_time_taken_seconds) || '-'}</td>
-                      <td title={task.completion_remark || ''}>{task.completion_remark || '-'}</td>
-                    </tr>
-                  ))}
+                  {tasks.map((task) => {
+                    const completionRemark = getCompletionRemark(task.completion_remark);
+
+                    return (
+                      <tr key={task.id}>
+                        <td title={task.title}>{task.title || task.short_description}</td>
+                        <td>{task.task_type}</td>
+                        <td className={userRole === 'admin' ? '' : 'hide-column'}>{task.branch_name || '-'}</td>
+                        <td className={userRole === 'admin' || userRole === 'branch-manager' ? '' : 'hide-column'}>{task.team_name || '-'}</td>
+                        <td>{task.assigned_to || 'Unassigned'}</td>
+                        <td>{task.assigned_by || '-'}</td>
+                        <td>{task.task_date || '-'}</td>
+                        <td>
+                          <span className={getStatusBadgeClass(task.state)}>
+                            {task.state}
+                          </span>
+                        </td>
+                        <td>{formatDateTime(task.start_time)}</td>
+                        <td>{formatDateTime(task.end_time)}</td>
+                        <td>{formatDuration(task.actual_time_taken_seconds) || '-'}</td>
+                        <td
+                          className="completion-remark-cell"
+                          title={completionRemark || ''}
+                        >
+                          {completionRemark || '-'}
+                        </td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>

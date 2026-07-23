@@ -683,7 +683,9 @@ const UserManagement = () => {
                     </td>
                     <td>{formatDate(userObj.created_at)}</td>
                     <td className="actions">
+                      <div className="user-action-buttons">
                       <motion.button
+                        type="button"
                         className="btn-edit"
                         onClick={() => handleEditClick(userObj)}
                         whileHover={{ scale: 1.1 }}
@@ -693,6 +695,7 @@ const UserManagement = () => {
                         ✏️
                       </motion.button>
                       <motion.button
+                        type="button"
                         className="btn-status"
                         onClick={() => handleStatusToggle(userObj.id, userObj.status)}
                         whileHover={{ scale: 1.1 }}
@@ -702,6 +705,7 @@ const UserManagement = () => {
                         {userObj.status === 'Active' ? '🔴' : '🟢'}
                       </motion.button>
                       <motion.button
+                        type="button"
                         className="btn-delete"
                         onClick={() => handleDeleteUser(userObj.id, userObj.full_name)}
                         whileHover={{ scale: 1.1 }}
@@ -710,6 +714,7 @@ const UserManagement = () => {
                       >
                         🗑️
                       </motion.button>
+                      </div>
                     </td>
                   </motion.tr>
                 ))}

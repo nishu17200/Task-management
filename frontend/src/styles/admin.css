@@ -1377,7 +1377,7 @@
 .users-table th:nth-child(9),
 .users-table td:nth-child(9) {
   width: 11%;
-  min-width: 120px;
+  min-width: 136px;
 }
 
 .users-table th:nth-child(10),
@@ -1472,25 +1472,29 @@
 
 /* === ACTIONS CELL === */
 .users-table td.actions {
-  padding: 12px 8px !important;
+  display: table-cell !important;
+  padding: 10px 8px !important;
   text-align: center;
+  vertical-align: middle;
   background: rgba(15, 15, 25, 0.4) !important;
   border-bottom: 2px solid rgba(204, 255, 0, 0.2) !important;
-  min-width: 115px;
-  width: 9% !important;
+  min-width: 136px;
+  width: 11% !important;
+  overflow: visible;
+  white-space: nowrap;
 }
 
 .users-table tbody tr:hover td.actions {
   background: rgba(20, 20, 35, 0.5) !important;
 }
 
-/* Action buttons container */
-.actions {
+.user-action-buttons {
   display: flex;
   gap: 6px;
   align-items: center;
   justify-content: center;
   flex-wrap: nowrap;
+  width: 100%;
 }
 
 /* Action buttons styling */
@@ -1547,6 +1551,20 @@
   background: rgba(239, 68, 68, 0.25) !important;
   border-color: rgba(239, 68, 68, 0.6) !important;
   box-shadow: 0 0 8px rgba(239, 68, 68, 0.3) !important;
+}
+
+.user-action-buttons .btn-edit,
+.user-action-buttons .btn-status,
+.user-action-buttons .btn-delete {
+  width: 34px !important;
+  min-width: 34px !important;
+  max-width: 34px !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  padding: 0 !important;
+  flex: 0 0 34px;
+  border-radius: 8px;
+  overflow: hidden;
 }
 
 /* === LOADING & NO DATA === */
@@ -2004,7 +2022,7 @@
   text-overflow: ellipsis;
 }
 
-/* Explicit column widths for Task History (all 11 columns) */
+/* Explicit column widths for Task History */
 .task-history-container .users-table th:nth-child(1),
 .task-history-container .users-table td:nth-child(1) {
   width: 12%;
@@ -2071,6 +2089,28 @@
   min-width: 85px;
 }
 
+.task-history-container .users-table th:nth-child(12),
+.task-history-container .users-table td:nth-child(12) {
+  width: 16%;
+  min-width: 220px;
+}
+
+.task-history-container .users-table th.completion-remark-column,
+.task-history-container .users-table td.completion-remark-cell {
+  background: inherit;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.task-history-container .users-table td.completion-remark-cell {
+  color: #0f172a;
+  line-height: 1.45;
+  vertical-align: top;
+}
+
 /* Task History table wrapper for horizontal scroll */
 .task-history-table-wrapper {
   width: 100%;
@@ -2080,7 +2120,7 @@
 }
 
 .task-history-table-wrapper .users-table {
-  min-width: 1500px;
+  min-width: 1720px;
   width: 100%;
 }
 

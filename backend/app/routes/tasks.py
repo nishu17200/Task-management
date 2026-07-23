@@ -144,10 +144,20 @@ def create_task(task: TaskCreate, current_user: User = Depends(get_current_user)
         if not assigned_user:
             raise HTTPException(status_code=404, detail="Assigned user not found or inactive")
 
-        if current_user.role == UserRole.BRANCH_MANAGER and assigned_user.branch_id != current_user.branch_id:
+        current_user_is_admin = is_admin(current_user)
+
+        if (
+            not current_user_is_admin
+            and current_user.role == UserRole.BRANCH_MANAGER
+            and assigned_user.branch_id != current_user.branch_id
+        ):
             raise HTTPException(status_code=403, detail="You can assign tasks only inside your branch")
 
-        if current_user.role == UserRole.TEAM_LEAD and assigned_user.team_id != current_user.team_id:
+        if (
+            not current_user_is_admin
+            and current_user.role == UserRole.TEAM_LEAD
+            and assigned_user.team_id != current_user.team_id
+        ):
             raise HTTPException(status_code=403, detail="You can assign tasks only inside your team")
 
         last_task = db.query(Task).order_by(Task.id.desc()).first()
@@ -205,6 +215,7 @@ def get_all_tasks(
     caller: str = Query(None),
     assigned_to: str = Query(None),
     branch_id: int = Query(None),
+    team_id: int = Query(None),
     task_date: str = Query(None),
     current_day: bool = Query(False),
     skip: int = Query(0),
@@ -266,6 +277,8 @@ def get_all_tasks(
             filters.append(Task.assigned_to.ilike(f"%{assigned_to}%"))
         if branch_id:
             filters.append(Task.branch_id == branch_id)
+        if team_id:
+            filters.append(Task.team_id == team_id)
         if current_day:
             filters.append(or_(
                 Task.task_date == today_ist,
@@ -597,43 +610,100 @@ def get_task_details(
 
 @router.get("/team-employees", response_model=list[dict])
 def get_team_employees(
+    branch_id: int = Query(None),
+    team_id: int = Query(None),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
     """
-    Team Lead retrieves active employees in their own team for task assignment dropdown.
+    Retrieve active employees for role-scoped task assignment dropdowns.
 
-    Team lead access rules:
-    - Only Team Lead can use this endpoint
-    - Returns only active employees from their own team
+    Access rules:
+    - Admin can request employees and team leads from any branch/team.
+    - Branch Manager can request employees and team leads from any team in their branch.
+    - Team Lead gets employees from their own team.
     """
     try:
-        # Verify current user is TEAM_LEAD
-        if current_user.role != UserRole.TEAM_LEAD:
+        query = db.query(User).filter(
+            User.role.in_([UserRole.EMPLOYEE, UserRole.TEAM_LEAD]),
+            User.status == UserStatus.ACTIVE,
+            or_(User.is_deleted == False, User.is_deleted.is_(None)),
+        )
+
+        if is_admin(current_user):
+            if not branch_id or not team_id:
+                raise HTTPException(
+                    status_code=400,
+                    detail="Branch and team are required to load employees."
+                )
+
+            team = db.query(Team).filter(
+                Team.id == team_id,
+                Team.branch_id == branch_id,
+                Team.is_active == True,
+                Team.is_deleted != True,
+            ).first()
+            if not team:
+                raise HTTPException(status_code=404, detail="Selected team not found in selected branch")
+
+            query = query.filter(
+                User.branch_id == branch_id,
+                User.team_id == team_id,
+            )
+        elif current_user.role == UserRole.BRANCH_MANAGER:
+            if not current_user.branch_id:
+                raise HTTPException(status_code=400, detail="Branch Manager must have branch assigned")
+            if not team_id:
+                raise HTTPException(status_code=400, detail="Team is required to load employees.")
+
+            team = db.query(Team).filter(
+                Team.id == team_id,
+                Team.branch_id == current_user.branch_id,
+                Team.is_active == True,
+                Team.is_deleted != True,
+            ).first()
+            if not team:
+                raise HTTPException(status_code=404, detail="Selected team not found in your branch")
+
+            query = query.filter(
+                User.branch_id == current_user.branch_id,
+                User.team_id == team_id,
+            )
+        elif current_user.role == UserRole.TEAM_LEAD:
+            if not current_user.branch_id or not current_user.team_id:
+                raise HTTPException(
+                    status_code=400,
+                    detail="Team Lead must have branch and team assigned"
+                )
+
+            query = query.filter(
+                User.branch_id == current_user.branch_id,
+                User.team_id == current_user.team_id,
+            )
+        else:
             raise HTTPException(
                 status_code=403,
                 detail="You do not have permission to view team employees."
             )
 
-        # Verify Team Lead has team_id
-        if not current_user.team_id:
-            raise HTTPException(
-                status_code=400,
-                detail="Team Lead must have a team assigned"
-            )
+        employees = query.order_by(User.full_name.asc()).all()
 
-        # Get all active employees in this team
-        employees = db.query(User).filter(
-            User.team_id == current_user.team_id,
-            User.role == UserRole.EMPLOYEE,
-            User.status == UserStatus.ACTIVE
-        ).order_by(User.full_name.asc()).all()
+        if not is_admin(current_user) and current_user.role == UserRole.TEAM_LEAD:
+            other_employees = [emp for emp in employees if emp.id != current_user.id]
+            self_option = next((emp for emp in employees if emp.id == current_user.id), None)
+            if self_option is None and current_user.is_deleted is not True:
+                self_option = current_user
+            if self_option is not None:
+                employees = [self_option] + other_employees
 
         return [
             {
                 "id": emp.id,
                 "full_name": emp.full_name,
-                "email": emp.email
+                "email": emp.email,
+                "role": emp.role.value,
+                "branch_id": emp.branch_id,
+                "team_id": emp.team_id,
             }
             for emp in employees
         ]
@@ -650,10 +720,10 @@ def get_my_tasks(
     db: Session = Depends(get_db)
 ):
     """
-    Employee retrieves current-day tasks assigned to them.
+    Current user retrieves current-day tasks assigned to them.
 
-    Employee access rules:
-    - Employee can see only own assigned tasks from current day (IST)
+    My Tasks access rules:
+    - User can see only own assigned tasks from current day (IST)
     - Task statuses: ASSIGNED, IN_PROGRESS, COMPLETED
     - Shows start_time, end_time, actual_time_taken_seconds
     - Uses same date logic as Employee Dashboard
@@ -662,7 +732,7 @@ def get_my_tasks(
         # Get today's date in IST timezone
         today_ist = get_today_ist()
 
-        # Get tasks assigned to current employee for today
+        # Get tasks assigned to current user for today
         # Prefer task_date, fallback to created_at date
         tasks = db.query(Task).filter(
             Task.assigned_to_id == current_user.id,
@@ -997,7 +1067,7 @@ def delete_task(
         raise HTTPException(status_code=400, detail=f"Error deleting task: {str(e)}")
 
 
-# Task assignment endpoints for team leads
+# Role-scoped task assignment endpoints
 
 @router.post("/assign", response_model=TaskAssignmentResponse)
 def assign_task(
@@ -1006,53 +1076,95 @@ def assign_task(
     db: Session = Depends(get_db)
 ):
     """
-    Team Lead assigns a task to an employee in their own team, or to themself.
+    Assign a task to an employee within the current user's scope.
 
-    Team lead assignment rules:
-    - Only Team Lead can assign tasks
-    - Task must be assigned to employee in same branch and team, or to the Team Lead themself
-    - Status automatically set to ASSIGNED
+    Assignment rules:
+    - Admin can assign to any active employee or team lead.
+    - Branch Manager can assign to any active employee or team lead in their branch.
+    - Team Lead can assign to an active employee in their own team, or to themself.
     - No priority, due_date, estimated_time fields in this flow
     """
     try:
-        # Verify current user is TEAM_LEAD
-        if current_user.role != UserRole.TEAM_LEAD:
+        current_user_is_admin = is_admin(current_user)
+        current_user_is_branch_manager = (
+            not current_user_is_admin
+            and current_user.role == UserRole.BRANCH_MANAGER
+        )
+        current_user_is_team_lead = (
+            not current_user_is_admin
+            and current_user.role == UserRole.TEAM_LEAD
+        )
+
+        if not (current_user_is_admin or current_user_is_branch_manager or current_user_is_team_lead):
             raise HTTPException(
                 status_code=403,
                 detail="You do not have permission to assign tasks."
             )
 
-        # Verify Team Lead has branch_id and team_id
-        if not current_user.branch_id or not current_user.team_id:
+        if current_user_is_branch_manager and not current_user.branch_id:
+            raise HTTPException(
+                status_code=400,
+                detail="Branch Manager must have branch assigned"
+            )
+
+        if current_user_is_team_lead and (not current_user.branch_id or not current_user.team_id):
             raise HTTPException(
                 status_code=400,
                 detail="Team Lead must have branch and team assigned"
             )
 
         # Verify assigned employee exists
-        assigned_employee = db.query(User).filter(User.id == task_data.assigned_to_id).first()
+        assigned_employee = db.query(User).filter(
+            User.id == task_data.assigned_to_id,
+            User.status == UserStatus.ACTIVE,
+            User.is_deleted != True,
+        ).first()
         if not assigned_employee:
             raise HTTPException(
                 status_code=404,
-                detail="Assigned employee not found"
+                detail="Assigned employee not found or inactive"
             )
 
         is_self_assignment = assigned_employee.id == current_user.id
 
-        # Verify assigned user is EMPLOYEE role, except self-assignment by the Team Lead
-        if assigned_employee.role != UserRole.EMPLOYEE and not is_self_assignment:
+        valid_role_for_admin_or_manager = assigned_employee.role in [UserRole.EMPLOYEE, UserRole.TEAM_LEAD]
+        valid_role_for_team_lead = assigned_employee.role == UserRole.EMPLOYEE or is_self_assignment
+
+        if (
+            (current_user_is_admin or current_user_is_branch_manager)
+            and not valid_role_for_admin_or_manager
+        ):
+            raise HTTPException(
+                status_code=400,
+                detail="Can only assign tasks to employees or team leads"
+            )
+
+        if current_user_is_team_lead and not valid_role_for_team_lead:
             raise HTTPException(
                 status_code=400,
                 detail="Can only assign tasks to employees or yourself"
             )
 
-        # Verify assignee belongs to same branch and team
-        if (assigned_employee.branch_id != current_user.branch_id or
-            assigned_employee.team_id != current_user.team_id):
-            raise HTTPException(
-                status_code=400,
-                detail="Can only assign tasks inside your own team"
-            )
+        if not assigned_employee.branch_id or not assigned_employee.team_id:
+            raise HTTPException(status_code=400, detail="Assigned employee must have branch and team assigned")
+
+        if current_user_is_branch_manager and assigned_employee.branch_id != current_user.branch_id:
+            raise HTTPException(status_code=403, detail="Can only assign tasks inside your own branch")
+
+        if current_user_is_team_lead and (
+            assigned_employee.branch_id != current_user.branch_id or
+            assigned_employee.team_id != current_user.team_id
+        ):
+            raise HTTPException(status_code=403, detail="Can only assign tasks inside your own team")
+
+        branch = db.query(Branch).filter(Branch.id == assigned_employee.branch_id).first()
+        team = db.query(Team).filter(
+            Team.id == assigned_employee.team_id,
+            Team.is_deleted != True,
+        ).first()
+
+        if not branch or not team:
+            raise HTTPException(status_code=400, detail="Assigned employee branch or team is not available")
 
         # Generate task number
         last_task = db.query(Task).order_by(Task.id.desc()).first()
@@ -1067,16 +1179,16 @@ def assign_task(
             created_by_id=current_user.id,
             assigned_to=assigned_employee.full_name,
             assigned_to_id=task_data.assigned_to_id,
-            branch_id=current_user.branch_id,
-            team_id=current_user.team_id,
+            branch_id=assigned_employee.branch_id,
+            team_id=assigned_employee.team_id,
             state=TaskState.NEW,
             task_date=task_data.scheduled_date.date() if task_data.scheduled_date else None,
             task_type=(task_data.task_type or "CUSTOM").upper(),
             # Set defaults for legacy task fields
             short_description=task_data.title[:100],
             category="Task Assignment",
-            subcategory="Team Assignment",
-            assignment_group="Team Tasks",
+            subcategory="Role Assignment",
+            assignment_group=team.name,
         )
 
         db.add(new_task)
@@ -1089,9 +1201,9 @@ def assign_task(
             description=new_task.description,
             task_date=new_task.task_date,
             branch_id=new_task.branch_id,
-            branch_name=db.query(Branch).filter(Branch.id == new_task.branch_id).first().name if new_task.branch_id else None,
+            branch_name=branch.name,
             team_id=new_task.team_id,
-            team_name=db.query(Team).filter(Team.id == new_task.team_id).first().name if new_task.team_id else None,
+            team_name=team.name,
             assigned_to_id=new_task.assigned_to_id,
             assigned_employee_name=assigned_employee.full_name,
             created_by_id=new_task.created_by_id,
